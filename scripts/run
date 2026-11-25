@@ -42,6 +42,10 @@ scripts/source verify
 git rev-parse HEAD
 git status --short --untracked-files=no
 sha256sum Dockerfile compose.yaml images.env scripts/* source.env source/yarn.lock
+if ! command -v docker >/dev/null; then
+  echo "Docker CLI was not found in PATH" >&2
+  exit 127
+fi
 timeout 20s docker version
 docker compose version
 "${compose[@]}" config --quiet
