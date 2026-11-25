@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+. ./source.env
+
+case "${1:-verify}" in
+  fetch)
+    if [[ ! -e source ]]; then
+      temp=$(mktemp -d "$PWD/.source.XXXXXXXX")
+      trap 'rm -rf -- "$temp"' EXIT
+      git init -q "$temp"
+      git -C "$temp" fetch --no-tags --depth=1 "$MEDUSA_ORIGIN" "$MEDUSA_COMMIT"
+      git -C "$temp" -c advice.detachedHead=false checkout --detach FETCH_HEAD
+      mv -T --no-clobber "$temp" source
+    fi
+    ;;
+  verify) ;;
+  *) echo "Usage: scripts/source [fetch|verify]" >&2; exit 2 ;;
+esac
+
+[[ -d source/.git ]]
+[[ "$(git -C source rev-parse HEAD)" == "$MEDUSA_COMMIT" ]]
+[[ "$(git -C source rev-parse 'HEAD^{tree}')" == "$MEDUSA_TREE" ]]
+[[ "$(git -C source rev-parse --is-shallow-repository)" == true ]]
+[[ "$(git -C source rev-list --all --count)" == 1 ]]
+[[ -z "$(git -C source remote)" ]]
+[[ ! -e source/.git/objects/info/alternates ]]
+[[ -z "$(git -C source status --porcelain --untracked-files=all)" ]]
+printf 'commit=%s\ntree=%s\n' "$MEDUSA_COMMIT" "$MEDUSA_TREE"

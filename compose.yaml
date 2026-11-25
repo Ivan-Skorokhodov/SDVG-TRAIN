@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:?}
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: medusa-fixture
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks: [test]
+  redis:
+    image: ${REDIS_IMAGE:?}
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks: [test]
+  medusa:
+    image: ${LAB_IMAGE:?}
+    pull_policy: never
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 2
+    mem_limit: 8g
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASSWORD: medusa-fixture
+      REDIS_URL: redis://localhost:6379
+    volumes:
+      - ./scripts/check-upstream:/opt/medusa-lab/check-upstream:ro
+    network_mode: service:redis
+networks:
+  test:
+    internal: true

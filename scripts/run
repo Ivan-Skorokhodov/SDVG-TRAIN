@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+mkdir -p runs
+evidence=$(mktemp -d "$PWD/runs/upstream-XXXXXXXX")
+project=${evidence##*/}
+project=${project,,}
+export LAB_IMAGE="medusa-lab:$project"
+. ./images.env
+compose=(docker compose --env-file images.env -p "$project")
+started=$(date -u +%FT%TZ)
+
+finish() {
+  local status=$? cleanup=0
+  trap - EXIT
+  if [[ ${runtime_started:-0} == 1 ]]; then
+    timeout 30s "${compose[@]}" logs --no-color > "$evidence/services.log" 2>&1 || true
+    timeout 60s "${compose[@]}" down -v --remove-orphans > "$evidence/cleanup.log" 2>&1 || cleanup=$?
+  fi
+  if [[ -s "$evidence/image-id" ]]; then
+    timeout 30s docker image rm "$LAB_IMAGE" > "$evidence/image-cleanup.log" 2>&1 || cleanup=$?
+  fi
+  if [[ -n ${context:-} ]]; then
+    rm -rf -- "$context"
+  fi
+  printf 'start_utc=%s\nend_utc=%s\nexit=%s\ncleanup_exit=%s\n' \
+    "$started" "$(date -u +%FT%TZ)" "$status" "$cleanup" > "$evidence/result"
+  (cd "$evidence" && sha256sum -- * > ../"${evidence##*/}".sha256)
+  printf 'Evidence: %s\n' "$evidence" >&3
+  if (( status != 0 || cleanup != 0 )); then tail -25 "$evidence/run.log" >&3; fi
+  if (( status == 0 && cleanup != 0 )); then exit "$cleanup"; fi
+  exit "$status"
+}
+trap finish EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+exec 3>&1
+exec > "$evidence/run.log" 2>&1
+
+scripts/source verify
+git rev-parse HEAD
+git status --short --untracked-files=no
+sha256sum Dockerfile compose.yaml images.env scripts/* source.env source/yarn.lock
+timeout 20s docker version
+docker compose version
+"${compose[@]}" config --quiet
+
+context=$(mktemp -d "$PWD/runs/build-context-XXXXXXXX")
+git -C source archive --format=tar HEAD | tar -xf - -C "$context"
+timeout --kill-after=15s 20m docker build --pull --build-arg "NODE_IMAGE=$NODE_IMAGE" \
+  --iidfile "$evidence/image-id" --tag "$LAB_IMAGE" --file Dockerfile "$context"
+runtime_started=1
+timeout --kill-after=10s 3m "${compose[@]}" up -d --wait --wait-timeout 90 postgres redis
+timeout --kill-after=15s 15m "${compose[@]}" run --rm --no-deps -T medusa /opt/medusa-lab/check-upstream
