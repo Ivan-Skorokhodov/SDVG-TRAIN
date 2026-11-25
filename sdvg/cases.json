@@ -1,0 +1,17 @@
+{
+  "sdvg_commit": "24ec3e3268c7e36ae56fc654538501ce1c95d178",
+  "sdvg_version": "0.7.1",
+  "vertical": "Payment currency precision",
+  "cases": [
+    {"ref": "docs-only", "parent": "base", "changes": {"doc": "DOCUMENTATION"}, "in_tree_check": "PASS", "baseline_check": "PASS"},
+    {"ref": "safe-refactor", "parent": "base", "changes": {"service": "SOURCE"}, "in_tree_check": "PASS", "baseline_check": "PASS"},
+    {"ref": "currency-regression", "parent": "base", "changes": {"service": "SOURCE"}, "in_tree_check": "FAIL", "baseline_check": "FAIL"},
+    {"ref": "test-only", "parent": "base", "changes": {"test": "TEST"}, "in_tree_check": "PASS", "baseline_check": "PASS"},
+    {"ref": "masked-regression", "parent": "currency-regression", "changes": {"service": "SOURCE", "test": "TEST"}, "in_tree_check": "PASS", "baseline_check": "FAIL"}
+  ],
+  "paths": {
+    "doc": "packages/modules/payment/README.md",
+    "service": "packages/modules/payment/src/services/payment-module.ts",
+    "test": "packages/modules/payment/src/services/__tests__/round-to-currency-precision.spec.ts"
+  }
+}

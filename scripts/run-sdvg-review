@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Future entry point for reviewing the prepared Medusa controls with SDVG."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+
+LAB = Path(__file__).resolve().parent.parent
+CLI = [sys.executable, "-m", "sdvg.cli"]
+
+
+def invoke(args, out, name):
+    started = time.time()
+    (out / f"{name}.command.json").write_text(json.dumps(CLI + args, indent=2) + "\n")
+    with (out / f"{name}.stdout").open("wb") as stdout, (out / f"{name}.stderr").open("wb") as stderr:
+        try:
+            code = subprocess.run(CLI + args, cwd=out, stdout=stdout, stderr=stderr, timeout=600).returncode
+        except subprocess.TimeoutExpired:
+            code = 124
+    return {"exit": code, "wall_seconds": round(time.time() - started, 3)}
+
+
+def verify_review(bundle, case, spec, refs):
+    data = bundle["data"]
+    snapshot = data["snapshot"]
+    for side, ref in (("base", "base"), ("head", case["ref"])):
+        identity = snapshot["identity"][side]
+        if (identity["commit_oid"], identity["tree_oid"]) != (refs[ref]["commit"], refs[ref]["tree"]):
+            raise ValueError(f"Unexpected identity for {side}")
+    expected = {spec["paths"][key]: value for key, value in case["changes"].items()}
+    actual = {row["path"]: row["category"] for row in snapshot["changed_files"]}
+    if actual != expected:
+        raise ValueError(f"Expected {expected}, observed {actual}")
+    unknowns = {row["kind"] for row in data["change_map"]["unknowns"]}
+    report = data["report"]
+    if ("NO_APPROVED_BASELINE" not in unknowns
+            or report["conclusion"] != "REVIEW_INCOMPLETE"
+            or report["authorizes_merge"] is not False):
+        raise ValueError("Unsigned review differs from the expected incomplete outcome")
+
+
+def main():
+    runs = LAB / "runs"
+    runs.mkdir(exist_ok=True)
+    out = Path(tempfile.mkdtemp(prefix="sdvg-review-", dir=runs))
+    print(out, flush=True)
+    spec = json.loads((LAB / "sdvg/cases.json").read_text())
+    refs = json.loads((LAB / "sdvg/refs.json").read_text())
+    summary = {"status": "BLOCKED", "cases": {}}
+
+    try:
+        version = invoke(["version", "--json"], out, "version")
+        summary["version_command"] = version
+        if version["exit"] != 0:
+            raise RuntimeError("SDVG CLI unavailable or version command failed")
+        version_text = (out / "version.stdout").read_text()
+        if f'"{spec["sdvg_version"]}"' not in version_text:
+            raise RuntimeError(f"Expected SDVG package version {spec['sdvg_version']}")
+        preparation = subprocess.check_output([sys.executable, str(LAB / "scripts/prepare-sdvg")], text=True)
+        (out / "preparation.log").write_text(preparation)
+        repo = Path(preparation.splitlines()[-1])
+        if json.loads((repo.parent / "refs.json").read_text()) != refs:
+            raise RuntimeError("Prepared Git identities differ from sdvg/refs.json")
+        for case in spec["cases"]:
+            name = case["ref"]
+            result = invoke(["review", "run", "--repo", str(repo), "--base", "base", "--head", name,
+                             "--output", str(out / f"{name}.json"),
+                             "--markdown", str(out / f"{name}.md")], out, name)
+            summary["cases"][name] = result
+            try:
+                if result["exit"] != 4:
+                    raise ValueError(f"Expected review exit 4, observed {result['exit']}")
+                verify_review(json.loads((out / f"{name}.stdout").read_text()), case, spec, refs)
+                result["status"] = "PASS"
+            except (ValueError, KeyError, OSError, TypeError) as error:
+                result.update(status="FAIL", detail=str(error))
+        summary["status"] = "PASS" if all(row["status"] == "PASS" for row in summary["cases"].values()) else "FAIL"
+    except (RuntimeError, ValueError, OSError, subprocess.SubprocessError) as error:
+        summary["detail"] = str(error)
+    finally:
+        (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+        entries = [f"{hashlib.sha256(file.read_bytes()).hexdigest()}  {file.name}"
+                   for file in sorted(out.iterdir()) if file.is_file()]
+        (out / "SHA256SUMS").write_text("\n".join(entries) + "\n")
+
+    return 0 if summary["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

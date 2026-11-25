@@ -1,0 +1,15 @@
+[
+  {
+    "path": "packages/modules/payment/src/services/payment-module.ts",
+    "requirement": {
+      "project_id": "medusa-lab",
+      "namespace": "payment",
+      "kind": "INV",
+      "id": "INV-CURRENCY-PRECISION",
+      "revision": 1
+    },
+    "origin": "manual_mapping",
+    "review_status": "unreviewed",
+    "evidence_ref": "medusa-base:packages/modules/payment/src/services/__tests__/round-to-currency-precision.spec.ts"
+  }
+]

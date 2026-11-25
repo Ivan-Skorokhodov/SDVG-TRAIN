@@ -1,0 +1,21 @@
+[
+  {
+    "component_id": "payment",
+    "name": "Payment Module",
+    "paths": [
+      "packages/modules/payment/src/services/payment-module.ts",
+      "packages/modules/payment/src/services/__tests__/round-to-currency-precision.spec.ts"
+    ],
+    "dependencies": []
+  },
+  {
+    "component_id": "refund-workflow",
+    "name": "Refund Payment workflow",
+    "paths": [
+      "packages/core/core-flows/src/payment/workflows/refund-payment.ts"
+    ],
+    "dependencies": [
+      "payment"
+    ]
+  }
+]

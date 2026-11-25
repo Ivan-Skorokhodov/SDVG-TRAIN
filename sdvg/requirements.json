@@ -1,0 +1,22 @@
+{
+  "revisions": [
+    {
+      "schema_version": "sdvg.requirement-revision/1.0.0",
+      "revision_ref": {
+        "project_id": "medusa-lab",
+        "namespace": "payment",
+        "kind": "INV",
+        "id": "INV-CURRENCY-PRECISION",
+        "revision": 1
+      },
+      "content": {
+        "title": "Currency precision in payment comparisons",
+        "acceptance_criteria": [
+          "USD and EUR use two fractional digits.",
+          "JPY uses zero and KWD uses three fractional digits.",
+          "Malformed currency codes preserve full precision."
+        ]
+      }
+    }
+  ]
+}
