@@ -5,11 +5,13 @@
 ## Источники и целостность
 
 - Сверены SHA-256 Master v1.2 и Continuity v1.1 с handoff. Manifest существующего пакета квалификации прошёл `sha256sum -c`. Проверка хешей подтверждает целостность локальных материалов.
-- Исходная `medusa-source` оказалась linked worktree с Git-данными в `/tmp`. Создан отдельный checkout с собственной `.git`, точными commit `542caefc231959d2f98fefcea4291521b9aef94a` и tree `070638fa47bd80671ab2f50d575387a021edd38f`. `git fsck --full --no-dangling` завершился успешно. Shallow checkout содержит один достижимый коммит и не имеет remote или alternates. Повторный fetch напрямую с upstream в пустую директорию дал тот же [commit и tree](runs/source-fetch-check.log).
-- На странице Medusa #17865 виден статус Open и пустой раздел Development. В публичной постановке есть готовое направление ремонта. Ранее ограниченный поиск PR и fork уже задокументирован в [пакете квалификации](../MEDUSA_QUALIFICATION/ISSUE_PR_LEAKAGE_AUDIT.md). Отсутствие готового патча во всех публичных источниках и возможное знакомство модели с задачей остаются открытыми вопросами. [Medusa #17865](https://github.com/medusajs/medusa/issues/17865).
+- Исходная `medusa-source` оказалась linked worktree с Git-данными в `/tmp`. Создан отдельный checkout с собственной `.git`, точными commit `542caefc231959d2f98fefcea4291521b9aef94a` и tree `070638fa47bd80671ab2f50d575387a021edd38f`. `git fsck --full --no-dangling` завершился успешно. Shallow checkout содержит один достижимый коммит и не имеет remote или alternates. Повторный fetch напрямую с upstream в пустую директорию дал тот же commit и tree (`runs/source-fetch-check.log`).
+- На странице Medusa #17865 виден статус Open и пустой раздел Development. В публичной постановке есть готовое направление ремонта. Ранее ограниченный поиск PR и fork уже задокументирован в пакете квалификации (`../MEDUSA_QUALIFICATION/ISSUE_PR_LEAKAGE_AUDIT.md`). Отсутствие готового патча во всех публичных источниках и возможное знакомство модели с задачей остаются открытыми вопросами. [Medusa #17865](https://github.com/medusajs/medusa/issues/17865).
 - Точное дерево включает Enterprise Materials. HTTP harness сам вызывает установку тестовой лицензии. Контрольный профиль использует Payment и Redis Workflow Engine, с явным разрешением upstream Payment entry point в Jest. Для использования полного дерева в worker snapshot нужно подтвердить права или отдельно зафиксировать пригодный для сборки MIT-срез и его собственный tree.
 
 ## Прогоны
+
+Пути к журналам ниже относятся к локальной рабочей области автора. После клонирования новые попытки создают собственные журналы в `runs/`.
 
 | Проверка | Результат |
 |---|---|
@@ -18,9 +20,9 @@
 | Docker Compose config | PASS, CLI 2.40.3, команда `config --quiet` |
 | Полный Docker-прогон | BLOCKED, Docker CLI отсутствует. Зафиксированные образы PostgreSQL 17 и Redis 7.4, сетевые свойства и очистка контейнерных ресурсов требуют проверки на Docker-хосте |
 
-Итоговый прогон выполнен на Ubuntu x86-64 с Node 22.22.0, локальными PostgreSQL 18.6 и Redis 8.0.5, с отдельными синтетическими данными и loopback. Оба сервиса остановлены после прогона. У upstream harness остались предупреждение о необязательном link module и принудительное завершение Jest по шаблону upstream. Проверка связей между модулями и отсутствие незакрытых ресурсов остаются за пределами результата. [Сборка и тесты](runs/native-services/attempt-ZaeM42sG/check-upstream.log), [установка](runs/native-services/attempt-ZaeM42sG/install.log), [контрольные суммы](runs/native-services/attempt-ZaeM42sG/SHA256SUMS), [Docker preflight](runs/upstream-Rtsz4My3/run.log).
+Итоговый прогон выполнен на Ubuntu x86-64 с Node 22.22.0, локальными PostgreSQL 18.6 и Redis 8.0.5, с отдельными синтетическими данными и loopback. Оба сервиса остановлены после прогона. У upstream harness остались предупреждение о необязательном link module и принудительное завершение Jest по шаблону upstream. Проверка связей между модулями и отсутствие незакрытых ресурсов остаются за пределами результата. Сборка и тесты (`runs/native-services/attempt-ZaeM42sG/check-upstream.log`), установка (`runs/native-services/attempt-ZaeM42sG/install.log`), контрольные суммы (`runs/native-services/attempt-ZaeM42sG/SHA256SUMS`), Docker preflight (`runs/upstream-Rtsz4My3/run.log`).
 
-Первые попытки сохранены локально. Широкая HTTP-сборка остановлена при переходе на модульный scope. Первый модульный запуск обнаружил зависимость от корневого Jest, второй — неразрешённый Payment entry point. После корректировки запуска прошли два штатных набора, в том числе на заново экспортированном дереве. [Журнал первой модульной попытки](runs/native-services/check-upstream.log), [журнал второй](runs/native-services/check-upstream-node22.log).
+Первые попытки сохранены локально. Широкая HTTP-сборка остановлена при переходе на модульный scope. Первый модульный запуск обнаружил зависимость от корневого Jest, второй — неразрешённый Payment entry point. После корректировки запуска прошли два штатных набора, в том числе на заново экспортированном дереве. Журнал первой модульной попытки (`runs/native-services/check-upstream.log`), журнал второй (`runs/native-services/check-upstream-node22.log`).
 
 ## Допуски
 
