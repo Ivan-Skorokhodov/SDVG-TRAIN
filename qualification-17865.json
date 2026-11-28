@@ -1,0 +1,19 @@
+{
+  "qualification_id": "SDVG-MEDUSA-17865",
+  "stage": "QUALIFICATION",
+  "upstream_commit": "542caefc231959d2f98fefcea4291521b9aef94a",
+  "upstream_tree": "070638fa47bd80671ab2f50d575387a021edd38f",
+  "lab_commit": "463dc9b29ce2828e3ce9dcfd90254ec613e65997",
+  "qualification": "INCONCLUSIVE",
+  "baseline_repro": "NOT_RUN",
+  "oracle_feasibility": "UNKNOWN",
+  "independent_oracle": "NOT_BUILT",
+  "model_task_difficulty": "UNMEASURED",
+  "hard_candidate_preliminary": false,
+  "license_scope": "UNRESOLVED_FULL_TREE",
+  "full_sdvg_treatment": "NOT_VERIFIED",
+  "sdvg_target_commit": "81f32bc881fb202eccca82f9182756c19006e79c",
+  "ready_for_ab": false,
+  "main_ab_authorized": false,
+  "production_trust": false
+}

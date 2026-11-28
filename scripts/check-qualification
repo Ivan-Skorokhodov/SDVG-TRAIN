@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# != 1 ]]; then
+  echo "Usage: scripts/check-qualification /path/to/owner-packet" >&2
+  exit 2
+fi
+
+lab=$(cd "$(dirname "$0")/.." && pwd)
+packet=$(cd "$1" && pwd)
+(cd "$packet" && sha256sum --strict --quiet -c SHA256SUMS)
+cd "$lab"
+source_pin=$(./scripts/source verify)
+python3 - "$lab/qualification-17865.json" "$packet/owner-handoff.json" "$source_pin" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+local, handoff = (json.loads(Path(path).read_text()) for path in sys.argv[1:3])
+source_pin = dict(line.split("=", 1) for line in sys.argv[3].splitlines())
+mismatches = sorted(key for key in local.keys() | (handoff.keys() - {"gates"})
+                    if key not in local or key not in handoff or local[key] != handoff[key])
+if mismatches:
+    sys.exit("Qualification status differs from owner handoff: " + ", ".join(mismatches))
+
+for field in ("commit", "tree"):
+    if handoff[f"upstream_{field}"] != source_pin[field]:
+        sys.exit(f"Owner handoff upstream_{field} differs from verified source")
+
+gates = {gate["gate_id"]: gate["status"] for gate in handoff["gates"]}
+expected = {f"Q{i:02}" for i in range(1, 11)} | {f"H{i:02}" for i in range(1, 9)}
+if gates.keys() != expected or len(handoff["gates"]) != len(expected):
+    sys.exit("Expected exactly one decision for each Q01–Q10 and H01–H08")
+print(f"qualification={local['qualification']}")
+print(f"baseline_repro={local['baseline_repro']}")
+print(f"independent_review=Q10:{gates['Q10']},H08:{gates['H08']}")
+print(f"ready_for_ab={json.dumps(local['ready_for_ab'])}")
+PY
+printf '%s\n' "$source_pin"
+git -C source fsck --full --no-dangling

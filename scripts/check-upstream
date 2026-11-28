@@ -3,6 +3,9 @@ set -euo pipefail
 export CI=1 MEDUSA_DISABLE_TELEMETRY=1 TURBO_TELEMETRY_DISABLED=1
 yarn=(node .yarn/releases/yarn-4.18.1.cjs)
 jest="$PWD/node_modules/.bin/jest"
+reports=${1:-/tmp/medusa-lab-reports}
+mkdir -p "$reports"
+reports=$(cd "$reports" && pwd)
 
 node --version
 "${yarn[@]}" --version
@@ -10,26 +13,41 @@ node --version
   --filter=@medusajs/workflow-engine-redis... --concurrency=2 \
   --no-daemon --cache=local:,remote:
 
-# Record Jest's assertion counts so an empty suite cannot produce a green run.
+# Keep raw reports for independent inspection, even when a suite fails.
 run_suite() {
-  local workspace=$1 spec=$2 result status=0
-  shift 2
-  result=$(mktemp)
-  (cd "$workspace" && "$jest" --runInBand --no-cache \
-    --forceExit --runTestsByPath "$spec" --json --outputFile="$result" "$@") || status=$?
-  if [[ -s "$result" ]]; then
-    node -e '
-      const result = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))
-      const { success, numTotalTestSuites, numPassedTests, numFailedTests, numPendingTests } = result
-      console.log(JSON.stringify({ success, numTotalTestSuites, numPassedTests, numFailedTests, numPendingTests }))
-      if (!success || numTotalTestSuites !== 1 || numPassedTests < 1 || numFailedTests) process.exitCode = 1
-    ' "$result" || status=1
-  else
-    echo "Jest did not produce a result for $spec" >&2
-    status=1
-  fi
+  local label=$1 expected_count=$2 workspace=$3 spec=$4 status=0
+  local result="$reports/$label.json"
+  shift 4
   rm -f "$result"
-  return "$status"
+  (cd "$workspace" && timeout --kill-after=10s 2m "$jest" --runInBand --no-cache \
+    --runTestsByPath "$spec" --json --outputFile="$result" "$@") || status=$?
+  printf '%s_jest_exit=%s\n' "$label" "$status"
+  if [[ ! -s "$result" ]]; then
+    echo "Jest did not produce a result for $spec" >&2
+    return "$(( status == 0 ? 1 : status ))"
+  fi
+  local validation=0
+  node - "$result" "$PWD/$workspace/$spec" "$expected_count" <<'JS' || validation=$?
+const [report, expectedPath, expectedCount] = process.argv.slice(2)
+const result = JSON.parse(require("node:fs").readFileSync(report, "utf8"))
+const count = Number(expectedCount)
+const suites = result.testResults
+const suite = suites?.[0]
+const assertions = suite?.assertionResults ?? []
+const names = assertions.map(test => test.fullName)
+const valid = result.success === true &&
+  result.numTotalTestSuites === 1 && result.numPassedTestSuites === 1 &&
+  result.numTotalTests === count && result.numPassedTests === count &&
+  result.numFailedTests === 0 && result.numPendingTests === 0 &&
+  suites?.length === 1 && suite.name === expectedPath && suite.status === "passed" &&
+  assertions.length === count &&
+  assertions.every(test => test.status === "passed" && test.fullName) &&
+  new Set(names).size === count
+console.log(JSON.stringify({ expectedPath, expectedCount: count, observedCount: assertions.length, valid }))
+if (!valid) process.exitCode = 1
+JS
+  if (( status != 0 )); then return "$status"; fi
+  return "$validation"
 }
 
 payment_status=0
@@ -42,8 +60,8 @@ payment_config=$(node -e '
     process.cwd() + "/packages/medusa/src/modules/payment.ts"
   console.log(JSON.stringify({ ...config, rootDir }))
 ')
-run_suite packages/modules/payment integration-tests/__tests__/services/payment-module/index.spec.ts \
+run_suite payment 66 packages/modules/payment integration-tests/__tests__/services/payment-module/index.spec.ts \
   --config "$payment_config" || payment_status=$?
-run_suite packages/modules/workflow-engine-redis integration-tests/__tests__/retry-interval.spec.ts || workflow_status=$?
+run_suite workflow 3 packages/modules/workflow-engine-redis integration-tests/__tests__/retry-interval.spec.ts || workflow_status=$?
 printf 'payment_exit=%s\nworkflow_exit=%s\n' "$payment_status" "$workflow_status"
 (( payment_status == 0 && workflow_status == 0 ))

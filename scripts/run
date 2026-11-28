@@ -9,6 +9,7 @@ project=${project,,}
 export LAB_IMAGE="medusa-lab:$project"
 . ./images.env
 compose=(docker compose --env-file images.env -p "$project")
+test_container="$project-tests"
 started=$(date -u +%FT%TZ)
 
 finish() {
@@ -16,6 +17,15 @@ finish() {
   trap - EXIT
   if [[ ${runtime_started:-0} == 1 ]]; then
     timeout 30s "${compose[@]}" logs --no-color > "$evidence/services.log" 2>&1 || true
+    if [[ ${test_started:-0} == 1 ]]; then
+      for suite in payment workflow; do
+        if ! timeout 15s docker cp "$test_container:/tmp/medusa-lab-reports/$suite.json" \
+          "$evidence/$suite.json" >> "$evidence/report-copy.log" 2>&1; then
+          if (( status == 0 )); then status=1; fi
+        fi
+      done
+      timeout 30s docker rm -f "$test_container" > "$evidence/test-cleanup.log" 2>&1 || cleanup=$?
+    fi
     timeout 60s "${compose[@]}" down -v --remove-orphans > "$evidence/cleanup.log" 2>&1 || cleanup=$?
   fi
   if [[ -s "$evidence/image-id" ]]; then
@@ -56,4 +66,6 @@ timeout --kill-after=15s 20m docker build --pull --build-arg "NODE_IMAGE=$NODE_I
   --iidfile "$evidence/image-id" --tag "$LAB_IMAGE" --file Dockerfile "$context"
 runtime_started=1
 timeout --kill-after=10s 3m "${compose[@]}" up -d --wait --wait-timeout 90 postgres redis
-timeout --kill-after=15s 15m "${compose[@]}" run --rm --no-deps -T medusa /opt/medusa-lab/check-upstream
+test_started=1
+timeout --kill-after=15s 15m "${compose[@]}" run --name "$test_container" --no-deps -T \
+  medusa /opt/medusa-lab/check-upstream
