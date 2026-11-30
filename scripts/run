@@ -30,11 +30,19 @@ cleanup_attempt() {
     timeout 30s docker rm -f "$probe_container" > "$evidence/probe-cleanup.log" 2>&1 || rc=$?
   fi
   timeout 60s "${compose[@]}" down -v --remove-orphans > "$evidence/cleanup.log" 2>&1 || rc=$?
-  {
-    docker ps -a --filter "label=com.docker.compose.project=$project" --format '{{.Names}}'
-    docker volume ls --filter "label=com.docker.compose.project=$project" --format '{{.Name}}'
-    docker network ls --filter "name=^${project}_test$" --format '{{.Name}}'
-  } > "$evidence/cleanup-verify.log" 2> "$evidence/cleanup-verify.err" || rc=$?
+  : > "$evidence/cleanup-verify.log"
+  : > "$evidence/cleanup-verify.err"
+  local verify_rc=0
+  timeout 15s docker ps -a --filter "label=com.docker.compose.project=$project" \
+    --format '{{.Names}}' >> "$evidence/cleanup-verify.log" 2>> "$evidence/cleanup-verify.err" || verify_rc=1
+  timeout 15s docker volume ls --filter "label=com.docker.compose.project=$project" \
+    --format '{{.Name}}' >> "$evidence/cleanup-verify.log" 2>> "$evidence/cleanup-verify.err" || verify_rc=1
+  timeout 15s docker network ls --filter "name=^${project}_test$" \
+    --format '{{.Name}}' >> "$evidence/cleanup-verify.log" 2>> "$evidence/cleanup-verify.err" || verify_rc=1
+  if (( verify_rc != 0 )); then
+    echo 'CLEANUP_QUERY_FAILED' >> "$evidence/cleanup-verify.err"
+    rc=1
+  fi
   if [[ -s "$evidence/cleanup-verify.log" ]]; then
     echo 'LEFTOVER_RESOURCES' >> "$evidence/cleanup-verify.log"
     rc=1

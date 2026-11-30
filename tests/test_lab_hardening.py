@@ -1,6 +1,8 @@
+import contextlib
 import hashlib
 import importlib.machinery
 import importlib.util
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -141,6 +143,36 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(checked.returncode,0,checked.stderr)
         # A preflight is not an execution grant, even when resources look fine.
         self.assertEqual(report['gates_not_covered_here']['runtime_scope_confirmed'],False)
+
+
+class PreflightLogicTests(unittest.TestCase):
+    def test_low_docker_root_disk_and_inodes_block_feasibility(self):
+        pre=load('qualification_preflight',ROOT/'scripts/qualification-preflight')
+        temp=tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup)
+        lab=Path(temp.name)
+        original_lab=pre.LAB
+        pre.LAB=lab
+        try:
+            pre.disk=lambda path:{'path':str(path),'total_gib':100,'free_gib':0.5,'used_percent':99,
+                                  'inodes_total':1000,'inodes_free':0}
+            pre.docker_state=lambda:{'available':True,'server':'test','compose':'test',
+                                     'info':{'docker_root_dir':'/var/lib/docker'},'system_df':{}}
+            pre.meminfo=lambda:{'MemTotal':16*1024**3,'MemAvailable':8*1024**3}
+            pre.tool_versions=lambda:{}
+            pre.cache_sizes=lambda:{}
+            pre.network_probe=lambda:{'reachable':False}
+            pre.listening_port=lambda port:False
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(pre.main(),0)
+        finally:
+            pre.LAB=original_lab
+        report=json.loads(next((lab/'runs').glob('qualification-preflight-*/preflight.json')).read_text())
+        self.assertFalse(report['resource_feasible_for_docker_baseline'])
+        joined=' '.join(report['blockers'])
+        self.assertIn('DOCKER_ROOT_DISK_FREE_',joined)
+        self.assertIn('INODES_FREE_',joined)
+        self.assertIn('cgroup',report['host'])
+        self.assertIn('own',report['host']['cgroup'])
 
 
 class CheckQualificationTests(unittest.TestCase):

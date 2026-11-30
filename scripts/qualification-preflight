@@ -22,6 +22,7 @@ SCHEMA = "medusa-lab-preflight/1"
 REQUIRED_DISK_GIB = float(os.environ.get("MEDUSA_PREFLIGHT_REQUIRED_DISK_GIB", "20"))
 REQUIRED_MEM_TOTAL_GIB = float(os.environ.get("MEDUSA_PREFLIGHT_REQUIRED_MEM_TOTAL_GIB", "8"))
 REQUIRED_MEM_AVAILABLE_GIB = float(os.environ.get("MEDUSA_PREFLIGHT_REQUIRED_MEM_AVAILABLE_GIB", "4"))
+REQUIRED_INODES_FREE = int(os.environ.get("MEDUSA_PREFLIGHT_REQUIRED_INODES_FREE", "10000"))
 
 
 def utc():
@@ -91,22 +92,49 @@ def meminfo():
 
 
 def cgroup():
+    """Read this process's cgroup, not just the filesystem root."""
     found = {}
-    candidates = {
-        "cpu.max": "/sys/fs/cgroup/cpu.max",
-        "memory.max": "/sys/fs/cgroup/memory.max",
-        "memory.current": "/sys/fs/cgroup/memory.current",
-        "pids.max": "/sys/fs/cgroup/pids.max",
-        "v1_memory_limit": "/sys/fs/cgroup/memory/memory.limit_in_bytes",
-        "v1_memory_usage": "/sys/fs/cgroup/memory/memory.usage_in_bytes",
-        "v1_cpu_quota": "/sys/fs/cgroup/cpu/cpu.cfs_quota_us",
-        "v1_cpu_period": "/sys/fs/cgroup/cpu/cpu.cfs_period_us",
-    }
-    for key, path in candidates.items():
-        value = read_text(path)
-        if value is not None:
-            found[key] = value
-    return {"files": found, "version": 2 if "memory.max" in found else (1 if found else None)}
+    own = {"v2": None, "v1": {}}
+    try:
+        for line in Path("/proc/self/cgroup").read_text().splitlines():
+            hierarchy, controllers, path = line.split(":", 2)
+            path = path or "/"
+            if hierarchy == "0" and controllers == "":
+                own["v2"] = path
+            else:
+                for controller in controllers.split(","):
+                    if controller:
+                        own["v1"][controller] = path
+    except (OSError, ValueError):
+        pass
+
+    if own["v2"] is not None:
+        base = "/sys/fs/cgroup" + ("" if own["v2"] == "/" else own["v2"])
+        for name in ("cpu.max", "memory.max", "memory.current", "pids.max"):
+            value = read_text(f"{base}/{name}")
+            if value is not None:
+                found[name] = value
+
+    memory_path = own["v1"].get("memory")
+    if memory_path is not None:
+        base = "/sys/fs/cgroup/memory" + ("" if memory_path == "/" else memory_path)
+        for key, name in (("v1_memory_limit", "memory.limit_in_bytes"),
+                          ("v1_memory_usage", "memory.usage_in_bytes")):
+            value = read_text(f"{base}/{name}")
+            if value is not None:
+                found[key] = value
+
+    cpu_path = own["v1"].get("cpu")
+    if cpu_path is not None:
+        base = "/sys/fs/cgroup/cpu" + ("" if cpu_path == "/" else cpu_path)
+        for key, name in (("v1_cpu_quota", "cpu.cfs_quota_us"),
+                          ("v1_cpu_period", "cpu.cfs_period_us")):
+            value = read_text(f"{base}/{name}")
+            if value is not None:
+                found[key] = value
+
+    version = 2 if any(k in found for k in ("cpu.max", "memory.max")) else (1 if found else None)
+    return {"files": found, "version": version, "own": own}
 
 
 def tool_versions():
@@ -212,18 +240,36 @@ def main():
     git_head = run(["git", "-C", str(LAB), "rev-parse", "HEAD"], timeout=10)
     git_status = run(["git", "-C", str(LAB), "status", "--porcelain", "--untracked-files=all"], timeout=10)
 
-    lab_disk = disk_paths["lab"]
-    free_gib = lab_disk.get("free_gib")
     mem_total_gib = gib(mem.get("MemTotal", 0))
     mem_available_gib = gib(mem.get("MemAvailable", 0))
     cpus = os.cpu_count() or 0
     docker_server = docker.get("server")
 
     blockers = []
-    if free_gib is None:
-        blockers.append("DISK_UNKNOWN")
-    elif free_gib < REQUIRED_DISK_GIB:
-        blockers.append(f"DISK_FREE_{free_gib}GiB_BELOW_{REQUIRED_DISK_GIB}GiB")
+
+    def disk_blockers(label, info):
+        if info.get("error"):
+            return [f"{label}_DISK_UNKNOWN"]
+        found = []
+        free = info.get("free_gib")
+        if free is None:
+            found.append(f"{label}_DISK_UNKNOWN")
+        elif free < REQUIRED_DISK_GIB:
+            found.append(f"{label}_DISK_FREE_{free}GiB_BELOW_{REQUIRED_DISK_GIB}GiB")
+        inodes_free = info.get("inodes_free")
+        if inodes_free is None:
+            found.append(f"{label}_INODES_UNKNOWN")
+        elif inodes_free < REQUIRED_INODES_FREE:
+            found.append(f"{label}_INODES_FREE_{inodes_free}_BELOW_{REQUIRED_INODES_FREE}")
+        return found
+
+    # Build contexts live in the lab tree and image layers in the Docker root;
+    # both must have room, not just the current directory.
+    blockers.extend(disk_blockers("LAB", disk_paths["lab"]))
+    if "docker_root" in disk_paths:
+        blockers.extend(disk_blockers("DOCKER_ROOT", disk_paths["docker_root"]))
+    else:
+        blockers.append("DOCKER_ROOT_DISK_UNKNOWN")
     if mem_total_gib < REQUIRED_MEM_TOTAL_GIB:
         blockers.append(f"MEM_TOTAL_{mem_total_gib}GiB_BELOW_{REQUIRED_MEM_TOTAL_GIB}GiB")
     if mem_available_gib < REQUIRED_MEM_AVAILABLE_GIB:
@@ -279,6 +325,7 @@ def main():
             "mem_total_gib": REQUIRED_MEM_TOTAL_GIB,
             "mem_available_gib": REQUIRED_MEM_AVAILABLE_GIB,
             "cpus": 2,
+            "inodes_free": REQUIRED_INODES_FREE,
         },
         "resource_feasible_for_docker_baseline": not blockers,
         "blockers": blockers,
