@@ -18,7 +18,7 @@ case "${1:-verify}" in
   *) echo "Usage: scripts/source [fetch|verify]" >&2; exit 2 ;;
 esac
 
-[[ -d source/.git ]]
+[[ -d source/.git && ! -L source && ! -L source/.git ]]
 [[ "$(git -C source rev-parse HEAD)" == "$MEDUSA_COMMIT" ]]
 [[ "$(git -C source rev-parse 'HEAD^{tree}')" == "$MEDUSA_TREE" ]]
 [[ "$(git -C source rev-parse --is-shallow-repository)" == true ]]
@@ -26,4 +26,7 @@ esac
 [[ -z "$(git -C source remote)" ]]
 [[ ! -e source/.git/objects/info/alternates ]]
 [[ -z "$(git -C source status --porcelain --untracked-files=all)" ]]
+[[ -z "$(git -C source ls-files --others)" ]]
+# This verifies the staging checkout, not a worker isolation boundary.
+# Export only the pinned tree (git archive), never its .git directory.
 printf 'commit=%s\ntree=%s\n' "$MEDUSA_COMMIT" "$MEDUSA_TREE"

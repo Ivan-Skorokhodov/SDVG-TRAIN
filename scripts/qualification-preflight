@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Read-only resource observation. No installation, build, model, or A/B.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+mkdir -p runs
+out=$(mktemp -d "$PWD/runs/qualification-preflight-XXXXXXXX")
+echo "Evidence: $out"
+{
+  date -u +%FT%TZ
+  uname -srm
+  nproc
+  free -h
+  df -h .
+  df -i .
+  ulimit -a
+  for file in /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max; do
+    if [[ -r $file ]]; then printf '%s: ' "$file"; cat "$file"; fi
+  done
+  for tool in git python3 node docker uv; do
+    if command -v "$tool" >/dev/null; then timeout 10s "$tool" --version || true; else echo "$tool: unavailable"; fi
+  done
+  if command -v docker >/dev/null; then
+    timeout 10s docker version || true
+    timeout 10s docker compose version || true
+  fi
+  echo '--- source ---'
+  if ! scripts/source verify; then echo 'SOURCE_NOT_VERIFIED'; fi
+  echo '--- lab ---'
+  git rev-parse HEAD
+  git status --porcelain --untracked-files=all
+  echo 'PRECHECK_ONLY: owner must confirm license, remaining budget, host isolation and execution scope.'
+} > "$out/preflight.log" 2>&1
+(cd "$out" && sha256sum preflight.log > SHA256SUMS)

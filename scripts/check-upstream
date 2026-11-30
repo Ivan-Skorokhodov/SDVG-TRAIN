@@ -39,9 +39,11 @@ const valid = result.success === true &&
   result.numTotalTestSuites === 1 && result.numPassedTestSuites === 1 &&
   result.numTotalTests === count && result.numPassedTests === count &&
   result.numFailedTests === 0 && result.numPendingTests === 0 &&
+  result.numTodoTests === 0 && result.numFailedTestSuites === 0 &&
+  result.numPendingTestSuites === 0 && result.wasInterrupted !== true &&
   suites?.length === 1 && suite.name === expectedPath && suite.status === "passed" &&
   assertions.length === count &&
-  assertions.every(test => test.status === "passed" && test.fullName) &&
+  assertions.every(test => test.status === "passed" && typeof test.fullName === "string" && test.fullName.trim().length > 0) &&
   new Set(names).size === count
 console.log(JSON.stringify({ expectedPath, expectedCount: count, observedCount: assertions.length, valid }))
 if (!valid) process.exitCode = 1
