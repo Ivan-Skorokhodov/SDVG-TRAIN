@@ -150,13 +150,15 @@ class PreflightLogicTests(unittest.TestCase):
         pre=load('qualification_preflight',ROOT/'scripts/qualification-preflight')
         temp=tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup)
         lab=Path(temp.name)
+        docker_root=lab/'docker-root'
+        docker_root.mkdir()
         original_lab=pre.LAB
         pre.LAB=lab
         try:
             pre.disk=lambda path:{'path':str(path),'total_gib':100,'free_gib':0.5,'used_percent':99,
                                   'inodes_total':1000,'inodes_free':0}
             pre.docker_state=lambda:{'available':True,'server':'test','compose':'test',
-                                     'info':{'docker_root_dir':'/var/lib/docker'},'system_df':{}}
+                                     'info':{'docker_root_dir':str(docker_root)},'system_df':{}}
             pre.meminfo=lambda:{'MemTotal':16*1024**3,'MemAvailable':8*1024**3}
             pre.tool_versions=lambda:{}
             pre.cache_sizes=lambda:{}
@@ -172,7 +174,7 @@ class PreflightLogicTests(unittest.TestCase):
         self.assertFalse(report['resource_feasible_for_docker_baseline'])
         joined=' '.join(report['blockers'])
         self.assertIn('DOCKER_ROOT_DISK_FREE_',joined)
-        self.assertIn('INODES_FREE_',joined)
+        self.assertIn('DOCKER_ROOT_INODES_FREE_',joined)
         self.assertIn('CGROUP_MEMORY_MAX_',joined)
         self.assertIn('CGROUP_CPU_MAX_',joined)
         self.assertIn('CGROUP_MEMORY_AVAILABLE_',joined)
