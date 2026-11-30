@@ -116,4 +116,93 @@ class SourceTests(unittest.TestCase):
         source.symlink_to(original,target_is_directory=True)
         self.assertNotEqual(self.invoke('verify').returncode,0)
 
+class PreflightTests(unittest.TestCase):
+    def test_preflight_emits_manifest_and_json(self):
+        temp=tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup)
+        lab=Path(temp.name)
+        (lab/'scripts').mkdir()
+        shutil.copy2(ROOT/'scripts/qualification-preflight',lab/'scripts/qualification-preflight')
+        (lab/'runs').mkdir()
+        proc=subprocess.run(['python3',str(lab/'scripts/qualification-preflight')],
+                            capture_output=True,text=True,timeout=180)
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        out=next((lab/'runs').glob('qualification-preflight-*'))
+        report=json.loads((out/'preflight.json').read_text())
+        self.assertEqual(report['schema'],'medusa-lab-preflight/1')
+        self.assertIsInstance(report['resource_feasible_for_docker_baseline'],bool)
+        self.assertIsInstance(report['blockers'],list)
+        self.assertIsInstance(report['elapsed_seconds'],float)
+        self.assertEqual(report['cost']['estimated_cost_usd'],0)
+        for key in ('host','source','requirements','gates_not_covered_here'):
+            self.assertIn(key,report)
+        for key in ('cgroup','disk','tools','services','caches','network'):
+            self.assertIn(key,report['host'])
+        checked=subprocess.run(['sha256sum','-c','SHA256SUMS'],cwd=out,capture_output=True,text=True)
+        self.assertEqual(checked.returncode,0,checked.stderr)
+        # A preflight is not an execution grant, even when resources look fine.
+        self.assertEqual(report['gates_not_covered_here']['runtime_scope_confirmed'],False)
+
+
+class CheckQualificationTests(unittest.TestCase):
+    def setUp(self):
+        temp=tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup)
+        self.root=Path(temp.name)
+        self.up=self.root/'up'; self.up.mkdir()
+        self.git(self.up,'init','-q')
+        (self.up/'tracked').write_text('tracked\n')
+        self.git(self.up,'add','.')
+        self.git(self.up,'-c','user.name=Test','-c','user.email=test@invalid','commit','-qm','base')
+        self.lab=self.root/'lab'
+        for name in ('source','check-qualification'):
+            target=self.lab/'scripts'/name; target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(ROOT/'scripts'/name,target)
+        shutil.copy2(ROOT/'scripts/qualification_packet.py',self.lab/'scripts/qualification_packet.py')
+        self.commit=self.git(self.up,'rev-parse','HEAD')
+        self.tree=self.git(self.up,'rev-parse','HEAD^{tree}')
+        (self.lab/'source.env').write_text(
+            f'MEDUSA_ORIGIN={self.up.as_uri()}\nMEDUSA_COMMIT={self.commit}\nMEDUSA_TREE={self.tree}\n')
+        fetched=subprocess.run(['bash',str(self.lab/'scripts/source'),'fetch'],capture_output=True,text=True)
+        self.assertEqual(fetched.returncode,0,fetched.stderr)
+        local=json.loads((ROOT/'qualification-17865.json').read_text())
+        local.update(upstream_commit=self.commit,upstream_tree=self.tree)
+        self.local=local
+        (self.lab/'qualification-17865.json').write_text(json.dumps(local))
+        self.packet=self.root/'packet'; self.packet.mkdir()
+        handoff={**local,'gates':[{'gate_id':g,'status':'PENDING'} for g in sorted(packet.GATES)]}
+        (self.packet/'owner-handoff.json').write_text(json.dumps(handoff))
+        self.write_manifest()
+
+    def git(self,path,*args):
+        return subprocess.check_output(['git','-C',str(path),*args],text=True).strip()
+
+    def write_manifest(self):
+        entries=[f'{hashlib.sha256((self.packet/"owner-handoff.json").read_bytes()).hexdigest()}  owner-handoff.json']
+        (self.packet/'SHA256SUMS').write_text('\n'.join(entries)+'\n')
+
+    def invoke(self):
+        return subprocess.run(['bash',str(self.lab/'scripts/check-qualification'),str(self.packet)],
+                              capture_output=True,text=True)
+
+    def test_valid_packet(self):
+        proc=self.invoke()
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        self.assertIn('"packet_integrity": "PASS"',proc.stdout)
+        self.assertIn('"authority_verified": false',proc.stdout)
+
+    def test_extra_file_rejected(self):
+        (self.packet/'extra').write_text('x')
+        proc=self.invoke()
+        self.assertNotEqual(proc.returncode,0)
+        self.assertIn('Manifest coverage mismatch',proc.stderr)
+
+    def test_wrong_gate_rejected(self):
+        handoff=json.loads((self.packet/'owner-handoff.json').read_text())
+        handoff['gates'][0]['status']='GREEN'
+        (self.packet/'owner-handoff.json').write_text(json.dumps(handoff))
+        self.write_manifest()
+        proc=self.invoke()
+        self.assertNotEqual(proc.returncode,0)
+        self.assertIn('Invalid gate status',proc.stderr)
+
+
 if __name__=='__main__': unittest.main()

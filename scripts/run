@@ -10,23 +10,45 @@ export LAB_IMAGE="medusa-lab:$project"
 . ./images.env
 compose=(docker compose --env-file images.env -p "$project")
 test_container="$project-tests"
+probe_container="$project-network-probe"
 started=$(date -u +%FT%TZ)
+
+# Remove every resource this attempt created and prove that nothing is left.
+cleanup_attempt() {
+  local rc=0
+  timeout 30s "${compose[@]}" logs --no-color > "$evidence/services.log" 2>&1 || true
+  if [[ ${test_started:-0} == 1 ]]; then
+    for suite in payment workflow; do
+      if ! timeout 15s docker cp "$test_container:/tmp/medusa-lab-reports/$suite.json" \
+        "$evidence/$suite.json" >> "$evidence/report-copy.log" 2>&1; then
+        if (( rc == 0 )); then rc=1; fi
+      fi
+    done
+    timeout 15s docker cp "$test_container:/tmp/medusa-lab-reports" \
+      "$evidence/reports" >> "$evidence/report-copy.log" 2>&1 || true
+    timeout 30s docker rm -f "$test_container" > "$evidence/test-cleanup.log" 2>&1 || rc=$?
+  fi
+  if [[ ${probe_started:-0} == 1 ]]; then
+    timeout 30s docker rm -f "$probe_container" > "$evidence/probe-cleanup.log" 2>&1 || rc=$?
+  fi
+  timeout 60s "${compose[@]}" down -v --remove-orphans > "$evidence/cleanup.log" 2>&1 || rc=$?
+  {
+    docker ps -a --filter "label=com.docker.compose.project=$project" --format '{{.Names}}'
+    docker volume ls --filter "label=com.docker.compose.project=$project" --format '{{.Name}}'
+    docker network ls --filter "name=^${project}_test$" --format '{{.Name}}'
+  } > "$evidence/cleanup-verify.log" 2>&1 || rc=$?
+  if [[ -s "$evidence/cleanup-verify.log" ]]; then
+    echo 'LEFTOVER_RESOURCES' >> "$evidence/cleanup-verify.log"
+    rc=1
+  fi
+  return "$rc"
+}
 
 finish() {
   local status=$? cleanup=0
   trap - EXIT
   if [[ ${runtime_started:-0} == 1 ]]; then
-    timeout 30s "${compose[@]}" logs --no-color > "$evidence/services.log" 2>&1 || true
-    if [[ ${test_started:-0} == 1 ]]; then
-      for suite in payment workflow; do
-        if ! timeout 15s docker cp "$test_container:/tmp/medusa-lab-reports/$suite.json" \
-          "$evidence/$suite.json" >> "$evidence/report-copy.log" 2>&1; then
-          if (( status == 0 )); then status=1; fi
-        fi
-      done
-      timeout 30s docker rm -f "$test_container" > "$evidence/test-cleanup.log" 2>&1 || cleanup=$?
-    fi
-    timeout 60s "${compose[@]}" down -v --remove-orphans > "$evidence/cleanup.log" 2>&1 || cleanup=$?
+    cleanup_attempt || cleanup=$?
   fi
   if [[ -s "$evidence/image-id" ]]; then
     timeout 30s docker image rm "$LAB_IMAGE" > "$evidence/image-cleanup.log" 2>&1 || cleanup=$?
@@ -59,6 +81,7 @@ fi
 timeout 20s docker version
 docker compose version
 "${compose[@]}" config --quiet
+"${compose[@]}" config > "$evidence/compose-config.yaml"
 
 context=$(mktemp -d "$PWD/runs/build-context-XXXXXXXX")
 git -C source archive --format=tar HEAD | tar -xf - -C "$context"
@@ -66,6 +89,18 @@ timeout --kill-after=15s 20m docker build --pull --build-arg "NODE_IMAGE=$NODE_I
   --iidfile "$evidence/image-id" --tag "$LAB_IMAGE" --file Dockerfile "$context"
 runtime_started=1
 timeout --kill-after=10s 3m "${compose[@]}" up -d --wait --wait-timeout 90 postgres redis
+# Record the digests actually present on the host, not only the requested pins.
+timeout 30s docker image inspect --format '{{.Id}} {{json .RepoDigests}}' \
+  "$POSTGRES_IMAGE" "$REDIS_IMAGE" > "$evidence/service-image-digests.txt" 2>&1 || true
+
+# Prove the internal network boundary and dependency reachability before Jest.
+probe_started=1
+timeout 120s "${compose[@]}" run --name "$probe_container" --no-deps -T \
+  medusa node /opt/medusa-lab/network-probe.js \
+  > "$evidence/network-probe.json" 2> "$evidence/network-probe.err"
+timeout 30s docker inspect --format '{{json .HostConfig}}' "$probe_container" \
+  > "$evidence/probe-hostconfig.json" 2>&1 || true
+
 test_started=1
 timeout --kill-after=15s 15m "${compose[@]}" run --name "$test_container" --no-deps -T \
   medusa /opt/medusa-lab/check-upstream

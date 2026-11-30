@@ -34,6 +34,7 @@ services:
       REDIS_URL: redis://localhost:6379
     volumes:
       - ./scripts/check-upstream:/opt/medusa-lab/check-upstream:ro
+      - ./scripts/network-probe.js:/opt/medusa-lab/network-probe.js:ro
     network_mode: service:redis
 networks:
   test:
