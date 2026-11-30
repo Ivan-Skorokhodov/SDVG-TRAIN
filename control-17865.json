@@ -1,0 +1,38 @@
+{
+  "schema": "sdvg-medusa-control-candidate/1",
+  "control_id": "MEDUSA-17865-CONTROL",
+  "stage": "CALIBRATION_CONTROL",
+  "classification": [
+    "CALIBRATION_CONTROL",
+    "ISSUE_DERIVED_ADAPTED_TASK"
+  ],
+  "hard_candidate": false,
+  "pristine": false,
+  "model_task_difficulty": "UNMEASURED",
+  "source": {
+    "repo": "https://github.com/medusajs/medusa",
+    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "version": "2.23.0",
+    "license_scope": "core packages MIT; Enterprise only packages/modules/rbac, packages/modules/providers/auth-oidc, packages/modules/audit"
+  },
+  "candidate_artifacts": {
+    "candidate_task": "CONTROL_TASK_17865/CANDIDATE_TASK_EN.md",
+    "private_plan": "CONTROL_TASK_17865/PRIVATE_EVALUATION_PLAN_RU.md",
+    "readme": "CONTROL_TASK_17865/README_RU.md"
+  },
+  "status": {
+    "baseline_repro": "NOT_RUN",
+    "oracle": "NOT_BUILT",
+    "preservation_checks": "DESIGN_ONLY",
+    "negative_controls": "DESIGN_ONLY",
+    "full_sdvg": "NOT_VERIFIED",
+    "ready_for_ab": false,
+    "main_ab_authorized": false
+  },
+  "approvals_required": [
+    "owner approval of the public control task and six obligations",
+    "owner decision on unrelated-customer concurrency if it is to become mandatory",
+    "owner approval of Oracle scope and hidden test policy before implementation"
+  ]
+}

@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Regenerate sdvg/refs.json without a full Medusa checkout.
+
+The canonical prepare-sdvg checks out the full pinned tree and commits scenario
+edits. That needs several hundred MiB and a writable worktree. This script
+produces the same commits from Git tree objects alone: it reads the base tree,
+writes only the changed blobs, updates a temporary index and calls
+commit-tree with the same fixed metadata. Unchanged blobs are never read.
+
+The result is byte-identical to prepare-sdvg when both use the same base,
+cases.json and edit text. scripts/prepare-sdvg-refs --check verifies that.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+STAMP = "2026-11-26T00:00:00Z"
+COMMIT_ENV = {
+    **os.environ,
+    "GIT_AUTHOR_NAME": "Medusa Lab",
+    "GIT_AUTHOR_EMAIL": "medusa-lab@local.invalid",
+    "GIT_AUTHOR_DATE": STAMP,
+    "GIT_COMMITTER_NAME": "Medusa Lab",
+    "GIT_COMMITTER_EMAIL": "medusa-lab@local.invalid",
+    "GIT_COMMITTER_DATE": STAMP,
+}
+
+REMOVE_KWD = ('      ["kwd", 1.23456, 1.235],\n', "")
+EDITS = {
+    "docs-only": (
+        "doc",
+        "- Handle provider webhook events.\n",
+        "- Handle provider webhook events.\n"
+        "- Use the payment currency's precision when comparing capture and refund amounts.\n",
+    ),
+    "safe-refactor": (
+        "service",
+        '      precision = Intl.NumberFormat(undefined, {\n'
+        '        style: "currency",\n'
+        "        currency: currencyCode,\n"
+        "      }).resolvedOptions().maximumFractionDigits",
+        "      const format = Intl.NumberFormat(undefined, {\n"
+        '        style: "currency",\n'
+        "        currency: currencyCode,\n"
+        "      })\n"
+        "      precision = format.resolvedOptions().maximumFractionDigits",
+    ),
+    "currency-regression": (
+        "service",
+        "      }).resolvedOptions().maximumFractionDigits",
+        "      }).resolvedOptions().maximumFractionDigits\n"
+        "      precision = Math.min(precision, 2)",
+    ),
+    "test-only": ("test", *REMOVE_KWD),
+    "masked-regression": ("test", *REMOVE_KWD),
+}
+
+
+def run(repo, *args, inp=None, env=None, check=True):
+    proc = subprocess.run(
+        ["git", "-C", str(repo), "-c", "core.hooksPath=/dev/null",
+         "-c", "commit.gpgSign=false", *args],
+        input=inp, text=True, capture_output=True, env=env or COMMIT_ENV,
+    )
+    if check and proc.returncode != 0:
+        raise SystemExit(f"git {' '.join(args)} failed: {proc.stderr.strip()}")
+    return proc
+
+
+def text(repo, *args):
+    return run(repo, *args).stdout.strip()
+
+
+def raw(repo, *args):
+    return run(repo, *args).stdout
+
+
+def blob(repo, content):
+    return run(repo, "hash-object", "-w", "--stdin", inp=content).stdout.strip()
+
+
+def tree_with(repo, base_tree, changes):
+    fd, index = tempfile.mkstemp(prefix="sdvg-index-")
+    os.close(fd)
+    env = {**COMMIT_ENV, "GIT_INDEX_FILE": index}
+    try:
+        run(repo, "read-tree", base_tree, env=env)
+        for path, oid in changes.items():
+            run(repo, "update-index", "--add", "--cacheinfo",
+                f"100644,{oid},{path}", env=env)
+        return text_with_env(repo, env, "write-tree")
+    finally:
+        os.unlink(index)
+
+
+def text_with_env(repo, env, *args):
+    return run(repo, *args, env=env).stdout.strip()
+
+
+def commit(repo, tree, parent, message):
+    return text(repo, "commit-tree", tree, "-p", parent, "-m", message)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--repo", required=True, type=Path,
+                   help="Git repository containing the base commit/tree (full or blobless)")
+    p.add_argument("--base", required=True, help="base commit OID")
+    p.add_argument("--cases", type=Path, default=Path("sdvg/cases.json"))
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--patches-out", type=Path,
+                   help="optional SHA-256 manifest of base..ref patches")
+    p.add_argument("--check", type=Path,
+                   help="compare generated identities with an existing refs.json")
+    args = p.parse_args()
+
+    repo = args.repo.resolve()
+    if not (repo / ".git").exists() and not (repo / ".git").is_file():
+        raise SystemExit(f"Not a Git repository: {repo}")
+    base_commit = text(repo, "rev-parse", args.base)
+    base_tree = text(repo, "rev-parse", f"{base_commit}^{{tree}}")
+    spec = json.loads(args.cases.read_text(encoding="utf-8"))
+    paths = spec["paths"]
+
+    commits = {"base": base_commit}
+    trees = {"base": base_tree}
+    patches = {}
+    for case in spec["cases"]:
+        ref = case["ref"]
+        if ref not in EDITS:
+            raise SystemExit(f"No edit definition for {ref}")
+        kind, before, after = EDITS[ref]
+        parent = commits[case["parent"]]
+        parent_tree = trees[case["parent"]]
+        path = paths[kind]
+        content = raw(repo, "show", f"{parent}:{path}")
+        if content.count(before) != 1:
+            raise SystemExit(
+                f"Edit site for {ref} occurs {content.count(before)} times in {path}")
+        changed = content.replace(before, after, 1)
+        new_blob = blob(repo, changed)
+        new_tree = tree_with(repo, parent_tree, {path: new_blob})
+        new_commit = commit(repo, new_tree, parent, f"Lab scenario: {ref}")
+        commits[ref] = new_commit
+        trees[ref] = new_tree
+        patch = raw(repo, "diff", f"{base_commit}..{new_commit}")
+        patches[ref] = hashlib.sha256(patch.encode("utf-8")).hexdigest()
+
+    identities = {
+        ref: {
+            "commit": commits[ref],
+            "tree": trees[ref],
+            "changed_paths": text(repo, "diff", "--name-only",
+                                  base_commit, commits[ref]).splitlines(),
+        }
+        for ref in ["base", *(case["ref"] for case in spec["cases"])]
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(identities, indent=2) + "\n", encoding="utf-8")
+    if args.patches_out:
+        args.patches_out.parent.mkdir(parents=True, exist_ok=True)
+        lines = [f"{patches[ref]}  base..{ref}" for ref in patches]
+        args.patches_out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    if args.check:
+        expected = json.loads(args.check.read_text(encoding="utf-8"))
+        if expected != identities:
+            print("IDENTITY_MISMATCH", file=sys.stderr)
+            print(json.dumps({"expected": expected, "observed": identities},
+                             indent=2), file=sys.stderr)
+            return 1
+        print("IDENTITY_MATCH", file=sys.stderr)
+
+    print(json.dumps({"base": base_commit, "tree": base_tree,
+                      "refs": identities, "patch_sha256": patches}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

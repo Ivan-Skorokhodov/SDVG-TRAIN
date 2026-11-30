@@ -1,5 +1,8 @@
 # Исторический аудит стенда Medusa
 
+> **HISTORICAL / 30.11.2026.** Документ сохранён под исходной identity `542caefc` / 2.22.7. Актуальный control pin — `9ae9e32` / 2.23.0; см. [SOURCE_REPIN](docs/SOURCE_REPIN_9AE9E32_RU.md), [READINESS_MATRIX_RU](READINESS_MATRIX_RU.md), [CONTROL_TASK](CONTROL_TASK_17865/README_RU.md). Не использовать этот файл как текущий статус без этих документов.
+
+
 Актуальное состояние этапа Q зафиксировано в [статусе квалификации](qualification-17865.json). Таблицы ниже сохранены как исторические наблюдения автора стенда.
 
 **Решение для #17865** — `INCONCLUSIVE`. Стенд готовит техническую базу квалификации. `READY_FOR_AB=false`, `MODEL_TASK_DIFFICULTY=UNMEASURED`, `BASELINE_REPRO=NOT_RUN`, `INDEPENDENT_ORACLE=NOT_BUILT`.

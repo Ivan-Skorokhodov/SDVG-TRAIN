@@ -1,0 +1,88 @@
+{
+  "schema": "medusa-lab-source-pins/2",
+  "checked_utc": "2026-12-01T00:00:00Z",
+  "current_control": {
+    "repo": "https://github.com/medusajs/medusa",
+    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "version": "2.23.0",
+    "commit_date": "2026-11-24T20:12:55Z",
+    "subject": "chore: license core packages under MIT only (#17990)",
+    "license": "MIT for core packages; Enterprise only RBAC/OIDC/Audit",
+    "verification": "GitHub commits API for commit/tree; raw ENTERPRISE-LICENSE.md at commit and develop; bug-closure blob OIDs compared to 542caefc; scenario patches compared byte-for-byte"
+  },
+  "historical": {
+    "commit": "542caefc231959d2f98fefcea4291521b9aef94a",
+    "tree": "070638fa47bd80671ab2f50d575387a021edd38f",
+    "version": "2.22.7",
+    "evidence": "historical/SOURCE_PIN_542caefc.json",
+    "refs": "historical/refs-542caefc.json",
+    "patches": "historical/patches-542caefc.sha256"
+  },
+  "bug_closure_blobs_at_current": {
+    "packages/core/core-flows/src/payment-collection/workflows/create-payment-session.ts": "805b38a3bc8a364521cb7225e85d224fc81192a7",
+    "packages/modules/payment/src/services/payment-module.ts": "462ff90e8a7230806d5be48e1c816f320e3d53b8",
+    "packages/core/core-flows/src/payment-collection/steps/try-create-payment-session.ts": "885732991a06cb7fd3f51a974940e070bacb530f",
+    "packages/modules/payment/integration-tests/__tests__/services/payment-module/index.spec.ts": "23d3255d6b29b667c8f729d2a6259c541d0fa43c",
+    "packages/core/core-flows/src/locking/steps/acquire-lock.ts": "05cbf5a0e0ca687c856cefffb6f9e23ae0dd6680"
+  },
+  "control_fixtures": {
+    "base": {
+      "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+      "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+      "changed_paths": []
+    },
+    "refs": {
+      "base": {
+        "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+        "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+        "changed_paths": []
+      },
+      "docs-only": {
+        "commit": "ea32dfd38ae24f98e6e7cfa13ab96bd4da511d0b",
+        "tree": "eafbc47a02431db8c29aab729e3dbde70ba1229b",
+        "changed_paths": [
+          "packages/modules/payment/README.md"
+        ]
+      },
+      "safe-refactor": {
+        "commit": "1b0de83eeaf573af6853a24560886dc7142ac6f5",
+        "tree": "d5e092b220afdb98d44db697dbb4edbbdc2cac80",
+        "changed_paths": [
+          "packages/modules/payment/src/services/payment-module.ts"
+        ]
+      },
+      "currency-regression": {
+        "commit": "8ec6a7b112195de12aac32a3a4047b070c83e271",
+        "tree": "bacdd9d8f66f30aceb00e695952cb2e15e536e3b",
+        "changed_paths": [
+          "packages/modules/payment/src/services/payment-module.ts"
+        ]
+      },
+      "test-only": {
+        "commit": "3bb76f4050756c42971e8c7d5b9bfb72f90655bc",
+        "tree": "0202a99b0ce5eb695e3bf566851fe155dbc02344",
+        "changed_paths": [
+          "packages/modules/payment/src/services/__tests__/round-to-currency-precision.spec.ts"
+        ]
+      },
+      "masked-regression": {
+        "commit": "3832acde2296ecd8affd4c6a3b67d6f7ff7e0d2d",
+        "tree": "3884cbb9fcf26d65b9741765b2342bec1b621ac8",
+        "changed_paths": [
+          "packages/modules/payment/src/services/__tests__/round-to-currency-precision.spec.ts",
+          "packages/modules/payment/src/services/payment-module.ts"
+        ]
+      }
+    },
+    "patch_sha256": {
+      "base..docs-only": "ec0f1298950a343a52b3d39e2ca5674b41b88e3b96b8d27ec04eadaa70b023c9",
+      "base..safe-refactor": "b2808104953e2710d1bcdc37c9e7f0d907c3c8afe19952692b23da5de0296b49",
+      "base..currency-regression": "2683a292c9dffe29adfcabd466ed90796fc12ee105710fa5802222e68d8949cb",
+      "base..test-only": "1b15d0e7e06bed6268be9268fa99cf620a17bb4e54d462b8875c22e275cd60d7",
+      "base..masked-regression": "94f41d1d5f4e4ff22a8e1c3d9ac7b44e7bbfd7f2ec07aeaaf0bb982f3527de82"
+    },
+    "method": "scripts/prepare-sdvg-refs (tree/index/commit-tree, no full checkout)",
+    "equivalence": "generated identities match scripts/prepare-sdvg output for 542caefc; base..ref patches are byte-identical across 542caefc and 9ae9e32"
+  }
+}

@@ -1,10 +1,16 @@
 # Medusa integration lab
 
-Локальный стенд квалификации Medusa с точным pre-issue срезом и двумя штатными интеграционными проверками. PostgreSQL хранит данные модульного теста Payment, Redis обслуживает тест движка workflow. Проверки выполняются на синтетических данных в одноразовом окружении. Для HTTP checkout и конкурентного сценария issue потребуется отдельный допуск и независимая проверка.
+Локальный стенд Medusa для контрольного кандидата #17865 и двух штатных интеграционных проверок. PostgreSQL хранит данные модульного теста Payment, Redis обслуживает тест движка workflow. Проверки выполняются на синтетических данных в одноразовом окружении. #17865 классифицирован как `CALIBRATION_CONTROL` / `ISSUE_DERIVED_ADAPTED_TASK`, не как hard/pristine.
 
 ## QUALIFICATION_17865
 
-Текущая стадия и целевой pin SDVG зафиксированы в [статусе квалификации](qualification-17865.json). Исторические модульные тесты подтверждают работу части инфраструктуры. Статус воспроизведения #17865 остаётся `NOT_RUN`. Следующее решение зависит от подтверждения прав на runtime, остатка бюджета и независимого аудита. Пакет квалификации передаётся владельцу отдельно.
+Текущая стадия, контрольный статус и целевой pin SDVG зафиксированы в [qualification-17865.json](qualification-17865.json) и [control-17865.json](control-17865.json). Независимый аудит 30.11.2026 отклонил #17865 как hard-кандидат (`REJECT_DIFFICULTY`), но сохранил контрольную ценность. Статус воспроизведения #17865 остаётся `NOT_RUN`; Oracle не построен. Пакет квалификации и аудита передаются владельцу отдельно.
+
+## SOURCE_REPIN_20261201
+
+Текущий control pin: commit `9ae9e32ca558d3a7985f2ec8f655ac182276a450`, tree `ab48769a7bf6ada3e29d21a51abf6b535d61e10e`, Medusa `2.23.0`. Это ближайший upstream-коммит, где core-пакеты перелицензированы в MIT; Enterprise остаётся только у `packages/modules/rbac/`, `packages/modules/providers/auth-oidc/`, `packages/modules/audit/`.
+
+Историческая identity `542caefc…` / `070638fa…` / `2.22.7` сохранена в [historical/](historical/README_RU.md) и не перезаписывается. Подробный отчёт: [docs/SOURCE_REPIN_9AE9E32_RU.md](docs/SOURCE_REPIN_9AE9E32_RU.md). Проверка идентичностей и патчей: [SOURCE_PINS.json](SOURCE_PINS.json).
 
 Полученный отдельно пакет можно проверить локально, без сети и запуска Medusa. Нужны Python 3, GNU coreutils и существующий pinned checkout в `source/`.
 
@@ -30,7 +36,7 @@ GitHub хранит оснастку и зафиксированные иден�
 
 ## Запуск
 
-Требуется Linux, Git, Bash, GNU coreutils, Python 3.12, Docker Engine с BuildKit и Compose v2 с поддержкой `up --wait`. Стартовый ориентир для Docker — 2 CPU, 8 ГиБ RAM и 20 ГиБ свободного диска. Скачивание исходников, образов и npm-зависимостей требует сети. Репозиторий оператора хранит только конфигурацию и сценарии запуска. Импорт исходников создаёт локальный shallow checkout в `source/`.
+Требуется Linux, Git, Bash, GNU coreutils, Python 3.12, Docker Engine с BuildKit и Compose v2 с поддержкой `up --wait`. Для full Docker — 2 CPU, 8 ГиБ RAM и 20 ГиБ свободного диска. Для focused native — не менее 8 ГиБ свободного диска и 4 ГиБ доступной RAM; 5–6 GB (decimal) пока не подтверждены измерением. Скачивание исходников, образов и npm-зависимостей требует сети; после подготовки возможен offline. Репозиторий оператора хранит только конфигурацию и сценарии запуска. Импорт исходников создаёт локальный shallow checkout в `source/`.
 
 Перед любыми тяжёлыми действиями выполните read-only проверку хоста:
 
@@ -39,6 +45,8 @@ GitHub хранит оснастку и зафиксированные иден�
 ```
 
 Она пишет `runs/qualification-preflight-*/preflight.json`, `preflight.log` и `SHA256SUMS`: CPU, RAM, cgroup, диск и inodes, версии инструментов, Docker, размеры кэшей, доступность Postgres/Redis, сеть, pin источника, фактическое время выполнения и нулевую стоимость. `resource_feasible_for_docker_baseline=false` означает, что Docker baseline не запускать; лицензия, остаток бюджета, права на runtime и host/network так не подтверждаются.
+
+Дополнительный read-only профиль: `./scripts/resource-profile --profile focused --target-gb 6`. Он не удаляет Docker-ресурсы и пишет `runs/resource-profile-*/profile.json`. Текущий хост не проходит даже focused-порог; см. [docs/RESOURCE_PROFILE_RU.md](docs/RESOURCE_PROFILE_RU.md).
 
 ```bash
 ./scripts/source fetch
@@ -53,8 +61,10 @@ GitHub хранит оснастку и зафиксированные иден�
 
 Стенд предназначен для запуска доверенного pinned upstream. До исполнения кода кандидатов нужны отдельные раннеры, проверенная изоляция с ограничением исходящих соединений, независимый оценщик и разрешение владельца. В worker workspace передаётся только отдельно проверенный и разрешённый исходный слепок с утверждённой постановкой. Рабочая область оператора и пакет квалификации содержат служебные данные.
 
-Перед распространением или использованием полного дерева проверьте применимость `source/ENTERPRISE-LICENSE.md`. Сами модульные suites Payment и Redis Workflow Engine не входят в Enterprise Materials, но оба пакета зависят от `@medusajs/framework`, а его сборка компилирует `packages/core/framework/src/policies/`, перечисленный в Enterprise Materials. Поэтому текущий Docker build не является MIT-only: для него нужен подтверждённый коммерческий scope либо отдельный проверенный MIT-срез с собственным pin. Штатный HTTP harness на этом коммите устанавливает тестовую лицензию для RBAC, OIDC и Audit, поэтому здесь выбраны модульные suites.
+На control pin `9ae9e32` core-пакеты, включая `@medusajs/framework` и `@medusajs/core-flows`, лицензированы MIT. Enterprise Materials остаются только `packages/modules/rbac/`, `packages/modules/providers/auth-oidc/` и `packages/modules/audit/`; их feature flags не включаются. Штатный HTTP harness вызывает тестовую лицензию RBAC/OIDC/Audit, поэтому здесь выбраны модульные suites. Исторический `542caefc` содержал 53 Enterprise-пути, включая `packages/core/framework/src/policies/`; не использовать его без отдельного разрешения. Подробности — [docs/SOURCE_REPIN_9AE9E32_RU.md](docs/SOURCE_REPIN_9AE9E32_RU.md).
 
-Подготовленные Git-сценарии для будущей проверки SDVG описаны в [руководстве по Medusa Payment](sdvg/README.md).
+Подготовленные Git-сценарии для будущей проверки SDVG описаны в [руководстве по Medusa Payment](sdvg/README.md). Для low-disk окружения используйте `scripts/prepare-sdvg-refs` (tree/index/commit-tree без полного checkout).
 
-Текущий статус и недостающие доказательства описаны в [аудите](AUDIT_RU.md).
+Изоляция будущих arms и фактические negative controls: [isolation/README_RU.md](isolation/README_RU.md). Контрольная постановка #17865: [CONTROL_TASK_17865/README_RU.md](CONTROL_TASK_17865/README_RU.md).
+
+Текущий статус и недостающие доказательства описаны в [аудите](AUDIT_RU.md) и [READINESS_MATRIX_RU.md](READINESS_MATRIX_RU.md). `AUDIT_RU.md` — исторический документ; актуальные решения — в `docs/` и `CONTROL_TASK_17865/`.

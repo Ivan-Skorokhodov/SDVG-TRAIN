@@ -1,0 +1,17 @@
+{
+  "schema": "medusa-historical-source-pin/1",
+  "identity": "MEDUSA-542caefc-PRE-ISSUE-BASE",
+  "repo": "https://github.com/medusajs/medusa",
+  "commit": "542caefc231959d2f98fefcea4291521b9aef94a",
+  "tree": "070638fa47bd80671ab2f50d575387a021edd38f",
+  "version": "2.22.7",
+  "commit_date": "2026-11-16T17:45:35+01:00",
+  "license_scope": "MIT except 53 Enterprise paths in ENTERPRISE-LICENSE.md; framework build compiles packages/core/framework/src/policies/",
+  "status": "HISTORICAL_QUALIFICATION_BASE_NOT_CURRENT_CONTROL_PIN",
+  "evidence": [
+    "MEDUSA_QUALIFICATION/EVIDENCE/pins.txt",
+    "MEDUSA_QUALIFICATION/EVIDENCE/license-scope.log",
+    "MEDUSA_QUALIFICATION/EVIDENCE/refs-reproduction.log"
+  ],
+  "note": "Preserved under its original identity. Do not overwrite with the 2026-12-01 re-pin. New control pin is 9ae9e32 / ab48769a."
+}

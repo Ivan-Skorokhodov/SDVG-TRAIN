@@ -1,19 +1,31 @@
 {
   "qualification_id": "SDVG-MEDUSA-17865",
   "stage": "QUALIFICATION",
-  "upstream_commit": "542caefc231959d2f98fefcea4291521b9aef94a",
-  "upstream_tree": "070638fa47bd80671ab2f50d575387a021edd38f",
-  "lab_commit": "463dc9b29ce2828e3ce9dcfd90254ec613e65997",
-  "qualification": "INCONCLUSIVE",
+  "qualification": "REJECTED_AS_HARD",
+  "hard_candidate_preliminary": false,
+  "calibration_control": true,
+  "classification": [
+    "CALIBRATION_CONTROL",
+    "ISSUE_DERIVED_ADAPTED_TASK"
+  ],
+  "upstream_commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+  "upstream_tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+  "upstream_version": "2.23.0",
+  "historical_qualification_pin": {
+    "commit": "542caefc231959d2f98fefcea4291521b9aef94a",
+    "tree": "070638fa47bd80671ab2f50d575387a021edd38f",
+    "version": "2.22.7",
+    "evidence": "historical/SOURCE_PIN_542caefc.json"
+  },
+  "license_scope": "CORE_MIT_AFTER_9AE9E32_ENTERPRISE_RBAC_OIDC_AUDIT",
   "baseline_repro": "NOT_RUN",
   "oracle_feasibility": "UNKNOWN",
   "independent_oracle": "NOT_BUILT",
   "model_task_difficulty": "UNMEASURED",
-  "hard_candidate_preliminary": false,
-  "license_scope": "UNRESOLVED_FULL_TREE",
   "full_sdvg_treatment": "NOT_VERIFIED",
   "sdvg_target_commit": "81f32bc881fb202eccca82f9182756c19006e79c",
   "ready_for_ab": false,
   "main_ab_authorized": false,
-  "production_trust": false
+  "production_trust": false,
+  "base_lab_commit": "a529ff03e138142a94441fa54c6d5330b44aefaf"
 }

@@ -1,0 +1,11 @@
+PASS  host positive control: external TCP 1.1.1.1:443 reachable
+PASS  candidate source is visible
+PASS  no .git in candidate mount
+PASS  private evaluator file is not mounted
+PASS  shared private workspace is not mounted
+PASS  external TCP egress blocked inside namespace
+PASS  external GitHub access blocked inside namespace
+PASS  search-engine access blocked inside namespace
+PASS  source mount is read-only
+PASS  git history is not readable in candidate mount
+RESULT=PASS

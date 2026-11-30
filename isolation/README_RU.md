@@ -1,0 +1,73 @@
+# Изоляция будущих arms — дизайн и фактические negative controls
+
+## Статус
+
+| Контроль | Статус |
+|---|---|
+| bwrap netns + mount negative controls | **PASS** (`verify_negative_controls.sh`, 01.12.2026) |
+| Candidate-safe export без `.git` | **PASS** (локальный синтетический тест; для Medusa нужен `git archive` точного tree) |
+| Private/evaluator file masking | **PASS** в bwrap-тесте |
+| Host-level egress deny для production | **DESIGN ONLY** (нужен отдельный host/root netns) |
+| Model gateway allowlist | **DESIGN ONLY** (нет gateway в текущей среде) |
+| Separate UID / multi-user boundary | **NOT_IMPLEMENTED** (текущий тест same-UID) |
+| cgroup memory/cpu/pids limits | **DESIGN ONLY** |
+| Docker socket isolation | **DESIGN ONLY** (не монтировать socket в arm) |
+
+## Что доказано фактически
+
+`verify_negative_controls.sh` запускает bwrap с `--unshare-net --unshare-pid --unshare-ipc --unshare-uts`, минимальным root, read-only candidate mount и tmpfs `/tmp`/`/work`.
+
+Проверено:
+
+1. Host имеет внешний TCP egress (`1.1.1.1:443`).
+2. Внутри namespace внешний TCP egress **заблокирован**.
+3. `https://api.github.com` и `https://www.google.com` недоступны.
+4. Candidate source виден, но `.git` отсутствует.
+5. Private evaluator file не смонтирован.
+6. `/tmp/opencode` не смонтирован.
+7. Source mount read-only; запись не проходит.
+8. `git rev-parse` в candidate mount не работает.
+
+Это **не** production sandbox: тот же UID, bwrap user/mount namespace, нет cgroup-лимитов и gateway. Это воспроизводимый negative-control harness, который нужно повторить на реальном arm host.
+
+## Production-дизайн
+
+### Сеть
+
+- Отдельный network namespace на arm.
+- nftables: `policy drop` для output; allow loopback; allow только model gateway IP:port (и DNS через gateway, если нужен).
+- Никакого default route в интернет; gateway — единственный разрешённый endpoint.
+- Negative tests изнутри arm: GitHub, поисковики, произвольный IP → deny; gateway → allow; сохранять exit codes.
+- Prompt-инструкции не считаются контролем.
+
+Пример — `nftables.example` (не применять без review).
+
+### Файлы
+
+- Candidate export: `git archive` точного commit/tree, без `.git`, без patch, без future history.
+- Evaluator private: отдельный UID/host; в arm не монтируется.
+- Source mount read-only; writable только `/work`.
+- `HOME` и `/tmp` — tmpfs; нет `/tmp/opencode`, нет host secrets, нет Docker socket.
+- Проверка: `find / -name '*gold*'`, `test ! -e .git`, hash source before/after.
+
+### Процесс и ресурсы
+
+- Отдельный UID/user namespace, cgroup v2: memory.max, cpu.max, pids.max.
+- Один arm за раз или последовательно на одном host с отдельными namespace; одинаковые лимиты.
+- Свой ephemeral PostgreSQL/Redis; не использовать shared 5432/6379.
+- Модель — только через gateway; metadata запросов (model, alias, request id, tokens) сохраняется.
+- Все попытки, включая aborted/timeout, — в ledger.
+
+### Одинаковость arms
+
+- Одинаковые source bytes, task digest, public docs, dependency cache, model alias, лимиты.
+- Разные только treatment-механизмы SDVG; SDVG не получает private gold/hints.
+- Перед запуском — frozen prereg; после — blind evaluation.
+
+## Ограничения текущего доказательства
+
+- Same-UID bwrap не защищает от чтения файлов, которые уже доступны пользователю; production требует отдельного UID/host.
+- Нет реального gateway, поэтому allowlist не проверен positive-тестом.
+- Нет cgroup-лимитов в тесте.
+- Docker socket не проверялся, потому что не монтировался; в production его быть не должно.
+- Для Medusa candidate export нужен реальный `git archive` после re-pin; синтетический тест доказывает механизм, не байты Medusa.

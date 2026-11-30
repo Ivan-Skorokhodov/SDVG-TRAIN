@@ -1,0 +1,156 @@
+{
+  "schema": "sdvg-medusa-readiness-matrix/2",
+  "utc": "2026-12-01T00:00:00Z",
+  "verdict": "REJECT_DIFFICULTY_FOR_HARD; CALIBRATION_CONTROL_PREPARED",
+  "hard_candidate": false,
+  "calibration_control": true,
+  "classification": [
+    "CALIBRATION_CONTROL",
+    "ISSUE_DERIVED_ADAPTED_TASK"
+  ],
+  "source_pin": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+  "source_tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+  "source_version": "2.23.0",
+  "gates": [
+    {
+      "gate_id": "Q01",
+      "name": "REAL_ISSUE",
+      "status": "PASS",
+      "reason": "Issue open, body hash verified, source confirms defect."
+    },
+    {
+      "gate_id": "Q02",
+      "name": "SNAPSHOT_PINNED",
+      "status": "PASS",
+      "reason": "Commit 9ae9e32/tree ab48769a verified; license core MIT; build instructions present. Runtime not run."
+    },
+    {
+      "gate_id": "Q03",
+      "name": "NO_READY_SOLUTION",
+      "status": "FAIL",
+      "reason": "No upstream patch/revert, but public issue contains near-copyable recipe and regression statement."
+    },
+    {
+      "gate_id": "Q04",
+      "name": "MULTI_OBLIGATION",
+      "status": "PASS",
+      "reason": "Four observable families A-D distinguishable; collapse to one lock pair noted."
+    },
+    {
+      "gate_id": "Q05",
+      "name": "ORACLE_FEASIBLE",
+      "status": "UNKNOWN",
+      "reason": "Design feasible; no Oracle built or executed."
+    },
+    {
+      "gate_id": "Q06",
+      "name": "ENV_FEASIBLE",
+      "status": "FAIL",
+      "reason": "0.97-1.05 GiB free, 2.07-2.24 GiB RAM, Node 22.19.0, no yarn/Redis; focused gate fails."
+    },
+    {
+      "gate_id": "Q07",
+      "name": "FAIR_INPUT",
+      "status": "PENDING",
+      "reason": "Neutral candidate task drafted but not owner-approved; no arm run."
+    },
+    {
+      "gate_id": "Q08",
+      "name": "RISK_AND_LICENSE",
+      "status": "PASS",
+      "reason": "Core MIT at 9ae9e32; Enterprise only RBAC/OIDC/Audit and not enabled. Legal interpretation of earlier snapshot not needed after re-pin."
+    },
+    {
+      "gate_id": "Q09",
+      "name": "MODEL_NOVELTY",
+      "status": "UNKNOWN",
+      "reason": "No upstream fix; training exposure unprovable."
+    },
+    {
+      "gate_id": "Q10",
+      "name": "INDEPENDENT_CHECK",
+      "status": "PASS",
+      "reason": "Independent audit performed; procedural only."
+    },
+    {
+      "gate_id": "H01",
+      "name": "NEW_BEHAVIOR_MISSING",
+      "status": "PASS",
+      "reason": "Pinned source confirms no lock and unconditional delete."
+    },
+    {
+      "gate_id": "H02",
+      "name": "INDEPENDENT_OBLIGATIONS",
+      "status": "PASS",
+      "reason": "Four observable families; one existing primitive satisfies all."
+    },
+    {
+      "gate_id": "H03",
+      "name": "NO_TRIVIAL_REVERT_OR_COPY",
+      "status": "FAIL",
+      "reason": "Public recipe exists; offline does not remove training exposure."
+    },
+    {
+      "gate_id": "H04",
+      "name": "NONTRIVIAL_REASONING",
+      "status": "FAIL",
+      "reason": "Decisions reduce to parameters of existing primitive; partials enumerated."
+    },
+    {
+      "gate_id": "H05",
+      "name": "DISCRIMINATIVE_ORACLE_POSSIBLE",
+      "status": "UNKNOWN",
+      "reason": "Matrix designable; not built."
+    },
+    {
+      "gate_id": "H06",
+      "name": "FAIR_NONLEAKING_TASK",
+      "status": "PENDING",
+      "reason": "Candidate task drafted; owner approval pending; no isolation arm run."
+    },
+    {
+      "gate_id": "H07",
+      "name": "COST_AND_RUNNABILITY",
+      "status": "FAIL",
+      "reason": "20 GiB/4 GiB not met; 5-6 GB unconfirmed."
+    },
+    {
+      "gate_id": "H08",
+      "name": "INDEPENDENT_CHALLENGE",
+      "status": "FAIL",
+      "reason": "Challenge performed; task medium/mechanical, not hard."
+    }
+  ],
+  "infrastructure": {
+    "source_repin": "PASS",
+    "license_scope": "PASS_CORE_MIT",
+    "fixture_refs": "PASS_REGENERATED",
+    "fixture_patches": "PASS_IDENTICAL",
+    "historical_evidence": "PASS_PRESERVED",
+    "harness_tests": "PASS_27",
+    "baseline_repro": "NOT_RUN_INFRA_BLOCKED",
+    "oracle": "NOT_BUILT",
+    "isolation_negative_controls": "PASS_BWRAP_LOCAL",
+    "production_isolation": "NOT_IMPLEMENTED",
+    "full_sdvg": "NOT_VERIFIED"
+  },
+  "resource": {
+    "free_disk_gib": 1.34,
+    "ram_available_gib": 2.26,
+    "focused_gate_gib": 8.0,
+    "docker_gate_gib": 20.0,
+    "owner_target_gb_decimal": "5-6",
+    "owner_target_gib": "4.66-5.59",
+    "target_confirmed": false
+  },
+  "ready_for_ab": false,
+  "main_ab_authorized": false,
+  "production_trust": false,
+  "owner_actions": [
+    "Approve or amend the six public control obligations.",
+    "Approve Oracle scope and hidden-test policy before implementation.",
+    "Provide a host with >=8 GiB free + >=4 GiB RAM for focused native, or >=20 GiB + >=4 GiB for Docker.",
+    "Decide whether unrelated-customer concurrency is a mandatory contract; otherwise omit it.",
+    "Keep READY_FOR_AB=false and MAIN_AB_AUTHORIZED=false."
+  ]
+}
