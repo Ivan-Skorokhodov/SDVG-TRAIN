@@ -8,6 +8,7 @@
 | `resource-profile-*/profile.json` | Read-only ресурсный профиль: focused gate false, 1.34 GiB free, 2.26 GiB RAM. |
 | `check-repin.log` | Статическая согласованность source.env, SOURCE_PINS, qualification, control, refs; PASS. |
 | `source-fetch-attempt-20261201.log` | Попытка `source fetch`; DNS fail, checkout не создан; pin не затронут. |
+| `pr3.json` | GitHub API snapshot PR #3 (open, base PR2, head, mergeable). |
 | `resource-profile-*/SHA256SUMS` | Хеши профиля. |
 
 Проверка:

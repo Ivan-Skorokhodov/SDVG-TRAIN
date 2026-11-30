@@ -6,6 +6,10 @@
 
 Текущая стадия, контрольный статус и целевой pin SDVG зафиксированы в [qualification-17865.json](qualification-17865.json) и [control-17865.json](control-17865.json). Независимый аудит 30.11.2026 отклонил #17865 как hard-кандидат (`REJECT_DIFFICULTY`), но сохранил контрольную ценность. Статус воспроизведения #17865 остаётся `NOT_RUN`; Oracle не построен. Пакет квалификации и аудита передаются владельцу отдельно.
 
+## FOLLOW_UP_PR
+
+Follow-up PR: https://github.com/Ivan-Skorokhodov/SDVG-TRAIN/pull/3 (stacked on PR #2; после merge перенацелить на `main`). Итоговый отчёт: [FINAL_INFRA_REPORT_RU.md](FINAL_INFRA_REPORT_RU.md).
+
 ## SOURCE_REPIN_20261201
 
 Текущий control pin: commit `9ae9e32ca558d3a7985f2ec8f655ac182276a450`, tree `ab48769a7bf6ada3e29d21a51abf6b535d61e10e`, Medusa `2.23.0`. Это ближайший upstream-коммит, где core-пакеты перелицензированы в MIT; Enterprise остаётся только у `packages/modules/rbac/`, `packages/modules/providers/auth-oidc/`, `packages/modules/audit/`.

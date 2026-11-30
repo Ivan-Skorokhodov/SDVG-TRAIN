@@ -1,7 +1,8 @@
 09b4428c359df45c8070aaa00b87b04b3002be393feae9daf8c848d048af06c4  ./check-repin.log
 48fbf9ac25ed303d04dc8aa95de1576f4eee81d662cf6b89f4b953f41c097431  ./harness-tests-20261201.log
 bc6799190a5acac3722926b2864775bccfd7bae37fd30028a57f1c28f4bbb866  ./isolation-negative-controls-20261201.log
-d94226acc57baf8ed6822fa1029ef0b34b53c9ad0fcd467a73fda008a941c075  ./README_RU.md
+48a81285ccb6528cc87e8aa2e65f9c33a133a38d9355695a375595f6f9d260e6  ./pr3.json
+ce9dccc03bf25c04171bb219955de6ef8bf5937b66bd6ea2b0dce2d105ddb2c1  ./README_RU.md
 d5e73d59a0ca079e0bb54bf5d42c2bf57eefa8569497b18e4081ccb5d97eee2d  ./repin-identity-check.log
 b8b6f6ec94afec3edfa877be59afd59a4cb42fcf9f01c874724f73d67dbaca0b  ./resource-profile-20261130T213225Z-484370/profile.json
 c215399fd1ebf361b459f7cc709851a42db76fcef0b120b2be02e603b9463536  ./resource-profile-20261130T213225Z-484370/profile.log
