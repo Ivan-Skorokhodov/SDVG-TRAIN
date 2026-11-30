@@ -75,6 +75,7 @@ Source re-pin на MIT-совместимый `9ae9e32` выполнен и пр
 
 - Initial commit: `fb64a411ec14ee6d77fdfd748adc2a9e519c7d27`.
 - PR #3: base `lab/preflight-evidence-20261130` (PR #2), head `lab/mit-repin-control-20261201`. Текущие commits/files/mergeable — в самом PR #3.
+- CI PR #3: check-runs 0; GitHub Actions не настроены, 27/27 — локальный прогон.
 - После merge PR #2 PR #3 нужно перенацелить на `main`.
 - Evidence: `evidence/` + `SHA256SUMS`; JSON-снимок PR: `evidence/pr3.json`.
 - Все отчёты — на русском; candidate task — на английском (для arms), с русским README.
