@@ -143,15 +143,27 @@ def cgroup_blockers(info):
     limits = {}
     files = info.get("files") or {}
     memory = files.get("memory.max")
+    current = files.get("memory.current")
     if memory and memory != "max" and memory.isdigit():
         limits["memory_max_gib"] = gib(int(memory))
         if limits["memory_max_gib"] < REQUIRED_MEM_TOTAL_GIB:
             found.append(f"CGROUP_MEMORY_MAX_{limits['memory_max_gib']}GiB_BELOW_{REQUIRED_MEM_TOTAL_GIB}GiB")
+        if current and current.isdigit():
+            available = gib(max(int(memory) - int(current), 0))
+            limits["memory_available_gib"] = available
+            if available < REQUIRED_MEM_AVAILABLE_GIB:
+                found.append(f"CGROUP_MEMORY_AVAILABLE_{available}GiB_BELOW_{REQUIRED_MEM_AVAILABLE_GIB}GiB")
     v1_memory = files.get("v1_memory_limit")
     if v1_memory and v1_memory.isdigit() and int(v1_memory) < 1 << 60:
         limits["v1_memory_limit_gib"] = gib(int(v1_memory))
         if limits["v1_memory_limit_gib"] < REQUIRED_MEM_TOTAL_GIB:
             found.append(f"CGROUP_V1_MEMORY_LIMIT_{limits['v1_memory_limit_gib']}GiB_BELOW_{REQUIRED_MEM_TOTAL_GIB}GiB")
+        usage = files.get("v1_memory_usage")
+        if usage and usage.isdigit():
+            available = gib(max(int(v1_memory) - int(usage), 0))
+            limits["v1_memory_available_gib"] = available
+            if available < REQUIRED_MEM_AVAILABLE_GIB:
+                found.append(f"CGROUP_V1_MEMORY_AVAILABLE_{available}GiB_BELOW_{REQUIRED_MEM_AVAILABLE_GIB}GiB")
     cpu = files.get("cpu.max")
     if cpu and cpu != "max":
         parts = cpu.split()
