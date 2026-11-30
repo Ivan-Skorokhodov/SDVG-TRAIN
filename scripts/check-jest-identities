@@ -7,19 +7,30 @@ from pathlib import Path
 
 def check(report, expected):
     names = expected['full_names']
-    assert isinstance(names, list) and names and all(isinstance(n, str) and n.strip() for n in names)
-    assert len(set(names)) == len(names)
+    assert isinstance(names, list) and names and all(isinstance(n, str) and n.strip() for n in names), \
+        'expected full_names must be a non-empty list of non-blank strings'
+    assert len(set(names)) == len(names), 'expected full_names contain duplicates'
     suites = report['testResults']
-    assert len(suites) == 1 and report['numTotalTestSuites'] == report['numPassedTestSuites'] == 1
+    assert len(suites) == 1, f'expected exactly 1 test suite, observed {len(suites)}'
+    assert report['numTotalTestSuites'] == report['numPassedTestSuites'] == 1, \
+        'expected exactly 1 passed test suite'
     suite = suites[0]
-    assert suite['name'].endswith('/' + expected['suite_path']) and suite['status'] == 'passed'
+    assert suite['name'].endswith('/' + expected['suite_path']), \
+        f"suite path mismatch: {suite['name']} does not end with /{expected['suite_path']}"
+    assert suite['status'] == 'passed', f"suite status is {suite['status']}"
     rows = suite['assertionResults']
     observed = [row['fullName'] for row in rows]
-    assert len(observed) == len(names) and set(observed) == set(names)
-    assert all(row['status'] == 'passed' for row in rows)
-    assert report['success'] is True and report['numTotalTests'] == report['numPassedTests'] == len(names)
-    assert all(report[k] == 0 for k in ('numFailedTests','numPendingTests','numTodoTests','numFailedTestSuites','numPendingTestSuites'))
-    assert report.get('wasInterrupted') is not True
+    assert len(observed) == len(names), f'expected {len(names)} tests, observed {len(observed)}'
+    missing = sorted(set(names) - set(observed))
+    unexpected = sorted(set(observed) - set(names))
+    assert not missing and not unexpected, f'missing={missing} unexpected={unexpected}'
+    assert all(row['status'] == 'passed' for row in rows), 'not every test passed'
+    assert report['success'] is True, 'Jest success is not true'
+    assert report['numTotalTests'] == report['numPassedTests'] == len(names), \
+        'numTotalTests/numPassedTests do not match the frozen list'
+    bad = {k: report[k] for k in ('numFailedTests','numPendingTests','numTodoTests','numFailedTestSuites','numPendingTestSuites') if report[k] != 0}
+    assert not bad, f'non-zero counters: {bad}'
+    assert report.get('wasInterrupted') is not True, 'Jest run was interrupted'
 
 
 def main():
