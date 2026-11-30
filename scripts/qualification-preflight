@@ -1,0 +1,438 @@
+#!/usr/bin/env python3
+"""Read-only host/resource observation for Medusa qualification.
+
+No installation, build, container start, model call or A/B. The output is
+evidence for a human decision, not an execution authorization.
+"""
+import hashlib
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+LAB = Path(__file__).resolve().parent.parent
+SCHEMA = "medusa-lab-preflight/1"
+REQUIRED_DISK_GIB = float(os.environ.get("MEDUSA_PREFLIGHT_REQUIRED_DISK_GIB", "20"))
+REQUIRED_MEM_TOTAL_GIB = float(os.environ.get("MEDUSA_PREFLIGHT_REQUIRED_MEM_TOTAL_GIB", "8"))
+REQUIRED_MEM_AVAILABLE_GIB = float(os.environ.get("MEDUSA_PREFLIGHT_REQUIRED_MEM_AVAILABLE_GIB", "4"))
+REQUIRED_INODES_FREE = int(os.environ.get("MEDUSA_PREFLIGHT_REQUIRED_INODES_FREE", "10000"))
+
+
+def utc():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def run(argv, timeout=10, limit=4000):
+    try:
+        proc = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+        return {
+            "argv": argv,
+            "exit": proc.returncode,
+            "stdout": proc.stdout[:limit],
+            "stderr": proc.stderr[:limit],
+        }
+    except FileNotFoundError:
+        return {"argv": argv, "exit": None, "error": "not_found"}
+    except subprocess.TimeoutExpired:
+        return {"argv": argv, "exit": None, "error": "timeout"}
+    except OSError as error:
+        return {"argv": argv, "exit": None, "error": str(error)}
+
+
+def read_text(path, limit=4096):
+    try:
+        return Path(path).read_text(errors="replace")[:limit].strip()
+    except OSError:
+        return None
+
+
+def first_line(result):
+    if not result.get("stdout"):
+        return None
+    return result["stdout"].strip().splitlines()[0]
+
+
+def gib(value):
+    return round(value / (1024 ** 3), 2)
+
+
+def disk(path):
+    try:
+        usage = shutil.disk_usage(path)
+        stats = os.statvfs(path)
+        return {
+            "path": str(path),
+            "total_gib": gib(usage.total),
+            "free_gib": gib(usage.free),
+            "used_percent": round(usage.used / usage.total * 100, 1) if usage.total else None,
+            "inodes_total": stats.f_files,
+            "inodes_free": stats.f_ffree,
+        }
+    except OSError as error:
+        return {"path": str(path), "error": str(error)}
+
+
+def meminfo():
+    result = {}
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            key, _, rest = line.partition(":")
+            if key in {"MemTotal", "MemAvailable", "SwapTotal", "SwapFree"}:
+                result[key] = int(rest.strip().split()[0]) * 1024
+    except OSError:
+        pass
+    return result
+
+
+def cgroup():
+    """Read this process's cgroup, not just the filesystem root."""
+    found = {}
+    own = {"v2": None, "v1": {}}
+    try:
+        for line in Path("/proc/self/cgroup").read_text().splitlines():
+            hierarchy, controllers, path = line.split(":", 2)
+            path = path or "/"
+            if hierarchy == "0" and controllers == "":
+                own["v2"] = path
+            else:
+                for controller in controllers.split(","):
+                    if controller:
+                        own["v1"][controller] = path
+    except (OSError, ValueError):
+        pass
+
+    if own["v2"] is not None:
+        base = "/sys/fs/cgroup" + ("" if own["v2"] == "/" else own["v2"])
+        for name in ("cpu.max", "memory.max", "memory.current", "pids.max"):
+            value = read_text(f"{base}/{name}")
+            if value is not None:
+                found[name] = value
+
+    memory_path = own["v1"].get("memory")
+    if memory_path is not None:
+        base = "/sys/fs/cgroup/memory" + ("" if memory_path == "/" else memory_path)
+        for key, name in (("v1_memory_limit", "memory.limit_in_bytes"),
+                          ("v1_memory_usage", "memory.usage_in_bytes")):
+            value = read_text(f"{base}/{name}")
+            if value is not None:
+                found[key] = value
+
+    cpu_path = own["v1"].get("cpu")
+    if cpu_path is not None:
+        base = "/sys/fs/cgroup/cpu" + ("" if cpu_path == "/" else cpu_path)
+        for key, name in (("v1_cpu_quota", "cpu.cfs_quota_us"),
+                          ("v1_cpu_period", "cpu.cfs_period_us")):
+            value = read_text(f"{base}/{name}")
+            if value is not None:
+                found[key] = value
+
+    version = 2 if any(k in found for k in ("cpu.max", "memory.max")) else (1 if found else None)
+    return {"files": found, "version": version, "own": own}
+
+
+def cgroup_blockers(info):
+    """Conservative cgroup gate: an explicit low limit cannot host the baseline."""
+    found = []
+    limits = {}
+    files = info.get("files") or {}
+    memory = files.get("memory.max")
+    current = files.get("memory.current")
+    if memory and memory != "max" and memory.isdigit():
+        limits["memory_max_gib"] = gib(int(memory))
+        if limits["memory_max_gib"] < REQUIRED_MEM_TOTAL_GIB:
+            found.append(f"CGROUP_MEMORY_MAX_{limits['memory_max_gib']}GiB_BELOW_{REQUIRED_MEM_TOTAL_GIB}GiB")
+        if current and current.isdigit():
+            available = gib(max(int(memory) - int(current), 0))
+            limits["memory_available_gib"] = available
+            if available < REQUIRED_MEM_AVAILABLE_GIB:
+                found.append(f"CGROUP_MEMORY_AVAILABLE_{available}GiB_BELOW_{REQUIRED_MEM_AVAILABLE_GIB}GiB")
+    v1_memory = files.get("v1_memory_limit")
+    if v1_memory and v1_memory.isdigit() and int(v1_memory) < 1 << 60:
+        limits["v1_memory_limit_gib"] = gib(int(v1_memory))
+        if limits["v1_memory_limit_gib"] < REQUIRED_MEM_TOTAL_GIB:
+            found.append(f"CGROUP_V1_MEMORY_LIMIT_{limits['v1_memory_limit_gib']}GiB_BELOW_{REQUIRED_MEM_TOTAL_GIB}GiB")
+        usage = files.get("v1_memory_usage")
+        if usage and usage.isdigit():
+            available = gib(max(int(v1_memory) - int(usage), 0))
+            limits["v1_memory_available_gib"] = available
+            if available < REQUIRED_MEM_AVAILABLE_GIB:
+                found.append(f"CGROUP_V1_MEMORY_AVAILABLE_{available}GiB_BELOW_{REQUIRED_MEM_AVAILABLE_GIB}GiB")
+    cpu = files.get("cpu.max")
+    if cpu and cpu != "max":
+        parts = cpu.split()
+        if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit() and int(parts[1]) > 0:
+            limits["cpu_max_cores"] = round(int(parts[0]) / int(parts[1]), 3)
+            if limits["cpu_max_cores"] < 2:
+                found.append(f"CGROUP_CPU_MAX_{limits['cpu_max_cores']}_CORES_BELOW_2")
+    quota, period = files.get("v1_cpu_quota"), files.get("v1_cpu_period")
+    if quota and period and quota.isdigit() and period.isdigit() and int(quota) > 0 and int(period) > 0:
+        limits["v1_cpu_cores"] = round(int(quota) / int(period), 3)
+        if limits["v1_cpu_cores"] < 2:
+            found.append(f"CGROUP_V1_CPU_{limits['v1_cpu_cores']}_CORES_BELOW_2")
+    return found, limits
+
+
+def tool_versions():
+    tools = {
+        "bash": ["bash", "--version"],
+        "git": ["git", "--version"],
+        "python3": ["python3", "--version"],
+        "node": ["node", "--version"],
+        "npm": ["npm", "--version"],
+        "yarn": ["yarn", "--version"],
+        "docker": ["docker", "--version"],
+        "uv": ["uv", "--version"],
+        "jq": ["jq", "--version"],
+        "coreutils_sha256sum": ["sha256sum", "--version"],
+    }
+    return {name: first_line(run(cmd, timeout=15)) for name, cmd in tools.items()}
+
+
+def docker_state():
+    if not shutil.which("docker"):
+        return {"available": False}
+    state = {
+        "available": True,
+        "client": first_line(run(["docker", "version", "--format", "{{.Client.Version}}"])),
+        "server": first_line(run(["docker", "version", "--format", "{{.Server.Version}}"], timeout=20)),
+        "compose": first_line(run(["docker", "compose", "version"])),
+        "info": run(["docker", "info", "--format",
+                     "{{.Driver}}|{{.NCPU}}|{{.MemTotal}}|{{.DockerRootDir}}|{{.ServerVersion}}"],
+                    timeout=20),
+        "system_df": run(["docker", "system", "df"], timeout=30),
+    }
+    info = state["info"]
+    if info.get("exit") == 0 and "|" in (info.get("stdout") or ""):
+        driver, cpus, mem_total, root, server = info["stdout"].strip().split("|", 4)
+        state["info"] = {
+            "driver": driver,
+            "cpus": int(cpus) if cpus.isdigit() else None,
+            "mem_total_gib": gib(int(mem_total)) if mem_total.isdigit() else None,
+            "docker_root_dir": root,
+            "server_version": server,
+        }
+    return state
+
+
+def cache_sizes():
+    home = Path.home()
+    paths = {
+        "yarn": home / ".cache" / "yarn",
+        "npm": home / ".npm",
+        "uv": home / ".cache" / "uv",
+        "docker_root": Path("/var/lib/docker"),
+    }
+    result = {}
+    for name, path in paths.items():
+        if not path.exists():
+            result[name] = {"path": str(path), "present": False}
+            continue
+        measured = run(["du", "-sh", str(path)], timeout=20)
+        result[name] = {
+            "path": str(path),
+            "present": True,
+            "size": first_line(measured) or None,
+            "exit": measured.get("exit"),
+        }
+    return result
+
+
+def listening_port(port):
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=0.5):
+            return True
+    except OSError:
+        return False
+
+
+def network_probe():
+    started = time.time()
+    try:
+        with urllib.request.urlopen("https://github.com", timeout=5) as response:
+            code = response.status
+        return {"target": "https://github.com", "reachable": True, "http_status": code,
+                "seconds": round(time.time() - started, 3)}
+    except Exception as error:  # noqa: BLE001 - observation only
+        return {"target": "https://github.com", "reachable": False,
+                "error": type(error).__name__, "seconds": round(time.time() - started, 3)}
+
+
+def main():
+    os.umask(0o077)
+    started_utc = utc()
+    started = time.time()
+    (LAB / "runs").mkdir(exist_ok=True)
+    out = Path(tempfile.mkdtemp(prefix="qualification-preflight-", dir=LAB / "runs"))
+
+    mem = meminfo()
+    docker = docker_state()
+    docker_root = (docker.get("info") or {}).get("docker_root_dir") if isinstance(docker.get("info"), dict) else None
+    disk_paths = {"/": disk("/"), "lab": disk(LAB), "/tmp": disk("/tmp")}
+    if docker_root and Path(docker_root).exists():
+        disk_paths["docker_root"] = disk(docker_root)
+
+    blockers = []
+    cgroup_info = cgroup()
+    cgroup_found, cgroup_limits = cgroup_blockers(cgroup_info)
+    blockers.extend(cgroup_found)
+
+    source = run([str(LAB / "scripts" / "source"), "verify"], timeout=60)
+    git_head = run(["git", "-C", str(LAB), "rev-parse", "HEAD"], timeout=10)
+    git_status = run(["git", "-C", str(LAB), "status", "--porcelain", "--untracked-files=all"], timeout=10)
+
+    mem_total_gib = gib(mem.get("MemTotal", 0))
+    mem_available_gib = gib(mem.get("MemAvailable", 0))
+    cpus = os.cpu_count() or 0
+    docker_server = docker.get("server")
+
+    def disk_blockers(label, info):
+        if info.get("error"):
+            return [f"{label}_DISK_UNKNOWN"]
+        found = []
+        free = info.get("free_gib")
+        if free is None:
+            found.append(f"{label}_DISK_UNKNOWN")
+        elif free < REQUIRED_DISK_GIB:
+            found.append(f"{label}_DISK_FREE_{free}GiB_BELOW_{REQUIRED_DISK_GIB}GiB")
+        inodes_free = info.get("inodes_free")
+        if inodes_free is None:
+            found.append(f"{label}_INODES_UNKNOWN")
+        elif inodes_free < REQUIRED_INODES_FREE:
+            found.append(f"{label}_INODES_FREE_{inodes_free}_BELOW_{REQUIRED_INODES_FREE}")
+        return found
+
+    # Build contexts live in the lab tree and image layers in the Docker root;
+    # both must have room, not just the current directory.
+    blockers.extend(disk_blockers("LAB", disk_paths["lab"]))
+    if "docker_root" in disk_paths:
+        blockers.extend(disk_blockers("DOCKER_ROOT", disk_paths["docker_root"]))
+    else:
+        blockers.append("DOCKER_ROOT_DISK_UNKNOWN")
+    if mem_total_gib < REQUIRED_MEM_TOTAL_GIB:
+        blockers.append(f"MEM_TOTAL_{mem_total_gib}GiB_BELOW_{REQUIRED_MEM_TOTAL_GIB}GiB")
+    if mem_available_gib < REQUIRED_MEM_AVAILABLE_GIB:
+        blockers.append(f"MEM_AVAILABLE_{mem_available_gib}GiB_BELOW_{REQUIRED_MEM_AVAILABLE_GIB}GiB")
+    if cpus < 2:
+        blockers.append(f"CPUS_{cpus}_BELOW_2")
+    if not docker.get("available"):
+        blockers.append("DOCKER_CLI_MISSING")
+    elif not docker_server:
+        blockers.append("DOCKER_DAEMON_UNREACHABLE")
+    if source.get("exit") != 0:
+        blockers.append("PINNED_SOURCE_NOT_FETCHED_OR_INVALID")
+
+    report = {
+        "schema": SCHEMA,
+        "lab": {
+            "head": first_line(git_head),
+            "status_porcelain": (git_status.get("stdout") or "").splitlines(),
+        },
+        "observed_at_utc": started_utc,
+        "started_utc": started_utc,
+        "host": {
+            "uname": first_line(run(["uname", "-srm"])),
+            "platform": sys.platform,
+            "python": sys.version.split()[0],
+            "cpu_count": cpus,
+            "cpu_model": next((line.split(":", 1)[1].strip()
+                               for line in (read_text("/proc/cpuinfo", 20000) or "").splitlines()
+                               if line.lower().startswith("model name")), None),
+            "load_average": list(os.getloadavg()),
+            "meminfo": mem,
+            "mem_total_gib": mem_total_gib,
+            "mem_available_gib": mem_available_gib,
+            "cgroup": cgroup_info,
+            "cgroup_limits": cgroup_limits,
+            "ulimits": read_text("/proc/self/limits", 8000),
+            "disk": disk_paths,
+            "tools": tool_versions(),
+            "services": {
+                "localhost_postgres_5432": listening_port(5432),
+                "localhost_redis_6379": listening_port(6379),
+                "docker": docker,
+            },
+            "caches": cache_sizes(),
+            "network": network_probe(),
+        },
+        "source": {
+            "verify_exit": source.get("exit"),
+            "pin": source.get("stdout"),
+            "stderr": source.get("stderr"),
+        },
+        "requirements": {
+            "disk_free_gib": REQUIRED_DISK_GIB,
+            "mem_total_gib": REQUIRED_MEM_TOTAL_GIB,
+            "mem_available_gib": REQUIRED_MEM_AVAILABLE_GIB,
+            "cpus": 2,
+            "inodes_free": REQUIRED_INODES_FREE,
+        },
+        "resource_feasible_for_docker_baseline": not blockers,
+        "blockers": blockers,
+        "gates_not_covered_here": {
+            "license_scope": "UNRESOLVED_FULL_TREE",
+            "runtime_scope_confirmed": False,
+            "remaining_qualification_budget_confirmed": False,
+            "owner_packet_provided": False,
+            "allowed_host_and_network_permissions_confirmed": False,
+        },
+        "cost": {
+            "paid_services": [],
+            "estimated_cost_usd": 0,
+            "note": "Read-only local observation; no paid calls or credentials.",
+        },
+        "elapsed_seconds": None,
+        "elapsed_utc": None,
+    }
+
+    log_lines = [
+        f"schema={SCHEMA}",
+        f"started_utc={started_utc}",
+        f"lab_head={report['lab']['head']}",
+        f"lab_status={json.dumps(report['lab']['status_porcelain'])}",
+        f"uname={report['host']['uname']}",
+        f"cpu_count={cpus}",
+        f"mem_total_gib={mem_total_gib} mem_available_gib={mem_available_gib}",
+        f"disk={json.dumps(disk_paths)}",
+        f"cgroup_version={report['host']['cgroup']['version']}",
+        f"cgroup={json.dumps(report['host']['cgroup']['files'])}",
+        f"tools={json.dumps(report['host']['tools'], ensure_ascii=False)}",
+        f"docker_server={docker.get('server')} docker_compose={docker.get('compose')}",
+        f"docker_system_df={json.dumps((docker.get('system_df') or {}).get('stdout'))}",
+        f"caches={json.dumps(report['host']['caches'], ensure_ascii=False)}",
+        f"network={json.dumps(report['host']['network'])}",
+        f"source_verify_exit={source.get('exit')} pin={source.get('stdout')!r}",
+        f"resource_feasible_for_docker_baseline={report['resource_feasible_for_docker_baseline']}",
+        f"blockers={json.dumps(blockers)}",
+        "PRECHECK_ONLY: owner must still confirm license, remaining budget, "
+        "host isolation, network policy and execution scope.",
+    ]
+
+    report["elapsed_seconds"] = round(time.time() - started, 3)
+    report["elapsed_utc"] = utc()
+    # Rewrite with elapsed time included in both files.
+    (out / "preflight.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    log_lines.append(f"elapsed_seconds={report['elapsed_seconds']}")
+    log_lines.append(f"elapsed_utc={report['elapsed_utc']}")
+    (out / "preflight.log").write_text("\n".join(log_lines) + "\n")
+    with (out / "SHA256SUMS").open("w") as manifest:
+        for name in ("preflight.json", "preflight.log"):
+            digest = hashlib.sha256((out / name).read_bytes()).hexdigest()
+            manifest.write(f"{digest}  {name}\n")
+
+    print(f"Evidence: {out}")
+    print(f"resource_feasible_for_docker_baseline={report['resource_feasible_for_docker_baseline']}")
+    for blocker in blockers:
+        print(f"BLOCKER: {blocker}")
+    print("PRECHECK_ONLY: no license, budget or execution-scope grant.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

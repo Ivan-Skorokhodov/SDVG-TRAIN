@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# Research-only unsigned review controls. No model or candidate execution.
+set -euo pipefail
+umask 077
+if [[ $# != 1 ]]; then
+  echo 'Usage: scripts/run-pinned-review /path/to/authorized-sdvg-checkout' >&2
+  exit 2
+fi
+lab=$(cd "$(dirname "$0")/.." && pwd)
+core=$(cd "$1" && pwd)
+cd "$lab"
+mkdir -p runs
+out=$(mktemp -d "$lab/runs/pinned-review-XXXXXXXX")
+echo "Evidence: $out"
+finish() {
+  local status=$?
+  trap - EXIT
+  printf 'exit=%s\n' "$status" > "$out/result.txt"
+  (cd "$out" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS) || status=1
+  exit "$status"
+}
+trap finish EXIT
+exec > "$out/run.log" 2>&1
+# The source archive is generated from verified Git objects, never dirty files.
+readarray -t pins < <(python3 - "$lab/qualification-17865.json" <<'PY'
+import json, sys
+p=json.load(open(sys.argv[1]))
+print(p['sdvg_target_commit'])
+print('a9851c9ad7b254d4e6deb0fa204f8f7bae172726')
+PY
+)
+[[ ${#pins[@]} == 2 && ${pins[0]} =~ ^[0-9a-f]{40}$ && ${pins[1]} =~ ^[0-9a-f]{40}$ ]]
+# A different pin needs a reviewed change to the commit/tree pair, not a fallback.
+[[ $(git -C "$core" rev-parse HEAD) == "${pins[0]}" ]]
+[[ $(git -C "$core" rev-parse 'HEAD^{tree}') == "${pins[1]}" ]]
+[[ -z $(git -C "$core" status --porcelain --untracked-files=all) ]]
+[[ $(uv --version | awk '{print $2}') == 0.12.21 ]]
+[[ $(python3 -c 'import sys; print(sys.version_info >= (3,12))') == True ]]
+"$lab/scripts/source" verify > "$out/medusa-pin.txt"
+printf 'commit=%s\ntree=%s\n' "${pins[0]}" "${pins[1]}" > "$out/sdvg-pin.txt"
+git rev-parse HEAD > "$out/lab-head.txt"
+git status --porcelain --untracked-files=all > "$out/lab-status.txt"
+sha256sum qualification-17865.json scripts/run-pinned-review scripts/run-sdvg-review scripts/prepare-sdvg sdvg/cases.json sdvg/refs.json > "$out/lab-inputs.sha256"
+mkdir "$out/core" "$out/dist"
+git -C "$core" archive HEAD | tar -xf - -C "$out/core"
+export UV_OFFLINE=1 UV_NO_PROGRESS=1
+unset PYTHONPATH PYTHONHOME VIRTUAL_ENV UV_PROJECT_ENVIRONMENT
+cd "$out/core"
+uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file "$out/requirements.txt"
+uv build --offline --wheel --out-dir "$out/dist"
+shopt -s nullglob
+wheels=("$out"/dist/sdvg-*.whl)
+[[ ${#wheels[@]} == 1 ]]
+sha256sum uv.lock pyproject.toml "$out/requirements.txt" "${wheels[0]}" > "$out/build-inputs.sha256"
+uv venv --offline --python 3.12 "$out/venv"
+python="$out/venv/bin/python"
+uv pip sync --offline --require-hashes --python "$python" "$out/requirements.txt"
+uv pip install --offline --no-deps --python "$python" "${wheels[0]}"
+uv pip freeze --python "$python" > "$out/installed.txt"
+"$python" -I -m sdvg.cli version --json > "$out/version.json"
+"$python" -I - "$out/version.json" <<'PY'
+import json, sys, importlib.metadata, importlib.util
+from pathlib import Path
+p=json.load(open(sys.argv[1]))
+assert p['status']=='ok' and p['operation']=='version' and p['data']['package']=='sdvg'
+assert p['data']['version']==importlib.metadata.version('sdvg')=='0.7.1'
+assert Path(importlib.util.find_spec('sdvg.cli').origin).resolve().is_relative_to(Path(sys.prefix).resolve())
+PY
+cd "$lab"
+# Existing controls remain historically pinned; this wrapper is a separate replay on current main.
+# Retain its own per-case commands and result manifest.
+set +e
+"$python" -I "$lab/scripts/run-sdvg-review" > "$out/review.stdout" 2> "$out/review.stderr"
+status=$?
+set -e
+printf '%s\n' "$status" > "$out/review.exit"
+cat "$out/review.stdout" "$out/review.stderr"
+if (( status != 0 )); then exit "$status"; fi
+python3 -I - "$out/review.stdout" "$lab/runs" "$out/review-summary.json" <<'PY'
+import json, sys
+from pathlib import Path
+stdout, root, target=map(Path,sys.argv[1:])
+review=Path(stdout.read_text().splitlines()[0]).resolve()
+assert review.parent==root.resolve() and review.name.startswith('sdvg-review-')
+summary=json.loads((review/'summary.json').read_text())
+assert summary['status']=='PASS' and len(summary['cases'])==5
+assert all(row['status']=='PASS' for row in summary['cases'].values())
+target.write_text(json.dumps({'classification':'UNSIGNED_REVIEW_REGRESSION_ONLY','review_directory':str(review),'summary':summary,'full_sdvg_treatment':'NOT_VERIFIED','ready_for_ab':False},indent=2)+'\n')
+PY
