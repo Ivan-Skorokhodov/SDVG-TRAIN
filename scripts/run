@@ -24,8 +24,6 @@ cleanup_attempt() {
         if (( rc == 0 )); then rc=1; fi
       fi
     done
-    timeout 15s docker cp "$test_container:/tmp/medusa-lab-reports" \
-      "$evidence/reports" >> "$evidence/report-copy.log" 2>&1 || true
     timeout 30s docker rm -f "$test_container" > "$evidence/test-cleanup.log" 2>&1 || rc=$?
   fi
   if [[ ${probe_started:-0} == 1 ]]; then
@@ -58,7 +56,8 @@ finish() {
   fi
   printf 'start_utc=%s\nend_utc=%s\nexit=%s\ncleanup_exit=%s\n' \
     "$started" "$(date -u +%FT%TZ)" "$status" "$cleanup" > "$evidence/result"
-  (cd "$evidence" && sha256sum -- * > ../"${evidence##*/}".sha256)
+  (cd "$evidence" && find . -maxdepth 1 -type f ! -name "${evidence##*/}.sha256" -printf '%P\0' \
+    | sort -z | xargs -0 -r sha256sum > "../${evidence##*/}.sha256")
   printf 'Evidence: %s\n' "$evidence" >&3
   if (( status != 0 || cleanup != 0 )); then tail -25 "$evidence/run.log" >&3; fi
   if (( status == 0 && cleanup != 0 )); then exit "$cleanup"; fi
