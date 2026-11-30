@@ -137,6 +137,36 @@ def cgroup():
     return {"files": found, "version": version, "own": own}
 
 
+def cgroup_blockers(info):
+    """Conservative cgroup gate: an explicit low limit cannot host the baseline."""
+    found = []
+    limits = {}
+    files = info.get("files") or {}
+    memory = files.get("memory.max")
+    if memory and memory != "max" and memory.isdigit():
+        limits["memory_max_gib"] = gib(int(memory))
+        if limits["memory_max_gib"] < REQUIRED_MEM_TOTAL_GIB:
+            found.append(f"CGROUP_MEMORY_MAX_{limits['memory_max_gib']}GiB_BELOW_{REQUIRED_MEM_TOTAL_GIB}GiB")
+    v1_memory = files.get("v1_memory_limit")
+    if v1_memory and v1_memory.isdigit() and int(v1_memory) < 1 << 60:
+        limits["v1_memory_limit_gib"] = gib(int(v1_memory))
+        if limits["v1_memory_limit_gib"] < REQUIRED_MEM_TOTAL_GIB:
+            found.append(f"CGROUP_V1_MEMORY_LIMIT_{limits['v1_memory_limit_gib']}GiB_BELOW_{REQUIRED_MEM_TOTAL_GIB}GiB")
+    cpu = files.get("cpu.max")
+    if cpu and cpu != "max":
+        parts = cpu.split()
+        if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit() and int(parts[1]) > 0:
+            limits["cpu_max_cores"] = round(int(parts[0]) / int(parts[1]), 3)
+            if limits["cpu_max_cores"] < 2:
+                found.append(f"CGROUP_CPU_MAX_{limits['cpu_max_cores']}_CORES_BELOW_2")
+    quota, period = files.get("v1_cpu_quota"), files.get("v1_cpu_period")
+    if quota and period and quota.isdigit() and period.isdigit() and int(quota) > 0 and int(period) > 0:
+        limits["v1_cpu_cores"] = round(int(quota) / int(period), 3)
+        if limits["v1_cpu_cores"] < 2:
+            found.append(f"CGROUP_V1_CPU_{limits['v1_cpu_cores']}_CORES_BELOW_2")
+    return found, limits
+
+
 def tool_versions():
     tools = {
         "bash": ["bash", "--version"],
@@ -236,6 +266,11 @@ def main():
     if docker_root and Path(docker_root).exists():
         disk_paths["docker_root"] = disk(docker_root)
 
+    blockers = []
+    cgroup_info = cgroup()
+    cgroup_found, cgroup_limits = cgroup_blockers(cgroup_info)
+    blockers.extend(cgroup_found)
+
     source = run([str(LAB / "scripts" / "source"), "verify"], timeout=60)
     git_head = run(["git", "-C", str(LAB), "rev-parse", "HEAD"], timeout=10)
     git_status = run(["git", "-C", str(LAB), "status", "--porcelain", "--untracked-files=all"], timeout=10)
@@ -244,8 +279,6 @@ def main():
     mem_available_gib = gib(mem.get("MemAvailable", 0))
     cpus = os.cpu_count() or 0
     docker_server = docker.get("server")
-
-    blockers = []
 
     def disk_blockers(label, info):
         if info.get("error"):
@@ -303,7 +336,8 @@ def main():
             "meminfo": mem,
             "mem_total_gib": mem_total_gib,
             "mem_available_gib": mem_available_gib,
-            "cgroup": cgroup(),
+            "cgroup": cgroup_info,
+            "cgroup_limits": cgroup_limits,
             "ulimits": read_text("/proc/self/limits", 8000),
             "disk": disk_paths,
             "tools": tool_versions(),

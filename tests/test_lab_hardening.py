@@ -162,6 +162,8 @@ class PreflightLogicTests(unittest.TestCase):
             pre.cache_sizes=lambda:{}
             pre.network_probe=lambda:{'reachable':False}
             pre.listening_port=lambda port:False
+            pre.cgroup=lambda:{'files':{'memory.max':str(1024**3),'cpu.max':'50000 100000'},
+                               'version':2,'own':{'v2':'/test','v1':{}}}
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(pre.main(),0)
         finally:
@@ -171,6 +173,8 @@ class PreflightLogicTests(unittest.TestCase):
         joined=' '.join(report['blockers'])
         self.assertIn('DOCKER_ROOT_DISK_FREE_',joined)
         self.assertIn('INODES_FREE_',joined)
+        self.assertIn('CGROUP_MEMORY_MAX_',joined)
+        self.assertIn('CGROUP_CPU_MAX_',joined)
         self.assertIn('cgroup',report['host'])
         self.assertIn('own',report['host']['cgroup'])
 

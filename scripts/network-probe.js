@@ -15,6 +15,7 @@ const net = require("node:net")
 const dns = require("node:dns")
 
 const TIMEOUT_MS = 5000
+const DEPENDENCY_ATTEMPTS = 3
 
 function attempt(host, port, timeoutMs = TIMEOUT_MS) {
   return new Promise((resolve) => {
@@ -45,6 +46,14 @@ function lookup(host, timeoutMs = TIMEOUT_MS) {
   })
 }
 
+async function retry(host, port, attempts = DEPENDENCY_ATTEMPTS) {
+  for (let i = 0; i < attempts; i += 1) {
+    if (await attempt(host, port)) return true
+    if (i + 1 < attempts) await new Promise((resolve) => setTimeout(resolve, 1000))
+  }
+  return false
+}
+
 async function httpsGet(url) {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) })
@@ -56,8 +65,8 @@ async function httpsGet(url) {
 }
 
 async function main() {
-  const postgres = await attempt("postgres", 5432)
-  const redis = await attempt("localhost", 6379)
+  const postgres = await retry("postgres", 5432)
+  const redis = await retry("localhost", 6379)
   // Raw IP literals avoid DNS ambiguity; the hostname attempt also covers DNS.
   const external = {
     tcp_ipv4_1_1_1_1_443: await attempt("1.1.1.1", 443),
@@ -71,6 +80,8 @@ async function main() {
     postgres,
     redis,
     ...external,
+    // DNS lookups are informational: Docker's embedded DNS may resolve names
+    // on an internal network, so DNS alone is not treated as egress.
     external_dns: externalDns,
     external_https: externalHttps,
   }
