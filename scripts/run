@@ -34,7 +34,7 @@ cleanup_attempt() {
     docker ps -a --filter "label=com.docker.compose.project=$project" --format '{{.Names}}'
     docker volume ls --filter "label=com.docker.compose.project=$project" --format '{{.Name}}'
     docker network ls --filter "name=^${project}_test$" --format '{{.Name}}'
-  } > "$evidence/cleanup-verify.log" 2>&1 || rc=$?
+  } > "$evidence/cleanup-verify.log" 2> "$evidence/cleanup-verify.err" || rc=$?
   if [[ -s "$evidence/cleanup-verify.log" ]]; then
     echo 'LEFTOVER_RESOURCES' >> "$evidence/cleanup-verify.log"
     rc=1
