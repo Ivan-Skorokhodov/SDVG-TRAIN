@@ -9,7 +9,7 @@
     "commit_date": "2026-11-24T20:12:55Z",
     "subject": "chore: license core packages under MIT only (#17990)",
     "license": "MIT for core packages; Enterprise only RBAC/OIDC/Audit",
-    "verification": "GitHub commits API for commit/tree; raw ENTERPRISE-LICENSE.md at commit and develop; bug-closure blob OIDs compared to 542caefc; scenario patches compared byte-for-byte"
+    "verification": "GitHub commits API for commit/tree; raw ENTERPRISE-LICENSE.md at commit and develop; scenario patches compared byte-for-byte; control-behavior comparison kept in the external private evaluator workspace"
   },
   "historical": {
     "commit": "542caefc231959d2f98fefcea4291521b9aef94a",
@@ -18,13 +18,6 @@
     "evidence": "historical/SOURCE_PIN_542caefc.json",
     "refs": "historical/refs-542caefc.json",
     "patches": "historical/patches-542caefc.sha256"
-  },
-  "bug_closure_blobs_at_current": {
-    "packages/core/core-flows/src/payment-collection/workflows/create-payment-session.ts": "805b38a3bc8a364521cb7225e85d224fc81192a7",
-    "packages/modules/payment/src/services/payment-module.ts": "462ff90e8a7230806d5be48e1c816f320e3d53b8",
-    "packages/core/core-flows/src/payment-collection/steps/try-create-payment-session.ts": "885732991a06cb7fd3f51a974940e070bacb530f",
-    "packages/modules/payment/integration-tests/__tests__/services/payment-module/index.spec.ts": "23d3255d6b29b667c8f729d2a6259c541d0fa43c",
-    "packages/core/core-flows/src/locking/steps/acquire-lock.ts": "05cbf5a0e0ca687c856cefffb6f9e23ae0dd6680"
   },
   "control_fixtures": {
     "base": {
@@ -84,5 +77,10 @@
     },
     "method": "scripts/prepare-sdvg-refs (tree/index/commit-tree, no full checkout)",
     "equivalence": "generated identities match scripts/prepare-sdvg output for 542caefc; base..ref patches are byte-identical across 542caefc and 9ae9e32"
+  },
+  "behavior_verification": {
+    "control_17865": "UNCHANGED_AT_PIN_AND_DEVELOP; public fix not found",
+    "private_details": "EXTERNAL_PRIVATE_EVALUATOR_ONLY",
+    "checked_utc": "2026-12-01"
   }
 }

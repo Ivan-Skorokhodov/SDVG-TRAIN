@@ -40,8 +40,10 @@ else
   bad "host positive control unavailable: external TCP 1.1.1.1:443 blocked"
 fi
 
-run() { bwrap --die-with-parent --new-session \
+run() { prlimit --nproc=4096:4096 --nofile=4096:4096 -- \
+  bwrap --die-with-parent --new-session \
   --unshare-net --unshare-pid --unshare-ipc --unshare-uts \
+  --clearenv --setenv PATH /usr/bin:/bin --setenv HOME /work \
   --ro-bind /usr /usr --ro-bind /lib /lib --ro-bind /lib64 /lib64 \
   --ro-bind /bin /bin --ro-bind /etc /etc \
   --proc /proc --dev /dev --tmpfs /tmp --tmpfs /work \
@@ -82,6 +84,29 @@ if run git -C /src rev-parse HEAD >/dev/null 2>&1; then
 else
   pass "git history is not readable in candidate mount"
 fi
+
+# Writable candidate workspace, immutable source provenance.
+if run sh -c 'printf work > /work/probe' >/dev/null 2>&1; then
+  pass "candidate workspace /work is writable"
+else
+  bad "candidate workspace /work is not writable"
+fi
+
+# Evaluator environment must not be inherited.
+EVALUATOR_SECRET=should-not-leak run sh -c 'test -z "${EVALUATOR_SECRET:-}"' >/dev/null 2>&1 \
+  && pass "evaluator environment is not inherited" \
+  || bad "evaluator environment leaked into namespace"
+
+# Process/file limits are applied but are same-UID, not a production sandbox.
+run bash -c 'test "$(ulimit -u)" -le 4096 && test "$(ulimit -n)" -le 4096' >/dev/null 2>&1 \
+  && pass "process/file limits applied inside namespace" \
+  || bad "process/file limits not applied inside namespace"
+
+before=$(sha256sum "$candidate/app.txt" | cut -d" " -f1)
+run sh -c 'test -f /src/app.txt' >/dev/null 2>&1
+after=$(sha256sum "$candidate/app.txt" | cut -d" " -f1)
+[[ "$before" == "$after" ]] && pass "source bytes unchanged after arm run" \
+  || bad "source bytes changed after arm run"
 
 if (( fail == 0 )); then
   echo "RESULT=PASS"

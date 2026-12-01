@@ -1,0 +1,35 @@
+{
+  "schema": "medusa-lab-pin-verification/1",
+  "checked_utc": "2026-12-01T04:00:00Z",
+  "medusa": {
+    "repo": "https://github.com/medusajs/medusa",
+    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "version": "2.23.0",
+    "commit_date": "2026-11-24T20:12:55Z",
+    "subject": "chore: license core packages under MIT only (#17990)",
+    "tree_verified": true,
+    "license": {
+      "root": "MIT except Enterprise Materials",
+      "enterprise_paths": [
+        "packages/modules/rbac",
+        "packages/modules/providers/auth-oidc",
+        "packages/modules/audit"
+      ],
+      "candidate_paths_mit": [
+        "packages/modules/payment",
+        "packages/core/core-flows",
+        "packages/core/framework"
+      ]
+    }
+  },
+  "sdvg": {
+    "repo": "https://github.com/Davidmasle/sdvg",
+    "commit": "81f32bc881fb202eccca82f9182756c19006e79c",
+    "tree": "a9851c9ad7b254d4e6deb0fa204f8f7bae172726",
+    "package_version": "0.7.1",
+    "version_command_status": "ok"
+  },
+  "method": "git fetch of the exact commit with blob filter; rev-parse HEAD^{tree}; package.json; ENTERPRISE-LICENSE.md; GitHub API as cross-check",
+  "limits": "A commit/tree identity check does not grant a license, runtime or A/B authorization."
+}

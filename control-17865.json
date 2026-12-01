@@ -18,15 +18,15 @@
   },
   "candidate_artifacts": {
     "candidate_task": "CONTROL_TASK_17865/CANDIDATE_TASK_EN.md",
-    "private_plan": "CONTROL_TASK_17865/PRIVATE_EVALUATION_PLAN_RU.md",
-    "readme": "CONTROL_TASK_17865/README_RU.md"
+    "readme": "CONTROL_TASK_17865/README_RU.md",
+    "private_evaluator": "EXTERNAL_PRIVATE_WORKSPACE_NOT_IN_THIS_REPOSITORY"
   },
   "status": {
-    "baseline_repro": "NOT_RUN",
-    "oracle": "NOT_BUILT",
-    "preservation_checks": "DESIGN_ONLY",
-    "negative_controls": "DESIGN_ONLY",
-    "full_sdvg": "NOT_VERIFIED",
+    "baseline_repro": "PARTIAL",
+    "oracle": "COMPONENTS_IMPLEMENTED_RUNTIME_NOT_RUN",
+    "preservation_checks": "IMPLEMENTED_MODEL_ONLY",
+    "negative_controls": "IMPLEMENTED_MODEL_ONLY",
+    "full_sdvg": "PARTIAL_VERIFIED_TS_ONBOARDING_AND_GRAPH_BOUNDARIES",
     "ready_for_ab": false,
     "main_ab_authorized": false
   },

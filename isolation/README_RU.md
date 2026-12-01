@@ -10,7 +10,7 @@
 | Host-level egress deny для production | **DESIGN ONLY** (нужен отдельный host/root netns) |
 | Model gateway allowlist | **DESIGN ONLY** (нет gateway в текущей среде) |
 | Separate UID / multi-user boundary | **NOT_IMPLEMENTED** (текущий тест same-UID) |
-| cgroup memory/cpu/pids limits | **DESIGN ONLY** |
+| Same-UID process/file limits (`prlimit`) | **PASS** в bwrap-тесте; cgroup memory/cpu — **DESIGN ONLY** |
 | Docker socket isolation | **DESIGN ONLY** (не монтировать socket в arm) |
 
 ## Что доказано фактически
@@ -27,6 +27,9 @@
 6. `/tmp/opencode` не смонтирован.
 7. Source mount read-only; запись не проходит.
 8. `git rev-parse` в candidate mount не работает.
+9. `/work` writable; source bytes после прогона не изменились.
+10. Evaluator environment не наследуется (`--clearenv`).
+11. `prlimit` применяет same-UID лимиты процессов/файлов внутри namespace.
 
 Это **не** production sandbox: тот же UID, bwrap user/mount namespace, нет cgroup-лимитов и gateway. Это воспроизводимый negative-control harness, который нужно повторить на реальном arm host.
 

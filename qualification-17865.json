@@ -18,14 +18,21 @@
     "evidence": "historical/SOURCE_PIN_542caefc.json"
   },
   "license_scope": "CORE_MIT_AFTER_9AE9E32_ENTERPRISE_RBAC_OIDC_AUDIT",
-  "baseline_repro": "NOT_RUN",
-  "oracle_feasibility": "UNKNOWN",
-  "independent_oracle": "NOT_BUILT",
+  "baseline_repro": "PARTIAL: payment 65/66, one partial-build linkable failure; workflow-engine 35/39 with 4 skips; concurrency repro NOT_RUN",
+  "oracle_feasibility": "DESIGN_VALIDATED_ON_DETERMINISTIC_MODEL; MEDUSA_ADAPTER_NOT_RUN",
+  "independent_oracle": "COMPONENTS_IMPLEMENTED_RUNTIME_NOT_RUN",
   "model_task_difficulty": "UNMEASURED",
   "full_sdvg_treatment": "NOT_VERIFIED",
   "sdvg_target_commit": "81f32bc881fb202eccca82f9182756c19006e79c",
   "ready_for_ab": false,
   "main_ab_authorized": false,
   "production_trust": false,
-  "base_lab_commit": "a529ff03e138142a94441fa54c6d5330b44aefaf"
+  "base_lab_commit": "a529ff03e138142a94441fa54c6d5330b44aefaf",
+  "evidence": {
+    "pin": "evidence/pin-verification-20261201.json",
+    "baseline": "evidence/baseline-execution-20261201.json",
+    "sdvg": "evidence/sdvg-verification-20261201.json"
+  },
+  "private_evaluator_workspace": "EXTERNAL_NOT_IN_THIS_REPOSITORY",
+  "updated_utc": "2026-12-01T04:55:00Z"
 }

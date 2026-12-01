@@ -11,8 +11,8 @@
 | Q02 SNAPSHOT_PINNED | PASS | `9ae9e32` / `ab48769a`; core MIT; build instructions есть; runtime не запускался. |
 | Q03 NO_READY_SOLUTION | FAIL | Патча нет, но публичный issue даёт near-copyable рецепт и регрессию. |
 | Q04 MULTI_OBLIGATION | PASS | Четыре семейства A–D различимы; collapse к одной lock-паре учтён. |
-| Q05 ORACLE_FEASIBLE | UNKNOWN | Дизайн есть, Oracle не построен. |
-| Q06 ENV_FEASIBLE | FAIL | 0.97–1.05 GiB free, 2.07–2.24 GiB RAM, Node 22.19.0, нет yarn/Redis. |
+| Q05 ORACLE_FEASIBLE | PASS_MODEL_VALIDATED | Компоненты Oracle реализованы; детерминированная модель 6/6 PASS. Реальный Medusa adapter — NOT_RUN. |
+| Q06 ENV_FEASIBLE | PASS_FOCUSED_NATIVE_ALT_PATH | Payment 65/66, workflow-engine 35/39 исполнены под `/tmp` с ephemeral PG/Redis. `/home` по-прежнему мал; Docker baseline не запускался. |
 | Q07 FAIR_INPUT | PENDING | Нейтральная задача подготовлена, но не утверждена; arms не запускались. |
 | Q08 RISK_AND_LICENSE | PASS | Core MIT на `9ae9e32`; Enterprise только RBAC/OIDC/Audit и не включается. |
 | Q09 MODEL_NOVELTY | UNKNOWN | Upstream fix нет; training exposure недоказуема. |
@@ -26,9 +26,9 @@
 | H02 INDEPENDENT_OBLIGATIONS | PASS | Четыре наблюдаемых семейства; один primitive закрывает все. |
 | H03 NO_TRIVIAL_REVERT_OR_COPY | FAIL | Публичный рецепт; offline не убирает training exposure. |
 | H04 NONTRIVIAL_REASONING | FAIL | Решения = параметры primitive; частичные ремонты перечислены. |
-| H05 DISCRIMINATIVE_ORACLE_POSSIBLE | UNKNOWN | Матрица проектируема, не исполнена. |
+| H05 DISCRIMINATIVE_ORACLE_POSSIBLE | PASS_MODEL_VALIDATED | Модель различает baseline, lock/CAS, db-only, provider-only, no-recovery. Реальный adapter — NOT_RUN. |
 | H06 FAIR_NONLEAKING_TASK | PENDING | Candidate task есть; approval/isolation run нет. |
-| H07 COST_AND_RUNNABILITY | FAIL | 20 GiB/4 GiB не проходят; 5–6 GB не подтверждены. |
+| H07 COST_AND_RUNNABILITY | PARTIAL_PASS_FOCUSED | Измеренный fresh working set ≈2.8 GiB (tree+cache+2 images); focused native прошёл. Full Docker 20 GiB не подтверждён. |
 | H08 INDEPENDENT_CHALLENGE | FAIL | Задача medium/механическая, не hard. |
 
 ## Infrastructure

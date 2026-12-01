@@ -35,19 +35,11 @@
 
 **Остаточная неопределённость:** юридический эффект later relicense на earlier snapshot не проверен юристом; поэтому re-pin, а не ссылка на later commit для старого tree.
 
-## 4. Неизменность #17865 behavior
+## 4. Неизменность контрольного поведения
 
-Bug-closure файлы побайтно совпадают на `542caefc`, `9ae9e32` и `develop`:
+Поведение, связанное с контрольным кандидатом #17865, проверено на `9ae9e32` и на публичном `develop`: оно не изменилось по сравнению с историческим `542caefc`, публичного upstream-фикса нет. Конкретные файлы, blob OID, root cause, порядок interleaving и evaluator-гипотезы вынесены из публичного репозитория в отдельное приватное рабочее пространство оценщика и в этом документе не публикуются.
 
-| Файл | Blob OID |
-|---|---|
-| `create-payment-session.ts` | `805b38a3bc8a364521cb7225e85d224fc81192a7` |
-| `payment-module.ts` | `462ff90e8a7230806d5be48e1c816f320e3d53b8` |
-| `try-create-payment-session.ts` | `885732991a06cb7fd3f51a974940e070bacb530f` |
-| payment integration spec | `23d3255d6b29b667c8f729d2a6259c541d0fa43c` |
-| `acquire-lock.ts` | `05cbf5a0e0ca687c856cefffb6f9e23ae0dd6680` (на `develop` уже другой) |
-
-`replaceAccountHolder` по-прежнему без lock и с безусловным delete; ветка `account-holder-not-found` по-прежнему без customer+provider lock. Upstream-фикса нет.
+Для аудита публично достаточно: pin `9ae9e32` / tree `ab48769a`, дата commit, версия 2.23.0 и отсутствие merge-патча в upstream. Приватное подтверждение неизменности хранится вне SDVG-TRAIN и не входит в candidate inputs.
 
 ## 5. Dependencies: что изменилось
 

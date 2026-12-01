@@ -8,8 +8,12 @@
 | Файл | Кому | Содержимое |
 |---|---|---|
 | `CANDIDATE_TASK_EN.md` | будущим arms | Нейтральная постановка: наблюдаемый дефект + шесть обязательств, без issue ID/URL, путей, lock/CAS-рецептов и hidden tests. |
-| `PRIVATE_EVALUATION_PLAN_RU.md` | evaluator/owner | Root cause, baseline repro, Oracle, мутанты, preservation, tamper, что нельзя отправлять. |
 | `README_RU.md` | owner | Этот файл: классификация и границы. |
+
+Приватный baseline reproducer, Oracle, мутанты, preservation/tamper-проверки и
+root-cause исследование **не находятся в этом репозитории**. Они ведутся в
+отдельном рабочем пространстве оценщика вне SDVG-TRAIN и не передаются
+кандидатным arms.
 
 ## Почему контроль, а не hard
 
@@ -20,18 +24,18 @@
 | Аспект | Статус |
 |---|---|
 | Source pin | `9ae9e32…` / tree `ab48769a…`, Medusa 2.23.0, core MIT |
-| Baseline repro | `NOT_RUN` |
-| Oracle | `NOT_BUILT` |
-| Preservation checks | `DESIGN_ONLY` |
-| Negative controls | `DESIGN_ONLY` |
-| Full SDVG | `NOT_VERIFIED` |
+| Baseline repro | `PARTIAL` (payment 65/66, workflow-engine 35/39; concurrency repro `NOT_RUN`) |
+| Oracle | `COMPONENTS_IMPLEMENTED_RUNTIME_NOT_RUN` |
+| Preservation checks | `IMPLEMENTED_MODEL_ONLY` |
+| Negative controls | `IMPLEMENTED_MODEL_ONLY` |
+| Full SDVG | `PARTIAL_VERIFIED` |
 | READY_FOR_AB | `false` |
 | MAIN_AB_AUTHORIZED | `false` |
 
 ## Границы
 
-- Не реализовывать production fix и full hidden Oracle без отдельного approval.
+- Не реализовывать production fix в upstream Medusa.
 - Не запускать модель на задаче в рамках этого этапа.
 - Не смешивать этот пакет с hard-корпусом и не переносить результат в основной A/B.
-- Не передавать `PRIVATE_EVALUATION_PLAN_RU.md` и `SOURCE_PINS.json` в arms.
+- Не добавлять в публичный репозиторий приватные evaluator-материалы, root cause, мутанты, hidden tests и expected outputs.
 - Шесть обязательств в candidate task — черновик; владелец должен утвердить их до scored run.

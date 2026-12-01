@@ -8,4 +8,8 @@ PASS  external GitHub access blocked inside namespace
 PASS  search-engine access blocked inside namespace
 PASS  source mount is read-only
 PASS  git history is not readable in candidate mount
+PASS  candidate workspace /work is writable
+PASS  evaluator environment is not inherited
+PASS  process/file limits applied inside namespace
+PASS  source bytes unchanged after arm run
 RESULT=PASS

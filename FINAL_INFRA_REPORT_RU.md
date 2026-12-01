@@ -2,7 +2,7 @@
 
 **Дата:** 01.12.2026.
 **Репозиторий:** `https://github.com/Ivan-Skorokhodov/SDVG-TRAIN`.
-**Ветка:** `lab/mit-repin-control-20261201`.
+**Ветка:** `lab/pr3-remediation-20261201` (на базе PR #3).
 **Follow-up PR:** https://github.com/Ivan-Skorokhodov/SDVG-TRAIN/pull/3 (stacked on PR #2).
 **Статус:** `READY_FOR_AB=false`, `MAIN_AB_AUTHORIZED=false`, `hard_candidate=false`, `calibration_control=true`.
 
@@ -30,8 +30,8 @@ Source re-pin на MIT-совместимый `9ae9e32` выполнен и пр
 
 | Параметр | Значение |
 |---|---|
-| Free `/` | 1.34 GiB (в других замерах 0.97–1.05) |
-| RAM available | 2.26 GiB (в других 2.07–2.24) |
+| Free `/` | 11 GiB во время native-прогона; `/home` — около 0.6 GiB |
+| RAM available | 8.5 GiB при native-прогоне |
 | Node | 22.19.0 (нужно ≥22.22.0) |
 | Yarn | отсутствует |
 | Redis | отсутствует |
@@ -41,8 +41,8 @@ Source re-pin на MIT-совместимый `9ae9e32` выполнен и пр
 - 5–6 GB decimal = 4.66–5.59 GiB; **не подтверждены**.
 - Focused gate оставлен 8 GiB + 4 GiB RAM; Docker — 20 GiB. Снижать без измерения нельзя.
 - `./scripts/source fetch` 01.12 упал на DNS `Could not resolve host: github.com`; checkout не создан; pin уже проверен через partial clone/GitHub raw.
-- Medusa baseline 66/3 — `NOT_RUN` / `INFRA_BLOCKED`.
-- Harness-тесты: **27/27 PASS**.
+- Medusa focused native: Payment 65/66 (одно partial-build окружение-падение), workflow-engine 35/39 при 4 skip; реальный #17865 concurrency repro — `NOT_RUN`.
+- Harness-тесты: **30/30 PASS**.
 - Исторический native 66/3 из README — `UNVERIFIED_HISTORICAL`, owner packet отсутствует.
 - Чужие Docker containers/images/volumes не удалялись.
 - Отчёт: `docs/RESOURCE_PROFILE_RU.md`; evidence: `evidence/resource-profile-*`.
@@ -53,7 +53,7 @@ Source re-pin на MIT-совместимый `9ae9e32` выполнен и пр
 - `CONTROL_TASK_17865/CANDIDATE_TASK_EN.md` — нейтральная постановка с шестью обязательствами:
   1) valid association; 2) stale response; 3) retry/idempotency; 4) failure/cancellation/compensation; 5) DB/provider consistency; 6) guest compatibility.
 - Без issue ID/URL, путей, lock/CAS-рецептов, hidden tests.
-- `CONTROL_TASK_17865/PRIVATE_EVALUATION_PLAN_RU.md` — приватный baseline repro, Oracle, мутанты, preservation, tamper.
+- Приватный baseline repro, Oracle, мутанты, preservation и tamper вынесены в отдельное рабочее пространство оценщика вне публичного репозитория; в SDVG-TRAIN их нет.
 - `control-17865.json`, `READINESS_MATRIX.json`, `READINESS_MATRIX_RU.md` обновлены.
 - Production fix, model run, full hidden Oracle, main A/B — **не выполнялись**.
 
@@ -75,9 +75,9 @@ Source re-pin на MIT-совместимый `9ae9e32` выполнен и пр
 
 - Initial commit: `fb64a411ec14ee6d77fdfd748adc2a9e519c7d27`.
 - PR #3: base `lab/preflight-evidence-20261130` (PR #2), head `lab/mit-repin-control-20261201`. Текущие commits/files/mergeable — в самом PR #3.
-- CI PR #3: check-runs 0; GitHub Actions не настроены, 27/27 — локальный прогон.
+- CI PR #3: check-runs 0; GitHub Actions не настроены, 30/30 — локальный прогон.
 - После merge PR #2 PR #3 нужно перенацелить на `main`.
-- Evidence: `evidence/` + `SHA256SUMS`; JSON-снимок PR: `evidence/pr3.json`.
+- Evidence: `evidence/` + `SHA256SUMS`. Снимок PR в репозиторий не коммитится: он содержит устаревшие публичные метаданные и не является доказательством проверок.
 - Все отчёты — на русском; candidate task — на английском (для arms), с русским README.
 
 ## 7. Что осталось заблокированным
@@ -85,7 +85,7 @@ Source re-pin на MIT-совместимый `9ae9e32` выполнен и пр
 1. Нет хоста ≥8 GiB free + ≥4 GiB RAM (focused) или ≥20 GiB + ≥4 GiB (Docker).
 2. Нет Node 22.22.0+ / yarn 4.18.1 на хосте.
 3. Нет своего ephemeral PostgreSQL/Redis.
-4. Baseline 66/3 и concurrency repro на `9ae9e32` — `NOT_RUN`.
+4. Concurrency repro на `9ae9e32` — `NOT_RUN`; focused native 65/66 и 35/39 исполнены.
 5. Oracle и production isolation — `NOT_BUILT` / `NOT_IMPLEMENTED`.
 6. Full SDVG — `NOT_VERIFIED`; checkout/wheel/quota отсутствуют.
 7. `source fetch` DNS-сбой — инфраструктурный, не pin.

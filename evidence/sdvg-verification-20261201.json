@@ -1,0 +1,29 @@
+{
+  "schema": "sdvg-lab-verification/1",
+  "source": {
+    "repo": "https://github.com/Davidmasle/sdvg",
+    "commit": "81f32bc881fb202eccca82f9182756c19006e79c",
+    "tree": "a9851c9ad7b254d4e6deb0fa204f8f7bae172726",
+    "version": "0.7.1"
+  },
+  "executed": [
+    {"tests": "tests/e2e/onboarding/test_typescript_onboarding.py", "result": "1 passed"},
+    {"tests": "tests/integration/graph/test_typescript_coverage.py tests/v07/test_v07_review.py tests/v05/test_oracle_integrity.py", "result": "26 passed"},
+    {"tests": "tests/integration/graph/test_project_graph.py tests/v07/test_v07_cli.py tests/v06 tests/v05/test_preservation.py tests/integration/product/test_worker_pipeline.py", "result": "207 passed"}
+  ],
+  "capability_findings": {
+    "typescript_structural_analysis": "NOT_AVAILABLE: graph reports typescript:structural_analyzer_not_configured and INCOMPLETE impact",
+    "brownfield_onboarding": "VERIFIED on the bundled TypeScript fixture",
+    "semantic_graph": "AVAILABLE with explicit TypeScript unknown frontier; no type resolution",
+    "traceability": "AVAILABLE; exact reviewed revisions supported",
+    "impact_analysis": "AVAILABLE but INCOMPLETE for TypeScript",
+    "context_pack": "AVAILABLE",
+    "risk_adaptive_controller": "AVAILABLE in research scope",
+    "preservation": "AVAILABLE; tests pass",
+    "independent_oracle": "AVAILABLE for controller-owned Python scripts; no TypeScript/Jest adapter",
+    "product_aware_review": "AVAILABLE in research scope",
+    "real_opencode_execution": "NOT_RUN / dispatch disabled",
+    "evidence_and_authority": "AVAILABLE; signed grant/receipt tests pass"
+  },
+  "production_trust": "NOT_VERIFIED"
+}

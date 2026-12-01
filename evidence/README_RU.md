@@ -3,12 +3,14 @@
 | Путь | Что доказывает |
 |---|---|
 | `repin-identity-check.log` | `prepare-sdvg-refs` воспроизводит исторический и текущий `refs.json` (`IDENTITY_MATCH`); патчи `542caefc` и `9ae9e32` совпадают. |
-| `harness-tests-20261201.log` | 27/27 harness-тестов на текущем дереве. |
+| `harness-tests-20261201.log` | 30/30 harness-тестов на текущем дереве (27 исходных + 3 confidentiality). |
 | `isolation-negative-controls-20261201.log` | bwrap negative controls: net blocked, private masked, source ro, no `.git`. |
-| `resource-profile-*/profile.json` | Read-only ресурсный профиль: focused gate false, 1.34 GiB free, 2.26 GiB RAM. |
-| `check-repin.log` | Статическая согласованность source.env, SOURCE_PINS, qualification, control, refs; PASS. |
-| `source-fetch-attempt-20261201.log` | Попытка `source fetch`; DNS fail, checkout не создан; pin не затронут. |
-| `pr3.json` | GitHub API snapshot PR #3 (open, base PR2, head, mergeable). |
+| `resource-profile-*/profile.json` | Read-only ресурсный профиль прошлого замера; новый фактический прогон — в `baseline-execution-20261201.json`. |
+| `check-repin.log` | Статическая согласованность source.env, SOURCE_PINS, qualification, control, refs и отсутствие приватных маркеров; PASS. |
+| `source-fetch-attempt-20261201.log` | Историческая попытка `source fetch`; DNS fail, checkout не создан; pin не затронут. |
+| `pin-verification-20261201.json` | Точные Medusa и SDVG commit/tree, версии и лицензионные границы. |
+| `baseline-execution-20261201.json` | Фактические native-прогоны Payment/Workflow Engine, метрики, окружение и ограничения. |
+| `sdvg-verification-20261201.json` | Исполненные SDVG проверки и карта доступных/недоступных возможностей. |
 | `resource-profile-*/SHA256SUMS` | Хеши профиля. |
 
 Проверка:

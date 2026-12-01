@@ -58,11 +58,41 @@ def main():
 
     for p in ("sdvg/patches.sha256", "historical/patches-542caefc.sha256",
               "CONTROL_TASK_17865/CANDIDATE_TASK_EN.md",
-              "CONTROL_TASK_17865/PRIVATE_EVALUATION_PLAN_RU.md"):
+              "CONTROL_TASK_17865/README_RU.md"):
         if not (lab / p).is_file():
             errors.append(f"missing {p}")
 
+    # Evaluator-private material must not return to the public tree. These are
+    # markers, not a substitute for the full audit in PR3_REMEDIATION_REPORT.md.
+    forbidden = (
+        "PRIVATE_EVALUATION_PLAN",
+        "replaceAccountHolder",
+        "account-holder-not-found",
+        "bug_closure_blobs",
+    )
+    self_referential = {
+        Path("scripts/check-repin"),
+        Path("tests/test_public_confidentiality.py"),
+    }
+    for path in lab.rglob("*"):
+        if not path.is_file() or ".git" in path.parts:
+            continue
+        if path.relative_to(lab) in self_referential:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        for marker in forbidden:
+            if marker in text:
+                errors.append(f"private marker {marker!r} in {path.relative_to(lab)}")
+    if (lab / "CONTROL_TASK_17865/PRIVATE_EVALUATION_PLAN_RU.md").exists():
+        errors.append("private evaluation plan is still tracked in the public tree")
+
     result = {"status": "PASS" if not errors else "FAIL",
+              "public_confidentiality": "PASS" if not any(
+                  "private marker" in e or "private evaluation plan" in e
+                  for e in errors) else "FAIL",
               "current": {"commit": current["commit"], "tree": current["tree"]},
               "historical": {"commit": pins["historical"]["commit"]},
               "refs_base": refs["base"], "errors": errors}
