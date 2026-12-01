@@ -5,10 +5,11 @@
     "repository": "https://github.com/Ivan-Skorokhodov/SDVG-TRAIN",
     "pull_request": 3,
     "previous_known_head": "262fea83c6da3d068b7a2723b54ea916e160fa70",
-    "final_head": "RESOLVED_AFTER_COMMIT_AND_PUSH",
+    "final_head": "tag pr3-final-v3-20261201",
     "final_tag": "pr3-final-v3-20261201",
     "branch": "lab/mit-repin-control-20261201",
-    "note": "Exact final commit hash is recorded in the PUBLIC/PRIVATE package PROVENANCE.json and in the git tag after push; this file is part of that commit."
+    "note": "Exact final commit hash is recorded in the PUBLIC/PRIVATE package PROVENANCE.json and in the git tag after push; this file is part of that commit.",
+    "final_commit_resolution": "Exact commit hash is the tag target; see package PROVENANCE.json and git ls-remote refs/tags/pr3-final-v3-20261201."
   },
   "source": {
     "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
