@@ -1,6 +1,6 @@
 {
   "schema": "sdvg-medusa-readiness-matrix/2",
-  "utc": "2026-12-01T16:30:00Z",
+  "utc": "2026-12-01T15:35:00Z",
   "verdict": "REJECT_DIFFICULTY_FOR_HARD; CALIBRATION_CONTROL_PREPARED",
   "hard_candidate": false,
   "calibration_control": true,
@@ -39,8 +39,8 @@
     {
       "gate_id": "Q05",
       "name": "ORACLE_FEASIBLE",
-      "status": "PASS_INDEPENDENT",
-      "reason": "Baseline/positive/mutants executed; candidate build and runtime sandboxed; trusted observer verdict outside candidate DB."
+      "status": "PASS_INDEPENDENT_V3",
+      "reason": "baseline-negative, positive 5/5, two mutants rejected, observer protocol/verdict forgery rejected."
     },
     {
       "gate_id": "Q06",
@@ -51,8 +51,8 @@
     {
       "gate_id": "Q07",
       "name": "FAIR_INPUT",
-      "status": "PENDING",
-      "reason": "Neutral candidate task drafted but not owner-approved; no arm run."
+      "status": "APPROVED_OBLIGATIONS_PENDING_SCORED_ARM",
+      "reason": "Six obligations already approved; initial approval not required. No scored arm run authorized."
     },
     {
       "gate_id": "Q08",
@@ -69,8 +69,8 @@
     {
       "gate_id": "Q10",
       "name": "INDEPENDENT_CHECK",
-      "status": "PASS",
-      "reason": "Independent audit performed; procedural only."
+      "status": "HISTORICAL_PASS_CURRENT_PENDING",
+      "reason": "Independent audit 30.11 covered historical 542caefc; v3 awaits independent acceptance."
     },
     {
       "gate_id": "H01",
@@ -99,20 +99,20 @@
     {
       "gate_id": "H05",
       "name": "DISCRIMINATIVE_ORACLE_POSSIBLE",
-      "status": "PASS_INDEPENDENT",
-      "reason": "Observer SQLite and verdict live outside candidate mounts; child Jest and app DB are not verdict sources."
+      "status": "PASS_INDEPENDENT_V3",
+      "reason": "Observer protocol v3 has no record op; verdict uses provider events plus evaluator-side DB read."
     },
     {
       "gate_id": "H06",
       "name": "FAIR_NONLEAKING_TASK",
-      "status": "PENDING",
-      "reason": "Candidate task drafted; owner approval pending; no isolation arm run."
+      "status": "APPROVED_OBLIGATIONS_PENDING_SCORED_ARM",
+      "reason": "Obligations approved; scored arm authorization withheld."
     },
     {
       "gate_id": "H07",
       "name": "COST_AND_RUNNABILITY",
-      "status": "FAIL",
-      "reason": "20 GiB/4 GiB not met; 5-6 GB unconfirmed."
+      "status": "PARTIAL_PASS",
+      "reason": "Focused runtime PASS with current measurements; full Docker 20 GiB gate NOT_MET."
     },
     {
       "gate_id": "H08",
@@ -127,17 +127,19 @@
     "fixture_refs": "PASS_REGENERATED",
     "fixture_patches": "PASS_IDENTICAL_WITH_PINNED_DIFF_CONFIG",
     "historical_evidence": "PASS_PRESERVED",
-    "harness_tests": "PASS_32",
+    "harness_tests": "PASS_34",
     "baseline_repro": "REAL_FOCUSED_65_66_35_39_5_CURRENCY; BASELINE_NEGATIVE_CONFIRMED",
-    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V2",
+    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V3",
     "candidate_build_isolation": "PASS_SANDBOXED_NO_HOST_PRIVATE_PATHS",
-    "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED",
-    "verdict_manipulation_control": "PASS_ATTEMPT_REJECTED",
-    "isolation_negative_controls": "PASS_BWRAP_14_CHECKS_PLUS_7_BUILD_CHECKS",
+    "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED_PLUS_PROTOCOL_V3_NO_RECORD",
+    "verdict_manipulation_control": "PASS_OBSERVER_AND_VERDICT_FORGERY_REJECTED",
+    "isolation_negative_controls": "PASS_21_RUNTIME_BUILD_CHECKS_CGROUP",
     "jest_report_verifier": "DIAGNOSTIC_ONLY",
     "historical_evaluator_disclosure": "PERMANENTLY_DISCLOSED_NO_HISTORY_REWRITE",
     "production_isolation": "NOT_IMPLEMENTED_SAME_UID_HOST",
-    "full_sdvg": "NOT_VERIFIED"
+    "full_sdvg": "NOT_VERIFIED",
+    "approved_obligations": "APPROVED_NOT_AWAITING_INITIAL_APPROVAL",
+    "scored_arm_authorization": "NOT_GRANTED"
   },
   "resource": {
     "free_disk_gib": 8.8,
@@ -150,7 +152,14 @@
     "owner_target_gib": "4.66-5.59",
     "target_confirmed_on_alt_path": true,
     "target_confirmed_on_home": false,
-    "full_docker_gate_met": false
+    "full_docker_gate_met": false,
+    "measurement_classification": "CURRENT_VS_HISTORICAL_SEPARATED",
+    "historical_working_set_gib": 2.9,
+    "historical_oracle_peak_rss_mib": 855.2,
+    "current_ram_available_gib": 3.87,
+    "current_free_disk_gib": 7.21,
+    "current_cgroup_memory_max": "8G",
+    "h07_classification": "PARTIAL_PASS_FOCUSED_RUNTIME_PASS_FULL_GATE_NOT_MET"
   },
   "ready_for_ab": false,
   "main_ab_authorized": false,
@@ -161,5 +170,10 @@
     "Provide a host with >=8 GiB free + >=4 GiB RAM for focused native, or >=20 GiB + >=4 GiB for Docker.",
     "Decide whether unrelated-customer concurrency is a mandatory contract; otherwise omit it.",
     "Keep READY_FOR_AB=false and MAIN_AB_AUTHORIZED=false."
-  ]
+  ],
+  "final_revision": {
+    "previous_known_head": "262fea83c6da3d068b7a2723b54ea916e160fa70",
+    "final_tag": "pr3-final-v3-20261201",
+    "note": "Exact final commit hash in package PROVENANCE.json."
+  }
 }

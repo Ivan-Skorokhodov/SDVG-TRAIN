@@ -30,13 +30,14 @@ GitHub должен быть заблокирован; см. `docs/EVALUATOR_DIS
 |---|---|
 | Source pin | `9ae9e32…` / tree `ab48769a…`, Medusa 2.23.0, core MIT |
 | Baseline repro | `REAL` (payment 65/66; workflow 35/39; baseline-negative confirmed) |
-| Oracle | `BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V2` |
+| Oracle | `BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V3` (observer protocol v3) |
 | Preservation checks | `PASS_BASELINE_AND_POSITIVE` |
-| Negative controls | `PASS: 25 report + 11 provenance + 14 runtime sandbox + 7 build sandbox` |
+| Negative controls | `PASS: 15 observer protocol + 21 build/runtime isolation; historical report/provenance controls preserved` |
 | Candidate build isolation | `PASS_SANDBOXED_NO_HOST_PRIVATE_PATHS` |
-| Verdict manipulation control | `PASS_ATTEMPT_REJECTED` |
+| Verdict manipulation control | `PASS: observer and verdict forgery rejected` |
 | Jest report verifier | `DIAGNOSTIC_ONLY` |
 | Full SDVG | `PARTIAL_VERIFIED` |
+| Harness | `PASS 34/34` |
 | READY_FOR_AB | `false` |
 | MAIN_AB_AUTHORIZED | `false` |
 
@@ -46,4 +47,4 @@ GitHub должен быть заблокирован; см. `docs/EVALUATOR_DIS
 - Не запускать модель на задаче в рамках этого этапа.
 - Не смешивать этот пакет с hard-корпусом и не переносить результат в основной A/B.
 - Не добавлять в публичный репозиторий приватные evaluator-материалы, root cause, мутанты, hidden tests и expected outputs.
-- Шесть обязательств в candidate task — черновик; владелец должен утвердить их до scored run.
+- Шесть обязательств **уже утверждены**; повторное initial approval не требуется. Scored arm по-прежнему не авторизован.

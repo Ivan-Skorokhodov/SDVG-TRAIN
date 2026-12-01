@@ -23,22 +23,29 @@
   },
   "status": {
     "baseline_repro": "BASELINE_NEGATIVE_CONFIRMED_REAL_MEDUSA",
-    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V2",
+    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V3",
     "preservation_checks": "PASS_IN_BASELINE_AND_POSITIVE",
-    "negative_controls": "PASS_14_SANDBOX_7_BUILD_25_REPORT_11_PROVENANCE",
+    "negative_controls": "PASS_15_OBSERVER_PROTOCOL_21_ISOLATION",
     "full_sdvg": "PARTIAL_VERIFIED_TS_ONBOARDING_AND_GRAPH_BOUNDARIES",
     "ready_for_ab": false,
     "main_ab_authorized": false,
-    "independent_oracle": "YES_V2",
-    "candidate_build_isolation": "PASS_SANDBOXED_NO_HOST_PRIVATE_PATHS",
-    "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED",
-    "verdict_manipulation_control": "PASS_ATTEMPT_REJECTED",
-    "jest_report_verifier": "DIAGNOSTIC_ONLY"
+    "independent_oracle": "YES_V3",
+    "candidate_build_isolation": "PASS_SANDBOXED_NAMESPACE_CGROUP_NO_HOST_PRIVATE_PATHS",
+    "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED_NO_RECORD_OP",
+    "verdict_manipulation_control": "PASS_OBSERVER_AND_VERDICT_FORGERY_REJECTED",
+    "jest_report_verifier": "DIAGNOSTIC_ONLY",
+    "harness_tests": "PASS_34",
+    "obligations": "APPROVED_NOT_AWAITING_INITIAL_APPROVAL",
+    "scored_arm_authorization": "NOT_GRANTED"
   },
   "approvals_required": [
-    "owner approval of the public control task and six obligations",
+    "scored arm authorization (not granted; obligations already approved)",
     "owner decision on unrelated-customer concurrency if it is to become mandatory",
-    "owner approval of Oracle scope and hidden test policy before implementation",
-    "separate host UID/host and gateway allowlist for production isolation"
-  ]
+    "separate host UID/host and host-level gateway allowlist for production isolation",
+    "new independent acceptance audit for current v3 revision, if required"
+  ],
+  "final_revision": {
+    "previous_known_head": "262fea83c6da3d068b7a2723b54ea916e160fa70",
+    "final_tag": "pr3-final-v3-20261201"
+  }
 }

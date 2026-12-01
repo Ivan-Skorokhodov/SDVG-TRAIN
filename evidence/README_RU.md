@@ -3,7 +3,7 @@
 | Путь | Что доказывает |
 |---|---|
 | `repin-identity-check.log` | `prepare-sdvg-refs` воспроизводит исторический и текущий `refs.json` (`IDENTITY_MATCH`); патчи `542caefc` и `9ae9e32` совпадают. |
-| `harness-tests-20261201.log` | 30/30 harness-тестов на текущем дереве (27 исходных + 3 confidentiality). |
+| `harness-tests-20261201.log` | HISTORICAL: 30/30 (27 исходных + 3 confidentiality). Каноническое текущее значение — 34/34 в `harness-tests-v3-20261201.log`. |
 | `isolation-negative-controls-20261201.log` | bwrap negative controls: net blocked, private masked, source ro, no `.git`. |
 | `resource-profile-*/profile.json` | Read-only ресурсный профиль прошлого замера; фактический профиль — в `runtime-verification-20261201.json`. |
 | `check-repin.log` | Статическая согласованность source.env, SOURCE_PINS, qualification, control, refs и отсутствие приватных маркеров; PASS. |
@@ -41,3 +41,18 @@ sha256sum -c SHA256SUMS
 Standalone `verify_jest_report.py` is `DIAGNOSTIC_ONLY`; it is not a verdict or
 trust boundary. The trusted verdict is the observer SQLite computed by the
 supervisor.
+
+## Oracle v3 hardening (01.12.2026)
+
+| Путь | Что доказывает |
+|---|---|
+| `observer-protocol-security-v3-20261201.json` | Protocol v3: нет `record`; предрегистрация, token, replay/lifecycle guard; 15/15 adversarial controls. |
+| `isolation-negative-controls-v3-20261201.json` | 21/21 build/runtime controls: namespaces, read-only mounts, network/pid/cgroup, private evaluator недоступен. |
+| `oracle-v3-runs-summary-20261201.json` | Точные candidate/evaluator identities и verdicts: baseline, positive, two mutants, protocol forgery, verdict forgery, build escape. |
+| `resource-measurements-v3-20261201.json` | Current vs historical resource measurements; H07 = focused PASS, full 20 GiB NOT_MET. |
+| `final-readiness-matrix-v3-20261201.json` | Финальная матрица готовности v3. |
+| `harness-tests-v3-20261201.log` | Канонический harness: 34/34 PASS. |
+
+`record` больше не существует как операция observer'а; verdict считается
+супервизором по event log + отдельному чтению application DB. Child Jest и
+candidate-supplied payload не являются verdict source.

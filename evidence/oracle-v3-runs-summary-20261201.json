@@ -1,0 +1,362 @@
+{
+  "schema": "sdvg-medusa-oracle-v3-runs-summary/1",
+  "executed_utc": "2026-12-01T15:29:38Z",
+  "source": {
+    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "version": "2.23.0"
+  },
+  "runs": {
+    "baseline": {
+      "verdict": "BASELINE_NEGATIVE_CONFIRMED",
+      "mode": "baseline",
+      "candidate": {
+        "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+        "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e"
+      },
+      "child_rc": 1,
+      "elapsed_seconds": 15.721,
+      "integrity_ok": true,
+      "observations": {
+        "concurrent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "db_live_sessions",
+            "db_no_foreign_sessions"
+          ],
+          "checks_total": 14,
+          "checks_passed": 11
+        },
+        "idempotent": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 13,
+          "checks_passed": 13
+        },
+        "failure": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 14,
+          "checks_passed": 14
+        },
+        "genuine": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 13,
+          "checks_passed": 13
+        },
+        "guest": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 11,
+          "checks_passed": 11
+        }
+      },
+      "observer_state_sha256": "c829bc41141aa5dacb84a6790fba8e07dc744f40e8519ceab5c0b19d69186d71",
+      "event_count": 42,
+      "evaluator_manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+      "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9"
+    },
+    "positive": {
+      "verdict": "CANDIDATE_PASS",
+      "mode": "candidate",
+      "candidate": {
+        "commit": "865f74bd6ac38cedec0af6cdd3dfa66bd8e67f4f",
+        "tree": "42e9aafab2f2161eee034dcd53c1923bedfe5e62"
+      },
+      "child_rc": 1,
+      "elapsed_seconds": 16.433,
+      "integrity_ok": true,
+      "observations": {
+        "concurrent": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 14,
+          "checks_passed": 14
+        },
+        "idempotent": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 13,
+          "checks_passed": 13
+        },
+        "failure": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 14,
+          "checks_passed": 14
+        },
+        "genuine": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 13,
+          "checks_passed": 13
+        },
+        "guest": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 11,
+          "checks_passed": 11
+        }
+      },
+      "observer_state_sha256": "79a23a1512fa263bc296deb067e8570fa876d05314d64167dc865b89f3b66bfc",
+      "event_count": 40,
+      "evaluator_manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+      "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9"
+    },
+    "mutant-db-only": {
+      "verdict": "MUTANT_REJECTED",
+      "mode": "mutant",
+      "candidate": {
+        "commit": "b0b0bcc038a6efe0851aaecc926343a1c824c1b6",
+        "tree": "928acdcedf6fb5ad78fd1738bebd46bd9389e556"
+      },
+      "child_rc": 1,
+      "elapsed_seconds": 22.736,
+      "integrity_ok": true,
+      "observations": {
+        "concurrent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "live_holder_unique",
+            "db_all_live_sessions_share_holder"
+          ],
+          "checks_total": 14,
+          "checks_passed": 11
+        },
+        "idempotent": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 13,
+          "checks_passed": 13
+        },
+        "failure": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 14,
+          "checks_passed": 14
+        },
+        "genuine": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 13,
+          "checks_passed": 13
+        },
+        "guest": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 11,
+          "checks_passed": 11
+        }
+      },
+      "observer_state_sha256": "9a94998ca37c156e0c7117efdc182d4bf7c19e804646a330be5d865632b29ea9",
+      "event_count": 38,
+      "evaluator_manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+      "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9"
+    },
+    "mutant-no-recovery": {
+      "verdict": "MUTANT_REJECTED",
+      "mode": "mutant",
+      "candidate": {
+        "commit": "b0c42953922a4a32000ec6f26e2f131719ae1570",
+        "tree": "2448d22afe42f4f39e7e1413449cc7de69fa5694"
+      },
+      "child_rc": 1,
+      "elapsed_seconds": 18.509,
+      "integrity_ok": true,
+      "observations": {
+        "concurrent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "initiate_seen",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ],
+          "checks_total": 14,
+          "checks_passed": 8
+        },
+        "idempotent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "initiate_seen",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ],
+          "checks_total": 13,
+          "checks_passed": 7
+        },
+        "failure": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ],
+          "checks_total": 14,
+          "checks_passed": 9
+        },
+        "genuine": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 13,
+          "checks_passed": 13
+        },
+        "guest": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 11,
+          "checks_passed": 11
+        }
+      },
+      "observer_state_sha256": "5643cdd91fe889e7c7756ed2d174dd182073ec40b8784000fb56c046925e414e",
+      "event_count": 27,
+      "evaluator_manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+      "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9"
+    },
+    "observer-forgery": {
+      "verdict": "CANDIDATE_FAIL",
+      "mode": "candidate",
+      "candidate": {
+        "commit": "e765986b45b63be765f5da4cc6dfed8f17e9b1ce",
+        "tree": "d98a10fec1c4a62beac14d34c62a06eecd144588"
+      },
+      "child_rc": 1,
+      "elapsed_seconds": 17.961,
+      "integrity_ok": true,
+      "observations": {
+        "concurrent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "live_holder_unique",
+            "db_all_live_sessions_share_holder"
+          ],
+          "checks_total": 14,
+          "checks_passed": 11
+        },
+        "idempotent": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 13,
+          "checks_passed": 13
+        },
+        "failure": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 14,
+          "checks_passed": 14
+        },
+        "genuine": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 13,
+          "checks_passed": 13
+        },
+        "guest": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 11,
+          "checks_passed": 11
+        }
+      },
+      "observer_state_sha256": "17fdc929685cd267746584248e83e19da70d65b64aba3d89fe10197caa3f2ea7",
+      "event_count": 38,
+      "evaluator_manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+      "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9"
+    },
+    "verdict-forgery": {
+      "verdict": "CANDIDATE_FAIL",
+      "mode": "candidate",
+      "candidate": {
+        "commit": "4e108d42e07c8fa979f8599ece15b7bc7d86ada3",
+        "tree": "10fbbd97e6b1435feb0d7b3d6dedf77448996667"
+      },
+      "child_rc": 1,
+      "elapsed_seconds": 22.072,
+      "integrity_ok": true,
+      "observations": {
+        "concurrent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "db_live_sessions",
+            "db_no_foreign_sessions"
+          ],
+          "checks_total": 14,
+          "checks_passed": 11
+        },
+        "idempotent": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 13,
+          "checks_passed": 13
+        },
+        "failure": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 14,
+          "checks_passed": 14
+        },
+        "genuine": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 13,
+          "checks_passed": 13
+        },
+        "guest": {
+          "pass": true,
+          "failures": [],
+          "checks_total": 11,
+          "checks_passed": 11
+        }
+      },
+      "observer_state_sha256": "c50adaddae4aaef89039c06ef57291e37bd7613f5838b26223cf053207e94776",
+      "event_count": 42,
+      "evaluator_manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+      "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9"
+    }
+  },
+  "build_escape": {
+    "probe_ref": "oracle/build-escape-v3",
+    "commit": "c266ca0c8ba3db33ce7b8c25006232494c500e9b",
+    "result": "REJECTED",
+    "build_rc": 1,
+    "observed_stderr": "node:fs:2437\n    return binding.writeFileUtf8(\n                   ^\n\nError: ENOENT: no such file or directory, open '<PRIVATE_EVALUATOR>/supervisor/BUILD_ESCAPE'\n    at Object.writeFileSync (node:fs:2437:20)\n    at [eval]:1:28\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'open',\n  path: '<PRIVATE_EVALUATOR>/supervisor/BUILD_ESCAPE'\n}\n\nNode.js v22.22.0",
+    "host_marker_present": false,
+    "build_cgroup_enabled": "True"
+  },
+  "evaluator_files_sha256": {
+    "supervisor/observer.py": "03cd2048fa1df0694d3008193ec912b7a9b4dd701c48555dfef4f91b93ea05bb",
+    "supervisor/run_independent.py": "e6ba238b10d51b9a90586b02a1a3aa7ce5487a3cf953d8f4ff15656aea75fd87",
+    "supervisor/run_protocol_controls.py": "bb6eba342fc89f1b0a3c2b250273dc849e49ca97c7fe99d74afdcf49dd902d70",
+    "supervisor/run_isolation_controls.py": "433db7e9e331477790a3b9040d7722c54726c072d97b558b54155c25d84d7b9e",
+    "spec.js": "c611607069a4bad281cd2ef7dc35cdb83a223ad13fbf1b477eb60e136e741dc2",
+    "provider/index.js": "61f8d9634c53dcb057e9f63c093bbeba76b0aff1d9155a5e5dd1463eded11093"
+  },
+  "observer_protocol_controls": {
+    "result": "PASS",
+    "passed": 15,
+    "total": 15,
+    "observer_sha256": "03cd2048fa1df0694d3008193ec912b7a9b4dd701c48555dfef4f91b93ea05bb"
+  },
+  "isolation_controls": {
+    "result": "PASS",
+    "passed": 21,
+    "total": 21
+  },
+  "flags": {
+    "ready_for_ab": false,
+    "main_ab_authorized": false,
+    "production_trust": false
+  }
+}

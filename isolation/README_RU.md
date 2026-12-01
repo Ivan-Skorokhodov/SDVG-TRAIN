@@ -5,15 +5,16 @@
 | Контроль | Статус |
 |---|---|
 | bwrap netns + mount negative controls | **PASS** (`verify_negative_controls.sh`, 01.12.2026) |
-| Oracle build sandbox | **PASS** (7 checks; no host private paths, no private read) |
-| Oracle runtime sandbox | **PASS** (14 checks; observer state unmounted, socket only) |
-| Build escape / verdict forgery probes | **REJECTED** (01.12.2026) |
+| Oracle build sandbox | **PASS** (v3: namespaces, no host private paths, no private read) |
+| Oracle runtime sandbox | **PASS** (v3: observer state unmounted, socket only) |
+| Build escape / observer protocol / verdict forgery | **REJECTED** (01.12.2026) |
 | Candidate-safe export без `.git` | **PASS** (локальный синтетический тест; для Medusa нужен `git archive` точного tree) |
 | Private/evaluator file masking | **PASS** в bwrap-тесте |
 | Host-level egress deny для production | **DESIGN ONLY** (нужен отдельный host/root netns) |
 | Model gateway allowlist | **DESIGN ONLY** (нет gateway в текущей среде) |
-| Separate UID / multi-user boundary | **NOT_IMPLEMENTED** (текущий тест same-UID) |
-| Same-UID process/file limits (`prlimit`) | **PASS** в bwrap-тесте; cgroup memory/cpu — **DESIGN ONLY** |
+| Separate UID / multi-user boundary | **NOT_IMPLEMENTED** (same host UID; требует root/CAP_SETUID или setuid newuidmap + subuid) |
+| Same-UID process/file limits (`prlimit`) | **PASS** |
+| Delegated systemd cgroup v2 (`MemoryMax`, `TasksMax`, `CPUQuota`) | **PASS** (host-side verified; 8G/512/200% в Oracle run) |
 | Docker socket isolation | **DESIGN ONLY** (не монтировать socket в arm) |
 
 ## Что доказано фактически
@@ -34,7 +35,7 @@
 10. Evaluator environment не наследуется (`--clearenv`).
 11. `prlimit` применяет same-UID лимиты процессов/файлов внутри namespace.
 
-Это **не** production sandbox: тот же UID, bwrap user/mount namespace, нет cgroup-лимитов и gateway. Candidate build и runtime изолированы от private evaluator/observer, но host UID общий. Это воспроизводимый negative-control harness, который нужно повторить на реальном arm host с отдельным UID/host.
+Это **не** production sandbox: тот же host UID, хотя namespaces, `cap-drop ALL`, `prlimit` и delegated cgroup v2 реальны. Gateway allowlist отсутствует. Candidate build/runtime изолированы от private evaluator/observer, но отдельная host identity не заявляется. Требуется реальный arm host с отдельным UID/host и host-level egress policy.
 
 ## Independent Oracle sandbox (01.12.2026)
 
@@ -45,9 +46,9 @@
 - `--unshare-net`; PostgreSQL доступен только через Unix socket, TCP к БД и внешний TCP заблокированы;
 - `prlimit` nproc/nofile/address-space/cpu;
 - trusted supervisor вычисляет verdict по строкам PostgreSQL/provider после выхода child; Jest-отчёт не является verdict;
-- 10 negative controls: supervisor/expected не смонтированы, evaluator/candidate read-only, forged `/work/verdict.json` не принимается.
+- 21/21 v3 negative controls: build/runtime namespaces, read-only mounts, private evaluator/observer DB недоступны, network/pid/cgroup, forged verdict/protocol rejected.
 
-Ограничение: это UID namespace, не отдельный host user; cgroup memory/cpu и gateway allowlist не проверены. Детальная реализация — в приватном evaluator-пакете.
+Ограничение: это UID namespace, не отдельный host user; delegated cgroup v2 проверен, gateway allowlist — `DESIGN ONLY`. Детальная реализация — в приватном evaluator-пакете.
 
 ## Production-дизайн
 
@@ -86,7 +87,7 @@
 ## Ограничения текущего доказательства
 
 - Same-UID bwrap не защищает от чтения файлов, которые уже доступны пользователю; production требует отдельного UID/host.
-- Нет реального gateway, поэтому allowlist не проверен positive-тестом.
-- Нет cgroup-лимитов в тесте.
+- Нет реального gateway, поэтому allowlist не проверен positive-тестом; `DESIGN ONLY`.
+- cgroup v2 лимиты проверены через delegated systemd user scope; это resource boundary, не отдельная host identity.
 - Docker socket не проверялся, потому что не монтировался; в production его быть не должно.
 - Для Medusa candidate export нужен реальный `git archive` после re-pin; синтетический тест доказывает механизм, не байты Medusa.

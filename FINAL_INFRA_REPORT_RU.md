@@ -1,84 +1,83 @@
-# Итоговый отчёт: MIT re-pin, ресурсы, контроль #17865 и изоляция
+# Итоговый отчёт: Medusa readiness v3, Oracle #17865 и изоляция
 
 **Дата:** 01.12.2026.
 **Репозиторий:** `https://github.com/Ivan-Skorokhodov/SDVG-TRAIN`.
-**PR:** https://github.com/Ivan-Skorokhodov/SDVG-TRAIN/pull/3.
-**Статус:** `READY_FOR_AB=false`, `MAIN_AB_AUTHORIZED=false`, `hard_candidate=false`, `calibration_control=true`.
+**PR:** #3. **Предыдущий известный head:** `262fea83c6da3d068b7a2723b54ea916e160fa70`.
+**Финальная ревизия:** git tag `pr3-final-v3-20261201` (точный hash — в
+`PROVENANCE.json` пакета).
+**Статус:** `READY_FOR_AB=false`, `MAIN_AB_AUTHORIZED=false`,
+`hard_candidate=false`, `calibration_control=true`, `production_trust=false`.
 
 ## 1. Одной фразой
 
-Source re-pin на MIT-совместимый `9ae9e32` проверен; пять контрольных сценариев перегенерированы с байтово теми же патчами; #17865 остаётся `CALIBRATION_CONTROL`. Focused native baseline и реальный Oracle исполнены на Node 22.22.0/yarn 4.18.1: Payment 65/66 (pinned test/source contradiction), workflow 35/39 (4 upstream skip), baseline-negative, CAS positive и два dangerous mutant подтверждены. Oracle v2 изолирует candidate build и runtime в bwrap, а trusted observer/verdict вынесены в SQLite вне candidate mount. Раскрытый ранее evaluator research считается постоянно раскрытым; public history не переписывалась.
+Наблюдатель #17865 переведён на protocol v3: candidate не может передать
+семантическое наблюдение, verdict строится из независимого provider-event log
+и отдельного чтения application DB. Build/runtime усилены bwrap-неймспейсами,
+`cap-drop ALL`, `prlimit` и delegated systemd/cgroup v2 scope. 15/15 protocol
+controls, 21/21 isolation controls, baseline-negative, positive 5/5 и оба
+мутанта переподтверждены; build escape и verdict forgery отклонены. Отдельная
+host identity не заявляется — same host UID.
 
-## 2. Task 1 — MIT source re-pin
+## 2. Security delta
 
-- Commit: `9ae9e32ca558d3a7985f2ec8f655ac182276a450`.
-- Tree: `ab48769a7bf6ada3e29d21a51abf6b535d61e10e`.
-- Date: `2026-11-24T20:12:55Z`; subject: `chore: license core packages under MIT only (#17990)`.
-- Version: `2.23.0`.
-- License: core MIT; Enterprise только `packages/modules/rbac/`, `packages/modules/providers/auth-oidc/`, `packages/modules/audit/` (3 пути вместо 53).
-- Bug-closure blobs (`create-payment-session.ts`, `payment-module.ts`, `try-create-payment-session.ts`, payment spec, `acquire-lock.ts`) идентичны `542caefc`; публичного upstream fix нет.
-- Dependency risk: 2.22.7 → 2.23.0; framework express 5 / connect-redis 11. Runtime revalidation выполнена.
-- Историческая identity `542caefc` / `070638fa` / 2.22.7 сохранена в `historical/`.
-- Отчёт: `docs/SOURCE_REPIN_9AE9E32_RU.md`; лицензия: `docs/LICENSE_SCOPE_RU.md`; пины: `SOURCE_PINS.json`.
+Подробно: `FINAL_SECURITY_DELTA_RU.md`.
 
-**Проверка:** `scripts/prepare-sdvg-refs --check` даёт `IDENTITY_MATCH` для исторического и текущего `refs.json`; `base..ref` patch SHA-256 совпадают между `542caefc` и `9ae9e32`. Git diff config закреплён (`core.abbrev=8`), поэтому recorded patch SHA воспроизводим.
-
-## 3. Task 2 — ресурсы и baseline
-
-| Параметр | Значение |
+| Направление | Результат v3 |
 |---|---|
-| Node / Yarn | 22.22.0 / 4.18.1 |
-| PostgreSQL / Redis | ephemeral 17 / 7.4; shared 5432 не использовался |
-| Working set | ≈2.9 GiB (source+dist 1.6, yarn cache 0.73, images 0.57) |
-| Oracle peak RSS | 855.2 MiB |
-| Payment / Workflow suites | 65/66 (1 upstream contradiction), 35/39 (4 upstream skip, 0 fail) |
-| Currency controls | 5 exact refs + masked-base-test исполнены |
-| Harness | **32/32 PASS** |
+| Observer trust boundary | `record` удалён; предрегистрация сценариев; token; replay/lifecycle guard; verdict = events + DB |
+| Observer protocol manipulation | 15/15 controls PASS; `CANDIDATE_FAIL` |
+| Verdict forgery | fake `/work/verdict.json` и fake app-DB rows игнорируются; `CANDIDATE_FAIL` |
+| Build/runtime isolation | 21/21 controls PASS; build escape `ENOENT` |
+| Separate host identity | `NOT_IMPLEMENTED`; same host UID, точное внешнее требование зафиксировано |
+| Resource boundary | cgroup v2 `MemoryMax=8G`, `TasksMax=512`, `CPUQuota=200%` + `prlimit` |
 
-- Focused gate оставлен 8 GiB + 4 GiB RAM; Docker gate 20 GiB. Full Docker/monorepo profile — `NOT_RUN`.
-- Payment failure — pinned test/source contradiction, не окружение; 66/66 не заявляется.
-- Чужие Docker containers/images/volumes не удалялись.
-- Отчёт: `docs/RESOURCE_PROFILE_RU.md`; evidence: `evidence/resource-profile-*`, `evidence/runtime-verification-20261201.json`.
+## 3. Source, license и Oracle
 
-## 4. Task 3 — контрольный кандидат #17865
+- Source: `9ae9e32ca558d3a7985f2ec8f655ac182276a450` / tree
+  `ab48769a7bf6ada3e29d21a51abf6b535d61e10e`, Medusa 2.23.0.
+- License: core MIT; Enterprise только `rbac`, `auth-oidc`, `audit`; не
+  включаются.
+- Историческая identity `542caefc` / `070638fa` / 2.22.7 сохранена.
+- Oracle v3 identities: evaluator manifest `d41ca476…`, control manifest
+  `472cbb99…`; файловые SHA-256 — в `FINAL_READINESS_MATRIX.json`.
+- Baseline: `BASELINE_NEGATIVE_CONFIRMED` (concurrent=false, 4/5 preserve).
+- Positive: `CANDIDATE_PASS` 5/5 (`865f74bd` / `42e9aafa`).
+- Mutants: `no-recovery` (`b0c42953`) и `db-only` (`b0b0bcc0`) —
+  `MUTANT_REJECTED`.
 
-- Классификация: `CALIBRATION_CONTROL` + `ISSUE_DERIVED_ADAPTED_TASK`; не hard/pristine/unseen.
-- `CONTROL_TASK_17865/CANDIDATE_TASK_EN.md` — нейтральная постановка с шестью обязательствами: valid association, stale response, retry/idempotency, failure/cancellation/compensation, DB/provider consistency, guest compatibility.
-- Без issue ID/URL, путей, lock/CAS-рецептов, hidden tests.
-- Приватный baseline repro, Oracle, мутанты, preservation и tamper вынесены в отдельное рабочее пространство оценщика вне публичного репозитория; в SDVG-TRAIN их нет.
-- Ранее опубликованный evaluator research признан постоянно раскрытым (`docs/EVALUATOR_DISCLOSURE_RU.md`); history rewrite без отдельной авторизации не выполнялся.
-- Production fix, model run, full hidden Oracle, main A/B — **не выполнялись**.
+## 4. Evidence consistency
 
-## 5. Task 4 — изоляция Oracle v2
+| Пункт | Каноническое значение |
+|---|---|
+| Harness | **34/34 PASS** (3.38 s warm run) |
+| Payment | **65 PASS / 1 FAIL** — upstream test/source contradiction; 66/66 не заявляется |
+| Workflow | 35 PASS / 0 FAIL / 4 upstream skip |
+| Approved obligations | `APPROVED`; initial approval повторно не требуется; scored arm — нет |
+| H07 | `PARTIAL_PASS`: focused runtime PASS; full Docker 20 GiB `NOT_MET` |
+| Historical resources | 2.9 GiB working set / 855 MiB Oracle peak — historical |
+| Current resources | 8G cgroup; 15.7–22.7 s Oracle child; 3.9 GiB RAM available; 7.2 GiB disk free |
+| Historical audit | `INCONCLUSIVE_FOR_HARD` на `542caefc` (30.11) |
+| Current audit | `AWAITING_INDEPENDENT_ACCEPTANCE`; self-verified |
+| Hard candidate #17865 | `REJECTED_AS_HARD`, сохранён |
 
-- Candidate `git archive` и build выполняются в bwrap user/net/mount sandbox; build scripts не видят `/tmp/opencode`, supervisor, observer state или private evaluator.
-- Candidate runtime — отдельный bwrap с read-only candidate/evaluator, writable только `/work`, `unshare-net`, PostgreSQL app DB только через Unix socket.
-- Provider state, scenario records и event log — в evaluator-owned SQLite вне candidate mount; candidate получает только Unix socket.
-- Вердикт считает trusted supervisor по observer SQLite; child Jest и candidate app DB не являются verdict source.
-- Negative controls: **14 runtime + 7 build PASS**. Build escape probe отклонён (ENOENT на host path); verdict-manipulation probe записал fake rows в app DB, но verdict остался `CANDIDATE_FAIL`.
-- Standalone Jest report verifier классифицирован как `DIAGNOSTIC_ONLY`; он не используется как trust boundary.
-- Остаточное ограничение: same-UID host; production separate UID/host, cgroup и gateway allowlist — `DESIGN ONLY`.
+## 5. Что не делалось
 
-## 6. PR и evidence
+- Не переоткрывалась task qualification #17865.
+- Не реализовывался Split Payments.
+- Не запускались coding models и main A/B.
+- Не переписывалась публичная Git history; ранее раскрытый evaluator research
+  считается раскрытым.
+- Не заявлялась separate host identity, production trust или 66/66.
 
-- Initial commit: `fb64a411ec14ee6d77fdfd748adc2a9e519c7d27`.
-- PR #3: base `main`, head `lab/mit-repin-control-20261201`; финальный head и package SHA фиксируются в handoff.
-- CI PR #3: check-runs 0; GitHub Actions не настроены; harness — локальный прогон.
-- Evidence: `evidence/` + `SHA256SUMS`; public evidence не содержит positive patch, expected outputs, mutant source или private evaluator.
-- Все отчёты — на русском; candidate task — на английском (для arms), с русским README.
+## 6. Доставка
 
-## 7. Остаточные блокеры
+- `FINAL_SECURITY_DELTA_RU.md`
+- `OBSERVER_PROTOCOL_SECURITY.json`
+- `ISOLATION_NEGATIVE_CONTROLS.json`
+- `FINAL_READINESS_MATRIX.json`
+- `AUDITOR_HANDOFF_RU.md`
+- Public/Private packages с `SHA256SUMS` (вне Git worktree).
 
-1. Full Docker/monorepo профиль ≥20 GiB не подтверждён; focused native и Oracle выполнены.
-2. Production isolation с отдельным host UID/host и gateway allowlist — `DESIGN ONLY`.
-3. Historical evaluator plan остаётся публично раскрытым; history rewrite требует отдельной авторизации владельца.
-4. Full SDVG — `NOT_VERIFIED`; checkout/wheel/quota отсутствуют.
-5. Owner approval публичной задачи, Oracle scope и Split contract — вне этого PR.
-
-## 8. Следующие шаги
-
-1. Для production isolation — отдельный host UID/host, cgroup и gateway allowlist; повторить negative controls на реальном arm host.
-2. Owner sign-off публичной задачи и Oracle scope.
-3. Отдельное решение о calibration run; **не** main A/B без нового независимого acceptance.
-
-**Итог:** инфраструктурная часть и контрольный кандидат подготовлены; hard-A/B по-прежнему не разрешён.
+**Итог:** лабораторные security/readiness блокеры закрыты в пределах доступных
+непривилегированных границ; финальная независимая приёмка и production
+isolation остаются внешними шагами.

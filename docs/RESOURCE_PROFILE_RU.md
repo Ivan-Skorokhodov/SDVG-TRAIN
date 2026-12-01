@@ -1,3 +1,5 @@
+> **HISTORICAL resource profile.** Не использовать как current; current-измерения — в `FINAL_READINESS_MATRIX.json` и `evidence/resource-measurements-v3-20261201.json`.
+
 # Ресурсный профиль и минимальный план исполнения
 
 Дата: 01.12.2026. Статус: **Medusa baseline — `NOT_RUN` / `INFRA_BLOCKED`; harness-тесты — PASS**.
@@ -62,7 +64,7 @@ Read-only preflight (независимый аудит 30.11.2026) дал те �
 
 - `scripts/source fetch` — shallow checkout pinned commit (≈0.5 GiB).
 - `scripts/prepare-sdvg-refs` — перегенерация пяти refs из tree-объектов без checkout (KiB).
-- `python3 -m unittest discover -s tests` — 27 harness-тестов, без Medusa dependencies (PASS, 28.3 s в текущем прогоне).
+- `python3 -m unittest discover -s tests` — HISTORICAL: 27 harness-тестов на момент этого профиля. Текущий канонический harness — 34/34, см. `evidence/harness-tests-v3-20261201.log`.
 - `scripts/resource-profile` — read-only измерение, без Docker prune.
 - `isolation/verify_negative_controls.sh` — bwrap negative controls (PASS).
 
