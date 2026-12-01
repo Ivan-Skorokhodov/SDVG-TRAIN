@@ -212,5 +212,8 @@
     "ready_for_ab": false,
     "main_ab_authorized": false,
     "production_trust": false
-  }
+  },
+  "superseded_by": "ISOLATION_EVIDENCE.json",
+  "historical": true,
+  "v4_note": "The 21 build/runtime controls are retained. v4 adds B2 symlink-escape controls (8/8) and removes the host-side recursive candidate copy."
 }

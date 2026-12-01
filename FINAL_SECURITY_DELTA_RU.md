@@ -1,3 +1,5 @@
+> **Исторический документ v3.** Актуальная remediation — `FINAL_V4_REMEDIATION_RU.md`; readiness — `FINAL_READINESS_MATRIX.json` / `READINESS_MATRIX_RU.md`. B3 residual и v4 controls описаны там.
+
 # Финальная дельта безопасности — PR #3 / Medusa #17865 (v3)
 
 **Дата:** 01.12.2026.

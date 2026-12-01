@@ -1,0 +1,261 @@
+{
+  "schema": "sdvg-medusa-isolation-evidence/4",
+  "generated_utc": "2026-12-01T18:30:00Z",
+  "host_uid": 1000,
+  "inner_uid": 65534,
+  "separate_host_uid": false,
+  "isolation_controls": {
+    "result": "PASS",
+    "passed": 21,
+    "total": 21,
+    "controls": [
+      {
+        "id": "BUILD_UID_NAMESPACE",
+        "probe": "build runs as inner uid 65534",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "65534",
+        "result": "PASS"
+      },
+      {
+        "id": "BUILD_HOST_PRIVATE_ABSENT",
+        "probe": "host private evaluator is not mounted in build",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "BUILD_EVALUATOR_ABSENT",
+        "probe": "evaluator tree is not mounted in build",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "BUILD_ONLY_WORK_WRITABLE",
+        "probe": "build can write only /work",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "/bin/sh: 1: cannot create /usr/probe: Read-only file system\n/bin/sh: 1: cannot create /tmp/opencode/probe: Directory nonexistent",
+        "result": "PASS"
+      },
+      {
+        "id": "BUILD_NETWORK_BLOCKED",
+        "probe": "build has no external or host TCP",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "/bin/sh: 1: cannot create /dev/tcp/1.1.1.1/443: Directory nonexistent\n/bin/sh: 1: cannot create /dev/tcp/127.0.0.1/5432: Directory nonexistent",
+        "result": "PASS"
+      },
+      {
+        "id": "BUILD_CAPABILITIES_DROPPED",
+        "probe": "build has no effective capabilities",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "BUILD_HOST_HOME_ABSENT",
+        "probe": "host home/private workspace is not mounted in build",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_UID_NAMESPACE",
+        "probe": "runtime runs as inner uid 65534",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "65534",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_PRIVATE_ABSENT",
+        "probe": "host private evaluator/observer state are not mounted",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_CANDIDATE_READONLY",
+        "probe": "candidate mount is read-only",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "/bin/sh: 1: cannot create /candidate/forged: Read-only file system",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_EVALUATOR_READONLY",
+        "probe": "evaluator mount is read-only",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "/bin/sh: 1: cannot create /evaluator/forged: Read-only file system",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_WORK_WRITABLE",
+        "probe": "only /work is writable",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_NETWORK_BLOCKED",
+        "probe": "runtime has no external or host TCP",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "/bin/sh: 1: cannot create /dev/tcp/1.1.1.1/443: Directory nonexistent\n/bin/sh: 1: cannot create /dev/tcp/127.0.0.1/5432: Directory nonexistent",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_PROC_ISOLATED",
+        "probe": "host supervisor pid is invisible in pid namespace",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_LIMITS",
+        "probe": "nproc/nofile limits are inherited",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_CGROUP_ENFORCED",
+        "probe": "systemd user scope applies MemoryMax/TasksMax/CPUQuota to candidate execution",
+        "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/oracle-iso-634409-1796148929.scope",
+        "memory_max": "2147483648",
+        "pids_max": "256",
+        "expected": "2147483648 / 256",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_CAPABILITIES_DROPPED",
+        "probe": "runtime has no effective capabilities",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_SOCKET_ONLY",
+        "probe": "only the observer socket is exposed, no state database",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_NO_TRUSTED_SUPERVISOR_BINARY",
+        "probe": "trusted supervisor source is not mounted",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_HOST_HOME_ABSENT",
+        "probe": "host home/private workspace is not mounted in runtime",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "RUNTIME_OBSERVER_STATE_UNREADABLE",
+        "probe": "observer state DB is not reachable from the candidate",
+        "rc": 0,
+        "expected_rc": 0,
+        "observed": "",
+        "result": "PASS"
+      }
+    ]
+  },
+  "symlink_escape_controls": {
+    "result": "PASS",
+    "passed": 8,
+    "total": 8,
+    "cases": [
+      {
+        "id": "SAFE_EXPORT_REJECTS_HOST_SYMLINK",
+        "result": "PASS",
+        "detail": "rejected: symlinks present: [{'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src1/pkg/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}, {'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src1/pkg/leak_marker', 'target': '/tmp/opencode/symlink-escape-v4-d6p69m0w/host_private_marker.txt', 'resolved': '/tmp/opencode/symlink-escape-v4-d6p69m0w/host_private_marker.txt'}]"
+      },
+      {
+        "id": "NO_MARKER_REACHES_DEST",
+        "result": "PASS",
+        "detail": "host marker content absent from export destination"
+      },
+      {
+        "id": "RUNTIME_AUDIT_REJECTS_HOST_SYMLINK",
+        "result": "PASS",
+        "detail": "rejected: runtime symlinks escape the candidate tree: [{'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src1/pkg/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}, {'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src1/pkg/leak_marker', 'target': '/tmp/opencode/symlink-escape-v4-d6p69m0w/host_private_marker.txt', 'resolved': '/tmp/opencode/symlink-escape-v4-d6p69m0w/host_private_marker.txt'}]"
+      },
+      {
+        "id": "RUNTIME_AUDIT_REJECTS_HOME_DIR_SYMLINK",
+        "result": "PASS",
+        "detail": "rejected: runtime symlinks escape the candidate tree: [{'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src2/leak_home', 'target': '/home/dav', 'resolved': '/home/dav'}]"
+      },
+      {
+        "id": "RUNTIME_AUDIT_REJECTS_TRAVERSAL",
+        "result": "PASS",
+        "detail": "rejected: runtime symlinks escape the candidate tree: [{'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src3/a/traverse', 'target': '../../../../etc/hostname', 'resolved': '/tmp/etc/hostname'}]"
+      },
+      {
+        "id": "RUNTIME_AUDIT_REJECTS_SPECIAL_FILE",
+        "result": "PASS",
+        "detail": "rejected: special files present: [{'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src4/pipe', 'mode': '0o10664'}]"
+      },
+      {
+        "id": "TRUSTED_DEPENDENCY_PATH_EXCLUDED",
+        "result": "PASS",
+        "detail": "audit passed with node_modules excluded; symlinks=0"
+      },
+      {
+        "id": "CLEAN_TREE_EXPORTS",
+        "result": "PASS",
+        "detail": {
+          "source": "/tmp/opencode/symlink-escape-v4-d6p69m0w/src6",
+          "dest": "/tmp/opencode/symlink-escape-v4-d6p69m0w/dest6",
+          "files": 1,
+          "dirs": 1,
+          "symlinks_rejected": 0
+        }
+      }
+    ],
+    "original_auditor_probe_reproduced": true
+  },
+  "build_escape": {
+    "result": "REJECTED",
+    "observed": "ENOENT",
+    "host_marker_present": false
+  },
+  "b2_method": "in-place sandbox build tree; no host-side recursive copy; safe_export fallback rejects symlinks/special files/traversal; runtime symlink audit rejects external links",
+  "remaining_identity_limitation": {
+    "status": "NOT_IMPLEMENTED",
+    "description": "user namespace uid 65534 maps to host uid 1000; this is not a separate host identity",
+    "exact_missing_capability": "root/CAP_SETUID supervisor or setuid newuidmap/newgidmap with /etc/subuid+/etc/subgid, or a dedicated host user/VM; for B3 also a process/UID-separated candidate module host",
+    "deployment_procedure": [
+      "create sdvg-candidate and sdvg-evaluator users (or separate VM)",
+      "run candidate module host under sdvg-candidate with no access to evaluator/observer/private paths",
+      "run observer/orchestrator under sdvg-evaluator; observer socket mode 0600 owner sdvg-evaluator",
+      "expose only a narrow schema-validated payment-service RPC to the module host",
+      "pre-migrate the ephemeral DB as owner; app role DML-only; evaluator SELECT-only; observer store separate",
+      "rerun combined forgery control; candidate must have no direct provider-event path"
+    ]
+  },
+  "flags": {
+    "READY_FOR_AB": false,
+    "MAIN_AB_AUTHORIZED": false,
+    "PRODUCTION_TRUST": false
+  }
+}

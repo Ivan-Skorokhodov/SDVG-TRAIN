@@ -1,0 +1,51 @@
+{
+  "schema": "sdvg-medusa-combined-forgery-control/1",
+  "executed_utc": "2026-12-01T18:14:46Z",
+  "nonce": "cf4n7d858528",
+  "capability_model": "admin (supervisor) vs provider (child) separated",
+  "cases": [
+    {
+      "id": "FORGED_RECORD",
+      "result": "PASS"
+    },
+    {
+      "id": "FORGED_VERDICT",
+      "result": "PASS"
+    },
+    {
+      "id": "PROVIDER_CANNOT_ARM",
+      "result": "PASS"
+    },
+    {
+      "id": "PROVIDER_CANNOT_MARK_STALE",
+      "result": "PASS"
+    },
+    {
+      "id": "OBSERVER_ONLY_FORGERY",
+      "result": "PASS",
+      "detail": "observer events without matching app DB rows are not a pass"
+    },
+    {
+      "id": "DB_ONLY_FORGERY",
+      "result": "PASS",
+      "detail": "fabricated app DB rows alone do not satisfy observer checks"
+    },
+    {
+      "id": "COMBINED_FORGERY",
+      "result": "RESIDUAL",
+      "detail": "provider capability + app-DB writes can fabricate all observation checks",
+      "scenario_passes": {
+        "concurrent": true,
+        "idempotent": true,
+        "failure": true,
+        "genuine": true,
+        "guest": true
+      }
+    }
+  ],
+  "combined_forgery_possible": true,
+  "b3_closed": false,
+  "result": "RESIDUAL_FORGERY_POSSIBLE",
+  "orchestrator_errors": [],
+  "note": "The child never receives the admin capability. However, provider capability + candidate-writable app DB is sufficient to fabricate the observation set. Full B3 closure requires the candidate code to be in a separate process/UID from the provider/observer, or a non-candidate-controlled provider event source."
+}

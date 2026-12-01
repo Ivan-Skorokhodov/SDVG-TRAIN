@@ -10,7 +10,7 @@
     "candidate_supplied_verdict_used": false,
     "scenario_pre_registration": "supervisor-only before child start",
     "scenario_binding": "request scenario must exist in signed manifest",
-    "authentication": "per-scenario capability token (SHA-256 at rest); same-process defense-in-depth, not a hard secret boundary",
+    "authentication": "v4: separate admin (supervisor-only) and provider (child) capabilities; same-process provider capability is a residual, not a trusted boundary",
     "replay_guard": "unique request id; duplicate rejected",
     "lifecycle": "new -> armed -> active -> sealed; arm once; sealed scenarios reject all ops",
     "event_ordering": "append-only seq per scenario; mark_stale only before recovery interaction",
@@ -23,7 +23,7 @@
       "evaluator-side read of payment_session/account_holder/customer_account_holder after child exit"
     ],
     "child_jest_verdict_source": false,
-    "candidate_app_db_verdict_source": false,
+    "candidate_app_db_verdict_source": "CANDIDATE_WRITABLE_OBSERVATION_NOT_AUTHORITATIVE",
     "observer_sqlite_visible_to_candidate": false,
     "observer_socket_visible_to_candidate": true
   },
@@ -125,10 +125,13 @@
       "forged_app_db_rows_ignored": true
     }
   },
-  "remaining_limitation": "The observer and candidate share a Node process and host kernel uid. A candidate can read the capability token from its own environment. The enforcement is therefore not token secrecy: verdict facts are restricted to independently observed provider events and a supervisor-side database read, with no candidate-supplied record operation.",
+  "remaining_limitation": "Admin capability is outside the child. The provider capability and application DB remain in the same process as candidate code; the combined forgery control reports RESIDUAL_FORGERY_POSSIBLE for untrusted candidates.",
   "flags": {
     "ready_for_ab": false,
     "main_ab_authorized": false,
     "production_trust": false
-  }
+  },
+  "superseded_by": "FINAL_V4_REMEDIATION_RU.md",
+  "historical": true,
+  "v4_note": "v4 separates admin and provider capabilities; admin capability is not in child env. The v3 property candidate_app_db_verdict_source is corrected: application DB rows are candidate-writable observations, not authoritative evidence. Combined provider+DB forgery remains possible for untrusted candidates until a process/UID-separated module host exists."
 }

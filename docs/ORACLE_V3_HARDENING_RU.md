@@ -1,3 +1,5 @@
+> **Исторический документ v3.** Актуальная remediation — `FINAL_V4_REMEDIATION_RU.md`; readiness — `FINAL_READINESS_MATRIX.json` / `READINESS_MATRIX_RU.md`. B3 residual и v4 controls описаны там.
+
 # Oracle #17865 — hardening v3
 
 Дата: 01.12.2026. Предыдущий head: `262fea83c6da3d068b7a2723b54ea916e160fa70`.

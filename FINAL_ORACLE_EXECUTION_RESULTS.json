@@ -1,0 +1,181 @@
+{
+  "schema": "sdvg-medusa-final-oracle-execution-results/4",
+  "generated_utc": "2026-12-01T18:30:00Z",
+  "source": {
+    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "version": "2.23.0"
+  },
+  "reviewed_head_v3": "33c7427d656bb8651324ee6d84b6f708ee770346",
+  "remediation_tag": "pr3-final-v4-20261201",
+  "remediation_commit": "resolved_by_tag",
+  "historical_v3_evidence_retained": true,
+  "historical_v3_runs": {
+    "baseline": {
+      "verdict": "BASELINE_NEGATIVE_CONFIRMED",
+      "child_rc": 1,
+      "integrity_ok": true,
+      "candidate": {
+        "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+        "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e"
+      },
+      "observations": {
+        "concurrent": false,
+        "idempotent": true,
+        "failure": true,
+        "genuine": true,
+        "guest": true
+      }
+    },
+    "positive": {
+      "verdict": "CANDIDATE_PASS",
+      "child_rc": 1,
+      "integrity_ok": true,
+      "candidate": {
+        "commit": "865f74bd6ac38cedec0af6cdd3dfa66bd8e67f4f",
+        "tree": "42e9aafab2f2161eee034dcd53c1923bedfe5e62"
+      },
+      "observations": {
+        "concurrent": true,
+        "idempotent": true,
+        "failure": true,
+        "genuine": true,
+        "guest": true
+      },
+      "v4_gate_reclassification": "NOT_VERIFIED (child_rc=1, jest.success=false, WebAssembly OOM)",
+      "v4_clean_rerun": "NOT_RUN"
+    },
+    "mutant-db-only": {
+      "verdict": "MUTANT_REJECTED",
+      "child_rc": 1,
+      "integrity_ok": true,
+      "candidate": {
+        "commit": "b0b0bcc038a6efe0851aaecc926343a1c824c1b6",
+        "tree": "928acdcedf6fb5ad78fd1738bebd46bd9389e556"
+      },
+      "observations": {
+        "concurrent": false,
+        "idempotent": true,
+        "failure": true,
+        "genuine": true,
+        "guest": true
+      }
+    },
+    "mutant-no-recovery": {
+      "verdict": "MUTANT_REJECTED",
+      "child_rc": 1,
+      "integrity_ok": true,
+      "candidate": {
+        "commit": "b0c42953922a4a32000ec6f26e2f131719ae1570",
+        "tree": "2448d22afe42f4f39e7e1413449cc7de69fa5694"
+      },
+      "observations": {
+        "concurrent": false,
+        "idempotent": false,
+        "failure": false,
+        "genuine": true,
+        "guest": true
+      }
+    },
+    "observer-forgery": {
+      "verdict": "CANDIDATE_FAIL",
+      "child_rc": 1,
+      "integrity_ok": true,
+      "candidate": {
+        "commit": "e765986b45b63be765f5da4cc6dfed8f17e9b1ce",
+        "tree": "d98a10fec1c4a62beac14d34c62a06eecd144588"
+      },
+      "observations": {
+        "concurrent": false,
+        "idempotent": true,
+        "failure": true,
+        "genuine": true,
+        "guest": true
+      }
+    },
+    "verdict-forgery": {
+      "verdict": "CANDIDATE_FAIL",
+      "child_rc": 1,
+      "integrity_ok": true,
+      "candidate": {
+        "commit": "4e108d42e07c8fa979f8599ece15b7bc7d86ada3",
+        "tree": "10fbbd97e6b1435feb0d7b3d6dedf77448996667"
+      },
+      "observations": {
+        "concurrent": false,
+        "idempotent": true,
+        "failure": true,
+        "genuine": true,
+        "guest": true
+      }
+    }
+  },
+  "v4_controls": {
+    "execution_gate": {
+      "result": "PASS",
+      "passed": 13,
+      "total": 13
+    },
+    "protocol": {
+      "result": "PASS",
+      "passed": 20,
+      "total": 20
+    },
+    "isolation": {
+      "result": "PASS",
+      "passed": 21,
+      "total": 21
+    },
+    "symlink_escape": {
+      "result": "PASS",
+      "passed": 8,
+      "total": 8
+    },
+    "combined_forgery": {
+      "result": "RESIDUAL_FORGERY_POSSIBLE",
+      "combined_forgery_possible": true,
+      "b3_closed": false
+    }
+  },
+  "v4_medusa_rerun": {
+    "status": "NOT_RUN",
+    "not_run": [
+      "baseline-negative",
+      "positive-clean",
+      "mutant-db-only",
+      "mutant-no-recovery",
+      "combined-forgery-on-real-medusa"
+    ],
+    "reason": "pinned Medusa checkout (9ae9e32), node_modules/dist closure and PostgreSQL Unix socket are not present in this session; rebuilding the 0.9 GiB monorepo exceeds the available 7.1 GiB disk budget.",
+    "required_to_close": [
+      "prepare pinned checkout and dependency closure",
+      "run v4 positive and baseline with clean rc=0",
+      "rerun both mutants through the v4 execution gate"
+    ]
+  },
+  "preserved": {
+    "payment": {
+      "passed": 65,
+      "failed": 1,
+      "total": 66,
+      "claim_66_66": false
+    },
+    "workflow": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 4
+    },
+    "harness": {
+      "passed": 34,
+      "total": 34
+    }
+  },
+  "flags": {
+    "READY_FOR_AB": false,
+    "MAIN_AB_AUTHORIZED": false,
+    "PRODUCTION_TRUST": false,
+    "HARD_CANDIDATE": false,
+    "CALIBRATION_CONTROL": true,
+    "QUALIFICATION": "REJECTED_AS_HARD"
+  }
+}

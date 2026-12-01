@@ -1,7 +1,7 @@
 {
   "schema": "sdvg-medusa-readiness-matrix/2",
-  "utc": "2026-12-01T15:35:00Z",
-  "verdict": "REJECT_DIFFICULTY_FOR_HARD; CALIBRATION_CONTROL_PREPARED",
+  "utc": "2026-12-01T18:30:00Z",
+  "verdict": "REJECT_DIFFICULTY_FOR_HARD; CALIBRATION_CONTROL_REMEDIATED_V4",
   "hard_candidate": false,
   "calibration_control": true,
   "classification": [
@@ -129,17 +129,21 @@
     "historical_evidence": "PASS_PRESERVED",
     "harness_tests": "PASS_34",
     "baseline_repro": "REAL_FOCUSED_65_66_35_39_5_CURRENCY; BASELINE_NEGATIVE_CONFIRMED",
-    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V3",
-    "candidate_build_isolation": "PASS_SANDBOXED_NO_HOST_PRIVATE_PATHS",
-    "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED_PLUS_PROTOCOL_V3_NO_RECORD",
-    "verdict_manipulation_control": "PASS_OBSERVER_AND_VERDICT_FORGERY_REJECTED",
+    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V4",
+    "candidate_build_isolation": "PASS_INPLACE_SANDBOX_NO_HOST_COPY_SYMLINK_REJECTED",
+    "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED_PLUS_PROTOCOL_V4_ADMIN_PROVIDER_SPLIT",
+    "verdict_manipulation_control": "PASS_SINGLE_SURFACE_FORGERY_REJECTED_COMBINED_RESIDUAL_UNTRUSTED",
     "isolation_negative_controls": "PASS_21_RUNTIME_BUILD_CHECKS_CGROUP",
-    "jest_report_verifier": "DIAGNOSTIC_ONLY",
+    "jest_report_verifier": "EXECUTION_COMPLETENESS_GATE_V4",
     "historical_evaluator_disclosure": "PERMANENTLY_DISCLOSED_NO_HISTORY_REWRITE",
     "production_isolation": "NOT_IMPLEMENTED_SAME_UID_HOST",
     "full_sdvg": "NOT_VERIFIED",
     "approved_obligations": "APPROVED_NOT_AWAITING_INITIAL_APPROVAL",
-    "scored_arm_authorization": "NOT_GRANTED"
+    "scored_arm_authorization": "NOT_GRANTED",
+    "execution_failure_controls": "PASS_13_FAIL_CLOSED_GATE",
+    "symlink_escape_controls": "PASS_8_NO_HOST_DEREFERENCE",
+    "combined_forgery_control": "RESIDUAL_FORGERY_POSSIBLE_UNTRUSTED_ONLY",
+    "readiness_split": "TRUSTED_REVISION_CALIBRATION_READY_TRUE; UNTRUSTED_MODEL_EXECUTION_READY_FALSE"
   },
   "resource": {
     "free_disk_gib": 8.8,
@@ -159,21 +163,34 @@
     "current_ram_available_gib": 3.87,
     "current_free_disk_gib": 7.21,
     "current_cgroup_memory_max": "8G",
-    "h07_classification": "PARTIAL_PASS_FOCUSED_RUNTIME_PASS_FULL_GATE_NOT_MET"
+    "h07_classification": "PARTIAL_PASS_FOCUSED_RUNTIME_PASS_FULL_GATE_NOT_MET",
+    "v4_runtime_memory_max": "12G",
+    "v4_node_heap_mb": 6144
   },
   "ready_for_ab": false,
   "main_ab_authorized": false,
   "production_trust": false,
   "owner_actions": [
-    "Approve or amend the six public control obligations.",
-    "Approve Oracle scope and hidden-test policy before implementation.",
-    "Provide a host with >=8 GiB free + >=4 GiB RAM for focused native, or >=20 GiB + >=4 GiB for Docker.",
-    "Decide whether unrelated-customer concurrency is a mandatory contract; otherwise omit it.",
-    "Keep READY_FOR_AB=false and MAIN_AB_AUTHORIZED=false."
+    "Run the v4 clean positive rerun (rc=0, jest success=true) on the pinned Medusa checkout before the next scored calibration.",
+    "Do not run untrusted model candidates until a process/UID-separated module host is implemented and the combined forgery control passes.",
+    "Keep READY_FOR_AB=false and MAIN_AB_AUTHORIZED=false.",
+    "Preserve the historical evidence and the disclosed evaluator research status."
   ],
   "final_revision": {
     "previous_known_head": "262fea83c6da3d068b7a2723b54ea916e160fa70",
-    "final_tag": "pr3-final-v3-20261201",
-    "note": "Exact final commit hash in package PROVENANCE.json."
+    "previous_reviewed_head_v3": "33c7427d656bb8651324ee6d84b6f708ee770346",
+    "final_tag": "pr3-final-v4-20261201",
+    "note": "Exact final commit hash in package PROVENANCE.json and in the annotated tag target."
+  },
+  "readiness": {
+    "TRUSTED_REVISION_CALIBRATION_READY": true,
+    "TRUSTED_REVISION_CALIBRATION_CONDITIONS": [
+      "clean v4 positive rerun on pinned Medusa before next scored calibration"
+    ],
+    "UNTRUSTED_MODEL_EXECUTION_READY": false,
+    "UNTRUSTED_MODEL_EXECUTION_BLOCKER": "B3 residual: candidate code, provider capability and app DB share a process",
+    "READY_FOR_AB": false,
+    "MAIN_AB_AUTHORIZED": false,
+    "PRODUCTION_TRUST": false
   }
 }
