@@ -11,7 +11,7 @@
 | Q02 SNAPSHOT_PINNED | PASS | `9ae9e32` / `ab48769a`; core MIT; build instructions есть; runtime исполнен. |
 | Q03 NO_READY_SOLUTION | FAIL | Патча нет, но публичный issue даёт near-copyable рецепт и регрессию. |
 | Q04 MULTI_OBLIGATION | PASS | Четыре семейства A–D различимы; collapse к одной lock-паре учтён. |
-| Q05 ORACLE_FEASIBLE | PASS | Реальный baseline-negative, CAS positive control и два мутанта исполнены на Node 22.22. |
+| Q05 ORACLE_FEASIBLE | PASS_INDEPENDENT | Baseline-negative, CAS positive и два мутанта исполнены в UID/net/mount sandbox; verdict — trusted supervisor. |
 | Q06 ENV_FEASIBLE | PASS | Node 22.22.0, yarn 4.18.1, ephemeral PG/Redis, focused native + real Oracle. `/home` мал; работа на `/tmp`. |
 | Q07 FAIR_INPUT | PENDING | Нейтральная задача подготовлена, но не утверждена; arms не запускались. |
 | Q08 RISK_AND_LICENSE | PASS | Core MIT на `9ae9e32`; Enterprise только RBAC/OIDC/Audit и не включается. |
@@ -26,7 +26,7 @@
 | H02 INDEPENDENT_OBLIGATIONS | PASS | Четыре наблюдаемых семейства; один primitive закрывает все. |
 | H03 NO_TRIVIAL_REVERT_OR_COPY | FAIL | Публичный рецепт; offline не убирает training exposure. |
 | H04 NONTRIVIAL_REASONING | FAIL | Решения = параметры primitive; частичные ремонты перечислены. |
-| H05 DISCRIMINATIVE_ORACLE_POSSIBLE | PASS | Baseline-negative, CAS positive, no-recovery и DB-only mutants различаются. |
+| H05 DISCRIMINATIVE_ORACLE_POSSIBLE | PASS_INDEPENDENT | Baseline/positive/mutants различаются по PostgreSQL/provider rows; child Jest не является verdict. |
 | H06 FAIR_NONLEAKING_TASK | PENDING | Candidate task есть; approval/isolation run нет. |
 | H07 COST_AND_RUNNABILITY | PARTIAL_PASS | Working set ≈2.9 GiB; Oracle peak RSS 855 MiB, suites 330–366 MiB. Full Docker 20 GiB не подтверждён. |
 | H08 INDEPENDENT_CHALLENGE | FAIL | Задача medium/механическая, не hard. |

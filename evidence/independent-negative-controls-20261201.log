@@ -1,0 +1,11 @@
+PASS  trusted supervisor is not mounted
+PASS  expected results are not mounted
+PASS  evaluator is read-only
+PASS  candidate is read-only
+PASS  scenario driver visible but contains no expected assertions
+PASS  external TCP blocked
+PASS  TCP database blocked (Unix socket only)
+PASS  resource limits applied
+PASS  candidate can write only its /work evidence
+PASS  trusted verdict path is outside the candidate mount
+RESULT=PASS

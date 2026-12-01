@@ -23,12 +23,13 @@
   },
   "status": {
     "baseline_repro": "BASELINE_NEGATIVE_CONFIRMED_REAL_MEDUSA",
-    "oracle": "BUILT_AND_EXECUTED",
+    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX",
     "preservation_checks": "PASS_IN_BASELINE_AND_POSITIVE",
-    "negative_controls": "PASS_ADVERSARIAL_25_TESTS",
+    "negative_controls": "PASS_10_SANDBOX_25_REPORT_11_PROVENANCE",
     "full_sdvg": "PARTIAL_VERIFIED_TS_ONBOARDING_AND_GRAPH_BOUNDARIES",
     "ready_for_ab": false,
-    "main_ab_authorized": false
+    "main_ab_authorized": false,
+    "independent_oracle": "YES"
   },
   "approvals_required": [
     "owner approval of the public control task and six obligations",

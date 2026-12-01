@@ -25,9 +25,9 @@ root-cause исследование **не находятся в этом реп
 |---|---|
 | Source pin | `9ae9e32…` / tree `ab48769a…`, Medusa 2.23.0, core MIT |
 | Baseline repro | `REAL` (payment 65/66; workflow 35/39; baseline-negative confirmed) |
-| Oracle | `BUILT_AND_EXECUTED_ON_REAL_MEDUSA` |
+| Oracle | `BUILT_AND_EXECUTED_IN_INDEPENDENT_SANDBOX` |
 | Preservation checks | `PASS_BASELINE_AND_POSITIVE` |
-| Negative controls | `PASS_25_ADVERSARIAL_REPORT_TESTS` |
+| Negative controls | `PASS: 25 report + 11 provenance + 10 sandbox checks` |
 | Full SDVG | `PARTIAL_VERIFIED` |
 | READY_FOR_AB | `false` |
 | MAIN_AB_AUTHORIZED | `false` |

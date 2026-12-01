@@ -33,6 +33,19 @@
 
 Это **не** production sandbox: тот же UID, bwrap user/mount namespace, нет cgroup-лимитов и gateway. Это воспроизводимый negative-control harness, который нужно повторить на реальном arm host.
 
+## Independent Oracle sandbox (01.12.2026)
+
+Реальный #17865 Oracle выполнен в отдельной архитектуре:
+
+- candidate export и evaluator — разные read-only рабочие каталоги; evaluator не находится внутри candidate;
+- uid/gid 65534 в user namespace, `--clearenv`, candidate/evaluator ro, writable только `/work`;
+- `--unshare-net`; PostgreSQL доступен только через Unix socket, TCP к БД и внешний TCP заблокированы;
+- `prlimit` nproc/nofile/address-space/cpu;
+- trusted supervisor вычисляет verdict по строкам PostgreSQL/provider после выхода child; Jest-отчёт не является verdict;
+- 10 negative controls: supervisor/expected не смонтированы, evaluator/candidate read-only, forged `/work/verdict.json` не принимается.
+
+Ограничение: это UID namespace, не отдельный host user; cgroup memory/cpu и gateway allowlist не проверены. Детальная реализация — в приватном evaluator-пакете.
+
 ## Production-дизайн
 
 ### Сеть

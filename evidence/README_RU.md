@@ -13,6 +13,10 @@
 | `runtime-verification-20261201.json` | Node 22.22, Payment/Workflow, peak RSS, storage и ограничения. |
 | `currency-controls-20261201.json` + `currency-controls/` | Все пять точных refs, masked base-test и логи. |
 | `oracle-execution-20261201.json` | Публичная сводка реального #17865 Oracle без приватного patch. |
+| `independent-oracle-20261201.json` | Independent UID/net/mount sandbox, trusted supervisor, baseline/positive/mutant verdicts. |
+| `dependency-closure-20261201.json` | Runtime closure без Enterprise-only каталогов. |
+| `provenance-20261201.json` | Source/historical/SDVG pins и evaluator manifest. |
+| `independent-negative-controls-20261201.log` | 10 проверок sandbox boundary. |
 | `sdvg-verification-20261201.json` | Исполненные SDVG проверки и карта доступных/недоступных возможностей. |
 | `resource-profile-*/SHA256SUMS` | Хеши профиля. |
 

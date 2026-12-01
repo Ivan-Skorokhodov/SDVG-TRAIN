@@ -1,6 +1,6 @@
 {
   "schema": "sdvg-medusa-readiness-matrix/2",
-  "utc": "2026-12-01T10:00:00Z",
+  "utc": "2026-12-01T12:45:00Z",
   "verdict": "REJECT_DIFFICULTY_FOR_HARD; CALIBRATION_CONTROL_PREPARED",
   "hard_candidate": false,
   "calibration_control": true,
@@ -39,8 +39,8 @@
     {
       "gate_id": "Q05",
       "name": "ORACLE_FEASIBLE",
-      "status": "PASS",
-      "reason": "Real Medusa baseline-negative, positive control and dangerous mutants executed."
+      "status": "PASS_INDEPENDENT",
+      "reason": "Baseline/positive/mutants executed under UID/net/mount sandbox; trusted supervisor verdict from DB."
     },
     {
       "gate_id": "Q06",
@@ -99,8 +99,8 @@
     {
       "gate_id": "H05",
       "name": "DISCRIMINATIVE_ORACLE_POSSIBLE",
-      "status": "PASS",
-      "reason": "Oracle distinguishes baseline, CAS positive control, no-recovery and DB-only mutants."
+      "status": "PASS_INDEPENDENT",
+      "reason": "Trusted DB invariants distinguish baseline, positive and two mutants; child Jest is not trusted."
     },
     {
       "gate_id": "H06",

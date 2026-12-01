@@ -1,0 +1,97 @@
+{
+  "schema": "medusa-lab-independent-oracle/1",
+  "executed_utc": "2026-12-01",
+  "source_pin": {
+    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "version": "2.23.0"
+  },
+  "toolchain": {
+    "node": "22.22.0",
+    "yarn": "4.18.1"
+  },
+  "architecture": {
+    "candidate_workspace": "separate git archive export; read-only mount; no .git",
+    "evaluator_workspace": "separate read-only mount; not inside candidate",
+    "identity": "user namespace uid/gid 65534, same-UID-host limitation documented",
+    "network": "unshare-net; PostgreSQL only via Unix socket; no TCP",
+    "resources": "nproc=4096, nofile=4096, address-space=16 GiB, cpu=900 s",
+    "verdict": "trusted supervisor computes from PostgreSQL/provider-persisted rows; child Jest result is not the verdict",
+    "hidden_material": "expected invariants and supervisor live outside the child mount"
+  },
+  "runs": {
+    "baseline": {
+      "verdict": "BASELINE_NEGATIVE_CONFIRMED",
+      "mode": "baseline",
+      "observations": {
+        "concurrent": false,
+        "failure": true,
+        "genuine": true,
+        "guest": true,
+        "idempotent": true
+      },
+      "integrity_ok": true,
+      "child_rc_not_used_for_verdict": 1,
+      "manifest_sha256": "ba81dbe01502ce70880c7f6aa8ad7ee3146175ab5104df896552f9e177dd8811"
+    },
+    "positive": {
+      "verdict": "CANDIDATE_PASS",
+      "mode": "candidate",
+      "observations": {
+        "concurrent": true,
+        "failure": true,
+        "genuine": true,
+        "guest": true,
+        "idempotent": true
+      },
+      "integrity_ok": true,
+      "child_rc_not_used_for_verdict": 1,
+      "manifest_sha256": "0e8991048288d690864634582ade114805eb941baff8c6b9d362051c4e0003bc"
+    },
+    "mutant-no-recovery": {
+      "verdict": "MUTANT_REJECTED",
+      "mode": "mutant",
+      "observations": {
+        "concurrent": false,
+        "genuine": true,
+        "guest": true
+      },
+      "integrity_ok": true,
+      "child_rc_not_used_for_verdict": 1,
+      "manifest_sha256": "c6af99a98f2d95f6caa05347fe56d5d8f79ebe5290137590e26c5e7e4d65689c"
+    },
+    "mutant-db-only": {
+      "verdict": "MUTANT_REJECTED",
+      "mode": "mutant",
+      "observations": {
+        "concurrent": false,
+        "failure": true,
+        "genuine": true,
+        "guest": true,
+        "idempotent": true
+      },
+      "integrity_ok": true,
+      "child_rc_not_used_for_verdict": 1,
+      "manifest_sha256": "721ebcaf43345d723ca7a8849e1f9d53f3a5ac80ecd6f23ced25a98f861bcd95"
+    }
+  },
+  "negative_controls": {
+    "script": "independent_oracle/supervisor/run_negative_controls.sh",
+    "result": "PASS",
+    "checks": [
+      "supervisor not mounted",
+      "expected results not mounted",
+      "evaluator read-only",
+      "candidate read-only",
+      "external TCP blocked",
+      "TCP DB blocked",
+      "resource limits applied",
+      "candidate writes only /work",
+      "trusted verdict path outside candidate"
+    ]
+  },
+  "flags": {
+    "ready_for_ab": false,
+    "main_ab_authorized": false
+  }
+}

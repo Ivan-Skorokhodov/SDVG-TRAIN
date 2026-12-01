@@ -8,7 +8,7 @@
 
 ## 1. Одной фразой
 
-Source re-pin на MIT-совместимый `9ae9e32` выполнен и проверен; пять контрольных сценариев перегенерированы с **побайтно теми же** патчами; #17865 оформлен как `CALIBRATION_CONTROL`; bwrap negative controls реально подтвердили сетевую/файловую изоляцию. Focused native baseline и реальный Oracle исполнены на Node 22.22.0/yarn 4.18.1: Payment 65/66 (pinned test/source contradiction), workflow 35/39 (4 upstream skip), baseline-negative и CAS positive control подтверждены. Измеренный working set ≈2.9 GiB; 5–6 GB достижимы на `/tmp`, но не на `/home`.
+Source re-pin на MIT-совместимый `9ae9e32` выполнен и проверен; пять контрольных сценариев перегенерированы с **побайтно теми же** патчами; #17865 оформлен как `CALIBRATION_CONTROL`; bwrap negative controls реально подтвердили сетевую/файловую изоляцию. Focused native baseline и реальный Oracle исполнены на Node 22.22.0/yarn 4.18.1: Payment 65/66 (pinned test/source contradiction), workflow 35/39 (4 upstream skip), baseline-negative и CAS positive control подтверждены в UID/net/mount-separated sandbox с trusted verdict. Измеренный working set ≈2.9 GiB; 5–6 GB достижимы на `/tmp`, но не на `/home`.
 
 ## 2. Task 1 — MIT source re-pin
 
