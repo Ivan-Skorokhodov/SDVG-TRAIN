@@ -1,7 +1,7 @@
 {
   "schema": "sdvg-medusa-readiness-matrix/2",
-  "utc": "2026-12-01T18:30:00Z",
-  "verdict": "REJECT_DIFFICULTY_FOR_HARD; CALIBRATION_CONTROL_REMEDIATED_V4",
+  "utc": "2026-12-02T00:30:00Z",
+  "verdict": "REJECT_DIFFICULTY_FOR_HARD; CALIBRATION_CONTROL_REMEDIATED_V5",
   "hard_candidate": false,
   "calibration_control": true,
   "classification": [
@@ -129,12 +129,12 @@
     "historical_evidence": "PASS_PRESERVED",
     "harness_tests": "PASS_34",
     "baseline_repro": "REAL_FOCUSED_65_66_35_39_5_CURRENCY; BASELINE_NEGATIVE_CONFIRMED",
-    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V4",
+    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V5",
     "candidate_build_isolation": "PASS_INPLACE_SANDBOX_NO_HOST_COPY_SYMLINK_REJECTED",
-    "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED_PLUS_PROTOCOL_V4_ADMIN_PROVIDER_SPLIT",
-    "verdict_manipulation_control": "PASS_SINGLE_SURFACE_FORGERY_REJECTED_COMBINED_RESIDUAL_UNTRUSTED",
+    "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED_PLUS_PROTOCOL_V5_PROCESS_SEPARATED",
+    "verdict_manipulation_control": "PASS_OUT_OF_BAND_AND_DB_FORGERY_REJECTED_IN_BAND_RESIDUAL",
     "isolation_negative_controls": "PASS_21_RUNTIME_BUILD_CHECKS_CGROUP",
-    "jest_report_verifier": "EXECUTION_COMPLETENESS_GATE_V4",
+    "jest_report_verifier": "EXECUTION_COMPLETENESS_GATE_V5",
     "historical_evaluator_disclosure": "PERMANENTLY_DISCLOSED_NO_HISTORY_REWRITE",
     "production_isolation": "NOT_IMPLEMENTED_SAME_UID_HOST",
     "full_sdvg": "NOT_VERIFIED",
@@ -142,8 +142,11 @@
     "scored_arm_authorization": "NOT_GRANTED",
     "execution_failure_controls": "PASS_13_FAIL_CLOSED_GATE",
     "symlink_escape_controls": "PASS_8_NO_HOST_DEREFERENCE",
-    "combined_forgery_control": "RESIDUAL_FORGERY_POSSIBLE_UNTRUSTED_ONLY",
-    "readiness_split": "TRUSTED_REVISION_CALIBRATION_READY_TRUE; UNTRUSTED_MODEL_EXECUTION_READY_FALSE"
+    "combined_forgery_control": "FABRICATION_REJECTED",
+    "readiness_split": "PROCESS_SEPARATION_TRUE; HOST_IDENTITY_FALSE; UNTRUSTED_EXECUTION_FALSE",
+    "process_separation": "PASS_SEPARATE_BWRAP_APP_HOST_COMMAND_SCOPED_RELAY",
+    "host_identity_isolation": "NOT_IMPLEMENTED_SAME_UID_BLOCKED_EXTERNAL",
+    "real_runtime": "PUBLISHED_RELEASE_2.23.0_RECONSTRUCTION"
   },
   "resource": {
     "free_disk_gib": 8.8,
@@ -165,30 +168,39 @@
     "current_cgroup_memory_max": "8G",
     "h07_classification": "PARTIAL_PASS_FOCUSED_RUNTIME_PASS_FULL_GATE_NOT_MET",
     "v4_runtime_memory_max": "12G",
-    "v4_node_heap_mb": 6144
+    "v4_node_heap_mb": 6144,
+    "v5_runtime_memory_max": "12G",
+    "v5_as_limit_gib": 32,
+    "v5_node_heap_mb": 4096,
+    "v5_measured_peak_cgroup_memory_mib": 356.6,
+    "v5_node_modules_mib": 701,
+    "v5_pnpm_store_mib": 40,
+    "v5_oom_at_as16gib": "INFRASTRUCTURE_FAILURE_OOM"
   },
   "ready_for_ab": false,
   "main_ab_authorized": false,
   "production_trust": false,
   "owner_actions": [
-    "Run the v4 clean positive rerun (rc=0, jest success=true) on the pinned Medusa checkout before the next scored calibration.",
-    "Do not run untrusted model candidates until a process/UID-separated module host is implemented and the combined forgery control passes.",
+    "Install uidmap/newuidmap (or provide root/CAP_SETUID) and run the candidate app under a dedicated host user/VM to verify HOST_IDENTITY_ISOLATION.",
+    "Do not run untrusted model candidates until host identity and the in-band emulation residual are addressed.",
     "Keep READY_FOR_AB=false and MAIN_AB_AUTHORIZED=false.",
-    "Preserve the historical evidence and the disclosed evaluator research status."
+    "Preserve the historical v3 exact-tree evidence and the disclosed evaluator research status."
   ],
   "final_revision": {
     "previous_known_head": "262fea83c6da3d068b7a2723b54ea916e160fa70",
-    "previous_reviewed_head_v3": "33c7427d656bb8651324ee6d84b6f708ee770346",
-    "final_tag": "pr3-final-v4-20261201",
+    "previous_reviewed_head_v4": "33dc036f9529edab960f4a976db92514e98c19f0",
+    "final_tag": "pr3-final-v5-20261201",
     "note": "Exact final commit hash in package PROVENANCE.json and in the annotated tag target."
   },
   "readiness": {
-    "TRUSTED_REVISION_CALIBRATION_READY": true,
-    "TRUSTED_REVISION_CALIBRATION_CONDITIONS": [
-      "clean v4 positive rerun on pinned Medusa before next scored calibration"
-    ],
+    "PROCESS_SEPARATION_IMPLEMENTED": true,
+    "HOST_IDENTITY_ISOLATION_VERIFIED": false,
+    "COMBINED_FORGERY_REJECTED": true,
+    "REAL_BASELINE_VERIFIED": true,
+    "REAL_POSITIVE_VERIFIED": true,
+    "REAL_MUTANTS_REJECTED": true,
     "UNTRUSTED_MODEL_EXECUTION_READY": false,
-    "UNTRUSTED_MODEL_EXECUTION_BLOCKER": "B3 residual: candidate code, provider capability and app DB share a process",
+    "TRUSTED_REVISION_CALIBRATION_READY": true,
     "READY_FOR_AB": false,
     "MAIN_AB_AUTHORIZED": false,
     "PRODUCTION_TRUST": false

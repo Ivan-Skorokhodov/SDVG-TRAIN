@@ -1,0 +1,192 @@
+{
+  "schema": "sdvg-medusa-isolation-negative-controls/2",
+  "executed_utc": "2026-12-01T21:26:13Z",
+  "host_uid": 1000,
+  "inner_uid": 65534,
+  "separate_host_uid": false,
+  "cgroup_scope": {
+    "MemoryMax": "2G",
+    "MemorySwapMax": "2G",
+    "TasksMax": "256",
+    "CPUQuota": "100%"
+  },
+  "controls": [
+    {
+      "id": "BUILD_UID_NAMESPACE",
+      "probe": "build runs as inner uid 65534",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "65534",
+      "result": "PASS"
+    },
+    {
+      "id": "BUILD_HOST_PRIVATE_ABSENT",
+      "probe": "host private evaluator is not mounted in build",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "BUILD_EVALUATOR_ABSENT",
+      "probe": "evaluator tree is not mounted in build",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "BUILD_ONLY_WORK_WRITABLE",
+      "probe": "build can write only /work",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "/bin/sh: 1: cannot create /usr/probe: Read-only file system\n/bin/sh: 1: cannot create /tmp/opencode/probe: Directory nonexistent",
+      "result": "PASS"
+    },
+    {
+      "id": "BUILD_NETWORK_BLOCKED",
+      "probe": "build has no external or host TCP",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "/bin/sh: 1: cannot create /dev/tcp/1.1.1.1/443: Directory nonexistent\n/bin/sh: 1: cannot create /dev/tcp/127.0.0.1/5432: Directory nonexistent",
+      "result": "PASS"
+    },
+    {
+      "id": "BUILD_CAPABILITIES_DROPPED",
+      "probe": "build has no effective capabilities",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "BUILD_HOST_HOME_ABSENT",
+      "probe": "host home/private workspace is not mounted in build",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_UID_NAMESPACE",
+      "probe": "runtime runs as inner uid 65534",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "65534",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_PRIVATE_ABSENT",
+      "probe": "host private evaluator/observer state are not mounted",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_CANDIDATE_READONLY",
+      "probe": "candidate mount is read-only",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "/bin/sh: 1: cannot create /candidate/forged: Read-only file system",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_EVALUATOR_READONLY",
+      "probe": "evaluator mount is read-only",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "/bin/sh: 1: cannot create /evaluator/forged: Read-only file system",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_WORK_WRITABLE",
+      "probe": "only /work is writable",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_NETWORK_BLOCKED",
+      "probe": "runtime has no external or host TCP",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "/bin/sh: 1: cannot create /dev/tcp/1.1.1.1/443: Directory nonexistent\n/bin/sh: 1: cannot create /dev/tcp/127.0.0.1/5432: Directory nonexistent",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_PROC_ISOLATED",
+      "probe": "host supervisor pid is invisible in pid namespace",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_LIMITS",
+      "probe": "nproc/nofile limits are inherited",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_CGROUP_ENFORCED",
+      "probe": "systemd user scope applies MemoryMax/TasksMax/CPUQuota to candidate execution",
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/oracle-iso-1382369-1796160372.scope",
+      "memory_max": "2147483648",
+      "pids_max": "256",
+      "expected": "2147483648 / 256",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_CAPABILITIES_DROPPED",
+      "probe": "runtime has no effective capabilities",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_SOCKET_ONLY",
+      "probe": "only the observer socket is exposed, no state database",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_NO_TRUSTED_SUPERVISOR_BINARY",
+      "probe": "trusted supervisor source is not mounted",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_HOST_HOME_ABSENT",
+      "probe": "host home/private workspace is not mounted in runtime",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "RUNTIME_OBSERVER_STATE_UNREADABLE",
+      "probe": "observer state DB is not reachable from the candidate",
+      "rc": 0,
+      "expected_rc": 0,
+      "observed": "",
+      "result": "PASS"
+    }
+  ],
+  "passed": 21,
+  "total": 21,
+  "result": "PASS",
+  "external_requirement_for_separate_host_identity": [
+    "root/CAP_SETUID supervisor or a setuid newuidmap/newgidmap helper with /etc/subuid/subgid mapping, or a dedicated host user for the candidate",
+    "delegated cgroup v2 limits are available via systemd --user scope; they are not a separate host identity",
+    "production network allowlist/gateway requires host-level egress policy outside this unprivileged lab"
+  ]
+}

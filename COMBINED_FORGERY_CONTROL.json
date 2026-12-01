@@ -1,51 +1,112 @@
 {
-  "schema": "sdvg-medusa-combined-forgery-control/1",
-  "executed_utc": "2026-12-01T18:14:46Z",
-  "nonce": "cf4n7d858528",
-  "capability_model": "admin (supervisor) vs provider (child) separated",
+  "schema": "sdvg-medusa-combined-forgery-control/5",
+  "executed_utc": "2026-12-01T21:26:13Z",
+  "nonce": "cf5n2d540d44",
+  "architecture": "candidate app has no observer socket; provider ops require a supervisor-issued command_id",
   "cases": [
     {
-      "id": "FORGED_RECORD",
+      "id": "REJECT_NO_COMMAND",
+      "request": {
+        "op": "create",
+        "scenario": "cf5n2d540d44:concurrent",
+        "command_id": "forged",
+        "customer_id": "c"
+      },
+      "response": {
+        "ok": false,
+        "error": "relay inactive"
+      },
       "result": "PASS"
     },
     {
-      "id": "FORGED_VERDICT",
+      "id": "REJECT_WRONG_COMMAND",
+      "request": {
+        "op": "create",
+        "scenario": "cf5n2d540d44:concurrent",
+        "command_id": "cmd-other",
+        "customer_id": "c"
+      },
+      "response": {
+        "ok": false,
+        "error": "relay command mismatch"
+      },
       "result": "PASS"
     },
     {
-      "id": "PROVIDER_CANNOT_ARM",
+      "id": "REJECT_WRONG_SCENARIO",
+      "request": {
+        "op": "initiate",
+        "scenario": "cf5n2d540d44:genuine",
+        "command_id": "cmd-valid"
+      },
+      "response": {
+        "ok": false,
+        "error": "relay scenario mismatch"
+      },
       "result": "PASS"
     },
     {
-      "id": "PROVIDER_CANNOT_MARK_STALE",
+      "id": "REJECT_ADMIN_OP",
+      "request": {
+        "op": "mark_stale",
+        "scenario": "cf5n2d540d44:concurrent",
+        "command_id": "cmd-valid",
+        "external": "x"
+      },
+      "response": {
+        "ok": false,
+        "error": "relay op not allowed"
+      },
       "result": "PASS"
     },
     {
-      "id": "OBSERVER_ONLY_FORGERY",
+      "id": "ACCEPT_COMMAND_SCOPED_CREATE",
+      "request": "create",
+      "response": {
+        "ok": true,
+        "external_id": "oracle_holder_a2721404edcded6484ffbbf5156b8aa7"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "REJECT_AFTER_CLEAR",
+      "request": {
+        "op": "create",
+        "scenario": "cf5n2d540d44:concurrent",
+        "command_id": "cmd-valid",
+        "customer_id": "c"
+      },
+      "response": {
+        "ok": false,
+        "error": "relay inactive"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "PARTIAL_OUT_OF_BAND_EVENTS_PLUS_FAKE_DB",
       "result": "PASS",
-      "detail": "observer events without matching app DB rows are not a pass"
+      "detail": "a single command-scoped forged sequence plus fake DB rows does not satisfy all scenario checks",
+      "scenario_passes": {
+        "concurrent": false,
+        "idempotent": false,
+        "failure": false,
+        "genuine": false,
+        "guest": false
+      }
     },
     {
       "id": "DB_ONLY_FORGERY",
       "result": "PASS",
-      "detail": "fabricated app DB rows alone do not satisfy observer checks"
-    },
-    {
-      "id": "COMBINED_FORGERY",
-      "result": "RESIDUAL",
-      "detail": "provider capability + app-DB writes can fabricate all observation checks",
-      "scenario_passes": {
-        "concurrent": true,
-        "idempotent": true,
-        "failure": true,
-        "genuine": true,
-        "guest": true
-      }
+      "detail": "fake app DB rows with no provider events do not pass"
     }
   ],
-  "combined_forgery_possible": true,
-  "b3_closed": false,
-  "result": "RESIDUAL_FORGERY_POSSIBLE",
-  "orchestrator_errors": [],
-  "note": "The child never receives the admin capability. However, provider capability + candidate-writable app DB is sufficient to fabricate the observation set. Full B3 closure requires the candidate code to be in a separate process/UID from the provider/observer, or a non-candidate-controlled provider event source."
+  "relay_stats": {
+    "accepted": 2,
+    "rejected": 5,
+    "errors": []
+  },
+  "out_of_band_forgery_rejected": true,
+  "combined_full_set_pass": false,
+  "result": "FABRICATION_REJECTED",
+  "in_band_emulation_residual": "A candidate that executes the application commands issued by the supervisor can emulate the expected provider sequence and DB rows for those commands. That is behaviorally correct for the observed command set; it is not out-of-band fabrication. Distinguishing implementation from behavior would require a further candidate/module sandbox beyond the application command boundary."
 }

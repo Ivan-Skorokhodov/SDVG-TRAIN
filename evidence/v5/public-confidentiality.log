@@ -1,0 +1,8 @@
+test_control_status_does_not_claim_runtime (tests.test_public_confidentiality.PublicConfidentialityTests.test_control_status_does_not_claim_runtime) ... ok
+test_no_private_markers_in_tracked_text (tests.test_public_confidentiality.PublicConfidentialityTests.test_no_private_markers_in_tracked_text) ... ok
+test_private_plan_absent_from_tree (tests.test_public_confidentiality.PublicConfidentialityTests.test_private_plan_absent_from_tree) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.011s
+
+OK

@@ -1,70 +1,48 @@
 {
-  "schema": "sdvg-medusa-final-readiness-matrix/4",
-  "generated_utc": "2026-12-01T18:30:00Z",
+  "schema": "sdvg-medusa-final-readiness-matrix/5",
+  "generated_utc": "2026-12-02T00:15:00Z",
+  "runtime": "PUBLISHED_RELEASE_2.23.0_RECONSTRUCTION",
   "source": {
     "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
     "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
     "version": "2.23.0"
   },
-  "reviewed_head_v3": "33c7427d656bb8651324ee6d84b6f708ee770346",
-  "remediation_tag": "pr3-final-v4-20261201",
-  "classification": [
-    "CALIBRATION_CONTROL",
-    "ISSUE_DERIVED_ADAPTED_TASK"
-  ],
-  "readiness": {
-    "TRUSTED_REVISION_CALIBRATION_READY": true,
-    "TRUSTED_REVISION_CALIBRATION_CONDITIONS": [
-      "clean v4 positive rerun on pinned Medusa must pass before the next scored calibration",
-      "Payment remains 65/66 (upstream contradiction, not a lab defect)"
-    ],
+  "statuses": {
+    "PROCESS_SEPARATION_IMPLEMENTED": true,
+    "HOST_IDENTITY_ISOLATION_VERIFIED": false,
+    "COMBINED_FORGERY_REJECTED": true,
+    "REAL_BASELINE_VERIFIED": true,
+    "REAL_POSITIVE_VERIFIED": true,
+    "REAL_MUTANTS_REJECTED": true,
     "UNTRUSTED_MODEL_EXECUTION_READY": false,
-    "UNTRUSTED_MODEL_EXECUTION_BLOCKER": "B3 residual: candidate code, provider capability and app DB share a process; process/UID-separated module host not implemented",
+    "TRUSTED_REVISION_CALIBRATION_READY": true,
     "READY_FOR_AB": false,
     "MAIN_AB_AUTHORIZED": false,
-    "PRODUCTION_TRUST": false,
-    "HARD_CANDIDATE": false,
-    "CALIBRATION_CONTROL": true,
-    "QUALIFICATION": "REJECTED_AS_HARD"
+    "PRODUCTION_TRUST": false
+  },
+  "blockers": {
+    "HOST_IDENTITY_ISOLATION_VERIFIED": "BLOCKED_EXTERNAL: no setuid newuidmap/newgidmap and no elevated sudo on this host; exact owner commands provided.",
+    "UNTRUSTED_MODEL_EXECUTION_READY": "same host uid + in-band emulation residual; process separation removes out-of-band forgery, not behaviorally-correct emulation of issued commands.",
+    "EXACT_MONOREPO_TREE_REBUILD": "NOT_RUN: published 2.23.0 release packages used; exact tree ab48769a not rebuilt."
   },
   "controls": {
-    "execution_gate": {
-      "passed": 13,
-      "total": 13,
-      "result": "PASS"
-    },
-    "protocol": {
-      "passed": 20,
-      "total": 20,
-      "result": "PASS"
-    },
-    "isolation": {
-      "passed": 21,
-      "total": 21,
-      "result": "PASS"
-    },
-    "symlink_escape": {
-      "passed": 8,
-      "total": 8,
-      "result": "PASS"
-    },
-    "combined_forgery": {
-      "result": "RESIDUAL_FORGERY_POSSIBLE",
-      "b3_closed": false
-    },
-    "harness": {
-      "passed": 34,
-      "total": 34
-    }
+    "protocol": "20/20",
+    "isolation": "21/21",
+    "execution_gate": "13/13",
+    "symlink_escape": "8/8",
+    "combined_forgery": "FABRICATION_REJECTED",
+    "harness": "34/34",
+    "public_confidentiality": "3/3"
   },
-  "gates": {
-    "H07": "PARTIAL_PASS (focused runtime PASS; full Docker/20 GiB NOT_MET)",
-    "Q10": "HISTORICAL_PASS_CURRENT_PENDING (this v4 remediation is not independent acceptance)"
+  "payment": {
+    "passed": 65,
+    "failed": 1,
+    "total": 66,
+    "claim_66_66": false
   },
-  "limitations": [
-    "same host UID / separate host identity not implemented",
-    "B3 same-process residual",
-    "full Docker 20 GiB NOT_MET",
-    "historical evaluator research disclosed"
-  ]
+  "workflow": {
+    "passed": 35,
+    "failed": 0,
+    "skipped": 4
+  }
 }

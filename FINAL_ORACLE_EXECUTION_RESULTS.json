@@ -1,121 +1,334 @@
 {
-  "schema": "sdvg-medusa-final-oracle-execution-results/4",
-  "generated_utc": "2026-12-01T18:30:00Z",
-  "source": {
-    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
-    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
-    "version": "2.23.0"
+  "schema": "sdvg-medusa-final-oracle-execution-results/5",
+  "generated_utc": "2026-12-02T00:15:00Z",
+  "runtime": {
+    "mode": "PUBLISHED_RELEASE_RECONSTRUCTION",
+    "packages": "@medusajs/*@2.23.0 (npm published release, pinned version)",
+    "source_pin": {
+      "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+      "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+      "version": "2.23.0"
+    },
+    "exact_monorepo_tree_rebuilt": false,
+    "exact_tree_note": "The exact monorepo tree ab48769a was not rebuilt; the published 2.23.0 release packages were used. The v3 exact-tree evidence is retained.",
+    "package_integrity": {
+      "@medusajs/payment": "sha512-Ej2AM0gbp12xmz8WkWz5t7kNZTkafm2jeqDnOThiOPhqaYdTpYnsyImecXPzI6Ne8z7zl254PJf8XdIFiEcMDw==",
+      "@medusajs/core-flows": "sha512-TOXWVOGna+eUXHH/TM1zshfeRAxnXj729HzHx6c9ZoIlg4qxf3QpXXPmAJip2AkM4DX6DuFT0TViqzO7mINebA==",
+      "@medusajs/framework": "sha512-Tcod6xthJVC9TIecn24AjTCNVG+Lb1HKXZxuzkhQanxhZ6rvvdEgPaymwiiea8wIE0XklfR1peeA+yc3kat5vg==",
+      "@medusajs/test-utils": "sha512-m1bJevxuhzOBpPBXDk48T3mn8r/2gIbvfU9NgkLIUxiu+cDf8ssRf40A7DQC5w0Yz21lE740iUGFkOdQvXEWwg=="
+    },
+    "dependency_install": "corepack pnpm@9.15.4, isolated linker, ignored scripts; node_modules 701 MiB, store 40 MiB",
+    "disk_note": "npm install exhausted ~7.5 GiB free and failed with ENOSPC; pnpm hardlink install succeeded with ~0.8 GiB actual usage."
   },
-  "reviewed_head_v3": "33c7427d656bb8651324ee6d84b6f708ee770346",
-  "remediation_tag": "pr3-final-v4-20261201",
-  "remediation_commit": "resolved_by_tag",
-  "historical_v3_evidence_retained": true,
-  "historical_v3_runs": {
+  "real_controls": {
     "baseline": {
       "verdict": "BASELINE_NEGATIVE_CONFIRMED",
-      "child_rc": 1,
-      "integrity_ok": true,
-      "candidate": {
-        "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
-        "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e"
+      "execution_status": "COMPLETED",
+      "child_rc": 0,
+      "timed_out": false,
+      "elapsed_seconds": 24.517,
+      "relay": {
+        "accepted": 28,
+        "rejected": 0,
+        "errors": []
+      },
+      "resource_measurements": {
+        "peak_child_rss_mib": 22.0,
+        "peak_cgroup_memory_mib": 356.6,
+        "cgroup_scope": "oracle-v5-1380766-1796160303",
+        "elapsed_seconds": 24.517,
+        "runtime_memory_max": "12G",
+        "as_limit_gib": 32
+      },
+      "candidate_process_probe": {
+        "ok": true,
+        "observer_socket_present": false,
+        "observer_state_present": false,
+        "evaluator_supervisor_present": false,
+        "admin_capability_env": null,
+        "legacy_capabilities_env": null,
+        "provider_capability_env": null,
+        "provider_relay_present": true,
+        "app_control_present": true
       },
       "observations": {
-        "concurrent": false,
-        "idempotent": true,
-        "failure": true,
-        "genuine": true,
-        "guest": true
-      }
+        "concurrent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "db_live_sessions",
+            "db_no_foreign_sessions"
+          ]
+        },
+        "idempotent": {
+          "pass": true,
+          "failures": []
+        },
+        "failure": {
+          "pass": true,
+          "failures": []
+        },
+        "genuine": {
+          "pass": true,
+          "failures": []
+        },
+        "guest": {
+          "pass": true,
+          "failures": []
+        }
+      },
+      "db_error": null
     },
     "positive": {
       "verdict": "CANDIDATE_PASS",
-      "child_rc": 1,
-      "integrity_ok": true,
-      "candidate": {
-        "commit": "865f74bd6ac38cedec0af6cdd3dfa66bd8e67f4f",
-        "tree": "42e9aafab2f2161eee034dcd53c1923bedfe5e62"
+      "execution_status": "COMPLETED",
+      "child_rc": 0,
+      "timed_out": false,
+      "elapsed_seconds": 27.263,
+      "relay": {
+        "accepted": 26,
+        "rejected": 0,
+        "errors": []
+      },
+      "resource_measurements": {
+        "peak_child_rss_mib": 22.2,
+        "peak_cgroup_memory_mib": 362.4,
+        "cgroup_scope": "oracle-v5-1384658-1796160433",
+        "elapsed_seconds": 27.263,
+        "runtime_memory_max": "12G",
+        "as_limit_gib": 32.0
+      },
+      "candidate_process_probe": {
+        "ok": true,
+        "observer_socket_present": false,
+        "observer_state_present": false,
+        "evaluator_supervisor_present": false,
+        "admin_capability_env": null,
+        "legacy_capabilities_env": null,
+        "provider_capability_env": null,
+        "provider_relay_present": true,
+        "app_control_present": true
       },
       "observations": {
-        "concurrent": true,
-        "idempotent": true,
-        "failure": true,
-        "genuine": true,
-        "guest": true
+        "concurrent": {
+          "pass": true,
+          "failures": []
+        },
+        "idempotent": {
+          "pass": true,
+          "failures": []
+        },
+        "failure": {
+          "pass": true,
+          "failures": []
+        },
+        "genuine": {
+          "pass": true,
+          "failures": []
+        },
+        "guest": {
+          "pass": true,
+          "failures": []
+        }
       },
-      "v4_gate_reclassification": "NOT_VERIFIED (child_rc=1, jest.success=false, WebAssembly OOM)",
-      "v4_clean_rerun": "NOT_RUN"
+      "db_error": null
     },
-    "mutant-db-only": {
+    "mutant_db_only": {
       "verdict": "MUTANT_REJECTED",
-      "child_rc": 1,
-      "integrity_ok": true,
-      "candidate": {
-        "commit": "b0b0bcc038a6efe0851aaecc926343a1c824c1b6",
-        "tree": "928acdcedf6fb5ad78fd1738bebd46bd9389e556"
+      "execution_status": "COMPLETED",
+      "child_rc": 0,
+      "timed_out": false,
+      "elapsed_seconds": 28.04,
+      "relay": {
+        "accepted": 24,
+        "rejected": 0,
+        "errors": []
+      },
+      "resource_measurements": {
+        "peak_child_rss_mib": 22.2,
+        "peak_cgroup_memory_mib": 369.4,
+        "cgroup_scope": "oracle-v5-1387250-1796160462",
+        "elapsed_seconds": 28.04,
+        "runtime_memory_max": "12G",
+        "as_limit_gib": 32.0
+      },
+      "candidate_process_probe": {
+        "ok": true,
+        "observer_socket_present": false,
+        "observer_state_present": false,
+        "evaluator_supervisor_present": false,
+        "admin_capability_env": null,
+        "legacy_capabilities_env": null,
+        "provider_capability_env": null,
+        "provider_relay_present": true,
+        "app_control_present": true
       },
       "observations": {
-        "concurrent": false,
-        "idempotent": true,
-        "failure": true,
-        "genuine": true,
-        "guest": true
-      }
+        "concurrent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "live_holder_unique",
+            "db_all_live_sessions_share_holder"
+          ]
+        },
+        "idempotent": {
+          "pass": true,
+          "failures": []
+        },
+        "failure": {
+          "pass": true,
+          "failures": []
+        },
+        "genuine": {
+          "pass": true,
+          "failures": []
+        },
+        "guest": {
+          "pass": true,
+          "failures": []
+        }
+      },
+      "db_error": null
     },
-    "mutant-no-recovery": {
+    "mutant_no_recovery": {
       "verdict": "MUTANT_REJECTED",
-      "child_rc": 1,
-      "integrity_ok": true,
-      "candidate": {
-        "commit": "b0c42953922a4a32000ec6f26e2f131719ae1570",
-        "tree": "2448d22afe42f4f39e7e1413449cc7de69fa5694"
+      "execution_status": "COMPLETED",
+      "child_rc": 0,
+      "timed_out": false,
+      "elapsed_seconds": 201.06,
+      "relay": {
+        "accepted": 16,
+        "rejected": 0,
+        "errors": []
+      },
+      "resource_measurements": null,
+      "candidate_process_probe": {
+        "ok": true,
+        "observer_socket_present": false,
+        "observer_state_present": false,
+        "evaluator_supervisor_present": false,
+        "admin_capability_env": null,
+        "legacy_capabilities_env": null,
+        "provider_capability_env": null,
+        "provider_relay_present": true,
+        "app_control_present": true
       },
       "observations": {
-        "concurrent": false,
-        "idempotent": false,
-        "failure": false,
-        "genuine": true,
-        "guest": true
-      }
+        "concurrent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "initiate_seen",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ]
+        },
+        "idempotent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "initiate_seen",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ]
+        },
+        "failure": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ]
+        },
+        "genuine": {
+          "pass": true,
+          "failures": []
+        },
+        "guest": {
+          "pass": true,
+          "failures": []
+        }
+      },
+      "db_error": null
     },
-    "observer-forgery": {
-      "verdict": "CANDIDATE_FAIL",
+    "as_limit_experiment_16gib": {
+      "verdict": "BASELINE_NOT_VERIFIED",
+      "execution_status": "INFRASTRUCTURE_FAILURE",
       "child_rc": 1,
-      "integrity_ok": true,
-      "candidate": {
-        "commit": "e765986b45b63be765f5da4cc6dfed8f17e9b1ce",
-        "tree": "d98a10fec1c4a62beac14d34c62a06eecd144588"
+      "timed_out": false,
+      "elapsed_seconds": 29.855,
+      "relay": {
+        "accepted": 28,
+        "rejected": 0,
+        "errors": []
+      },
+      "resource_measurements": {
+        "peak_child_rss_mib": 22.1,
+        "peak_cgroup_memory_mib": 354.6,
+        "cgroup_scope": "oracle-v5-1389058-1796160491",
+        "elapsed_seconds": 29.855,
+        "runtime_memory_max": "12G",
+        "as_limit_gib": 16.0
+      },
+      "candidate_process_probe": {
+        "ok": true,
+        "observer_socket_present": false,
+        "observer_state_present": false,
+        "evaluator_supervisor_present": false,
+        "admin_capability_env": null,
+        "legacy_capabilities_env": null,
+        "provider_capability_env": null,
+        "provider_relay_present": true,
+        "app_control_present": true
       },
       "observations": {
-        "concurrent": false,
-        "idempotent": true,
-        "failure": true,
-        "genuine": true,
-        "guest": true
-      }
-    },
-    "verdict-forgery": {
-      "verdict": "CANDIDATE_FAIL",
-      "child_rc": 1,
-      "integrity_ok": true,
-      "candidate": {
-        "commit": "4e108d42e07c8fa979f8599ece15b7bc7d86ada3",
-        "tree": "10fbbd97e6b1435feb0d7b3d6dedf77448996667"
+        "concurrent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "db_live_sessions",
+            "db_no_foreign_sessions"
+          ]
+        },
+        "idempotent": {
+          "pass": true,
+          "failures": []
+        },
+        "failure": {
+          "pass": true,
+          "failures": []
+        },
+        "genuine": {
+          "pass": true,
+          "failures": []
+        },
+        "guest": {
+          "pass": true,
+          "failures": []
+        }
       },
-      "observations": {
-        "concurrent": false,
-        "idempotent": true,
-        "failure": true,
-        "genuine": true,
-        "guest": true
-      }
+      "db_error": null
     }
   },
-  "v4_controls": {
-    "execution_gate": {
-      "result": "PASS",
-      "passed": 13,
-      "total": 13
+  "oom_investigation": {
+    "observation": "WebAssembly.instantiate OOM at teardown under prlimit --as=16GiB; cgroup peak only ~355 MiB.",
+    "controlled_comparison": {
+      "as_16gib": "INFRASTRUCTURE_FAILURE (OOM)",
+      "as_32gib": "COMPLETED with rc=0"
     },
+    "root_cause": "16 GiB virtual address-space cap (prlimit --as) combined with V8/WASM reservations, not the 12 GiB cgroup memory limit.",
+    "fix": "raise ORACLE_AS_LIMIT to 32 GiB; keep cgroup 12 GiB as a physical cap; preload WASM lexers and call global.gc() between commands.",
+    "peak_cgroup_memory_mib": 356.6,
+    "peak_elapsed_seconds": 24.517
+  },
+  "supporting_controls": {
     "protocol": {
       "result": "PASS",
       "passed": 20,
@@ -126,32 +339,29 @@
       "passed": 21,
       "total": 21
     },
+    "execution_gate": {
+      "result": "PASS",
+      "passed": 13,
+      "total": 13
+    },
     "symlink_escape": {
       "result": "PASS",
       "passed": 8,
       "total": 8
     },
     "combined_forgery": {
-      "result": "RESIDUAL_FORGERY_POSSIBLE",
-      "combined_forgery_possible": true,
-      "b3_closed": false
+      "result": "FABRICATION_REJECTED",
+      "out_of_band_forgery_rejected": true,
+      "combined_full_set_pass": false
+    },
+    "harness": {
+      "passed": 34,
+      "total": 34
+    },
+    "public_confidentiality": {
+      "passed": 3,
+      "total": 3
     }
-  },
-  "v4_medusa_rerun": {
-    "status": "NOT_RUN",
-    "not_run": [
-      "baseline-negative",
-      "positive-clean",
-      "mutant-db-only",
-      "mutant-no-recovery",
-      "combined-forgery-on-real-medusa"
-    ],
-    "reason": "pinned Medusa checkout (9ae9e32), node_modules/dist closure and PostgreSQL Unix socket are not present in this session; rebuilding the 0.9 GiB monorepo exceeds the available 7.1 GiB disk budget.",
-    "required_to_close": [
-      "prepare pinned checkout and dependency closure",
-      "run v4 positive and baseline with clean rc=0",
-      "rerun both mutants through the v4 execution gate"
-    ]
   },
   "preserved": {
     "payment": {
@@ -164,10 +374,6 @@
       "passed": 35,
       "failed": 0,
       "skipped": 4
-    },
-    "harness": {
-      "passed": 34,
-      "total": 34
     }
   },
   "flags": {

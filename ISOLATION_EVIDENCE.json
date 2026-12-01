@@ -1,9 +1,26 @@
 {
-  "schema": "sdvg-medusa-isolation-evidence/4",
-  "generated_utc": "2026-12-01T18:30:00Z",
-  "host_uid": 1000,
-  "inner_uid": 65534,
-  "separate_host_uid": false,
+  "schema": "sdvg-medusa-isolation-evidence/5",
+  "generated_utc": "2026-12-02T00:15:00Z",
+  "process_separation": {
+    "implemented": true,
+    "architecture": "trusted supervisor + observer in separate processes; candidate Medusa app in a separate bwrap process; narrow command socket + command_id-scoped provider relay",
+    "candidate_process_probe": {
+      "ok": true,
+      "observer_socket_present": false,
+      "observer_state_present": false,
+      "evaluator_supervisor_present": false,
+      "admin_capability_env": null,
+      "legacy_capabilities_env": null,
+      "provider_capability_env": null,
+      "provider_relay_present": true,
+      "app_control_present": true
+    },
+    "candidate_has_observer_socket": false,
+    "candidate_has_admin_capability": false,
+    "candidate_has_provider_capability": false,
+    "candidate_has_evaluator_credentials": false,
+    "relay": "provider operations require the supervisor-issued command_id; out-of-band/wrong-scenario/wrong-command/admin ops are rejected"
+  },
   "isolation_controls": {
     "result": "PASS",
     "passed": 21,
@@ -132,7 +149,7 @@
       {
         "id": "RUNTIME_CGROUP_ENFORCED",
         "probe": "systemd user scope applies MemoryMax/TasksMax/CPUQuota to candidate execution",
-        "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/oracle-iso-634409-1796148929.scope",
+        "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/oracle-iso-1382369-1796160372.scope",
         "memory_max": "2147483648",
         "pids_max": "256",
         "expected": "2147483648 / 256",
@@ -183,75 +200,43 @@
   "symlink_escape_controls": {
     "result": "PASS",
     "passed": 8,
-    "total": 8,
-    "cases": [
-      {
-        "id": "SAFE_EXPORT_REJECTS_HOST_SYMLINK",
-        "result": "PASS",
-        "detail": "rejected: symlinks present: [{'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src1/pkg/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}, {'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src1/pkg/leak_marker', 'target': '/tmp/opencode/symlink-escape-v4-d6p69m0w/host_private_marker.txt', 'resolved': '/tmp/opencode/symlink-escape-v4-d6p69m0w/host_private_marker.txt'}]"
-      },
-      {
-        "id": "NO_MARKER_REACHES_DEST",
-        "result": "PASS",
-        "detail": "host marker content absent from export destination"
-      },
-      {
-        "id": "RUNTIME_AUDIT_REJECTS_HOST_SYMLINK",
-        "result": "PASS",
-        "detail": "rejected: runtime symlinks escape the candidate tree: [{'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src1/pkg/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}, {'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src1/pkg/leak_marker', 'target': '/tmp/opencode/symlink-escape-v4-d6p69m0w/host_private_marker.txt', 'resolved': '/tmp/opencode/symlink-escape-v4-d6p69m0w/host_private_marker.txt'}]"
-      },
-      {
-        "id": "RUNTIME_AUDIT_REJECTS_HOME_DIR_SYMLINK",
-        "result": "PASS",
-        "detail": "rejected: runtime symlinks escape the candidate tree: [{'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src2/leak_home', 'target': '/home/dav', 'resolved': '/home/dav'}]"
-      },
-      {
-        "id": "RUNTIME_AUDIT_REJECTS_TRAVERSAL",
-        "result": "PASS",
-        "detail": "rejected: runtime symlinks escape the candidate tree: [{'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src3/a/traverse', 'target': '../../../../etc/hostname', 'resolved': '/tmp/etc/hostname'}]"
-      },
-      {
-        "id": "RUNTIME_AUDIT_REJECTS_SPECIAL_FILE",
-        "result": "PASS",
-        "detail": "rejected: special files present: [{'path': '/tmp/opencode/symlink-escape-v4-d6p69m0w/src4/pipe', 'mode': '0o10664'}]"
-      },
-      {
-        "id": "TRUSTED_DEPENDENCY_PATH_EXCLUDED",
-        "result": "PASS",
-        "detail": "audit passed with node_modules excluded; symlinks=0"
-      },
-      {
-        "id": "CLEAN_TREE_EXPORTS",
-        "result": "PASS",
-        "detail": {
-          "source": "/tmp/opencode/symlink-escape-v4-d6p69m0w/src6",
-          "dest": "/tmp/opencode/symlink-escape-v4-d6p69m0w/dest6",
-          "files": 1,
-          "dirs": 1,
-          "symlinks_rejected": 0
-        }
-      }
-    ],
-    "original_auditor_probe_reproduced": true
+    "total": 8
   },
   "build_escape": {
     "result": "REJECTED",
     "observed": "ENOENT",
     "host_marker_present": false
   },
-  "b2_method": "in-place sandbox build tree; no host-side recursive copy; safe_export fallback rejects symlinks/special files/traversal; runtime symlink audit rejects external links",
-  "remaining_identity_limitation": {
-    "status": "NOT_IMPLEMENTED",
-    "description": "user namespace uid 65534 maps to host uid 1000; this is not a separate host identity",
-    "exact_missing_capability": "root/CAP_SETUID supervisor or setuid newuidmap/newgidmap with /etc/subuid+/etc/subgid, or a dedicated host user/VM; for B3 also a process/UID-separated candidate module host",
-    "deployment_procedure": [
-      "create sdvg-candidate and sdvg-evaluator users (or separate VM)",
-      "run candidate module host under sdvg-candidate with no access to evaluator/observer/private paths",
-      "run observer/orchestrator under sdvg-evaluator; observer socket mode 0600 owner sdvg-evaluator",
-      "expose only a narrow schema-validated payment-service RPC to the module host",
-      "pre-migrate the ephemeral DB as owner; app role DML-only; evaluator SELECT-only; observer store separate",
-      "rerun combined forgery control; candidate must have no direct provider-event path"
-    ]
+  "resource_limits": {
+    "cgroup_memory_max": "12G",
+    "cgroup_tasks_max": 512,
+    "cgroup_cpu_quota": "200%",
+    "prlimit_nproc": 4096,
+    "prlimit_nofile": 4096,
+    "as_limit_gib": 32,
+    "node_heap_mb": 4096,
+    "measured_peak_cgroup_memory_mib": 356.6,
+    "measured_elapsed_seconds": 24.517,
+    "oom_at_16gib_as": "INFRASTRUCTURE_FAILURE"
+  },
+  "host_identity": {
+    "status": "BLOCKED_EXTERNAL",
+    "verified": false,
+    "current": "same host uid 1000; bwrap user namespace uid 65534 is not a separate host identity",
+    "available": "unprivileged user namespaces enabled; /etc/subuid has dav:100000:65536",
+    "missing": [
+      "setuid newuidmap/newgidmap (uidmap package) or root/CAP_SETUID",
+      "passwordless/elevated sudo to create a dedicated user"
+    ],
+    "exact_owner_commands": [
+      "sudo apt-get install -y uidmap",
+      "ls -l /usr/bin/newuidmap /usr/bin/newgidmap",
+      "grep \"^dav:\" /etc/subuid /etc/subgid",
+      "sudo useradd -m -s /bin/bash sdvg-candidate",
+      "sudo install -d -o sdvg-candidate -g sdvg-candidate /work",
+      "ORACLE_CANDIDATE_WRAPPER='[\"sudo\",\"-u\",\"sdvg-candidate\",\"--\"]' python3 run_independent_v5.py --mode candidate --variant positive --out ..."
+    ],
+    "note": "The v5 supervisor accepts --candidate-wrapper / ORACLE_CANDIDATE_WRAPPER for a dedicated-user or setpriv wrapper; it was not executed because the host lacks the required privilege."
   },
   "flags": {
     "READY_FOR_AB": false,
