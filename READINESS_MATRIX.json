@@ -1,6 +1,6 @@
 {
   "schema": "sdvg-medusa-readiness-matrix/2",
-  "utc": "2026-12-01T12:45:00Z",
+  "utc": "2026-12-01T16:30:00Z",
   "verdict": "REJECT_DIFFICULTY_FOR_HARD; CALIBRATION_CONTROL_PREPARED",
   "hard_candidate": false,
   "calibration_control": true,
@@ -22,7 +22,7 @@
       "gate_id": "Q02",
       "name": "SNAPSHOT_PINNED",
       "status": "PASS",
-      "reason": "Commit 9ae9e32/tree ab48769a verified; license core MIT; build instructions present. Runtime not run."
+      "reason": "Commit 9ae9e32/tree ab48769a verified; core MIT; focused runtime and Oracle executed."
     },
     {
       "gate_id": "Q03",
@@ -40,7 +40,7 @@
       "gate_id": "Q05",
       "name": "ORACLE_FEASIBLE",
       "status": "PASS_INDEPENDENT",
-      "reason": "Baseline/positive/mutants executed under UID/net/mount sandbox; trusted supervisor verdict from DB."
+      "reason": "Baseline/positive/mutants executed; candidate build and runtime sandboxed; trusted observer verdict outside candidate DB."
     },
     {
       "gate_id": "Q06",
@@ -100,7 +100,7 @@
       "gate_id": "H05",
       "name": "DISCRIMINATIVE_ORACLE_POSSIBLE",
       "status": "PASS_INDEPENDENT",
-      "reason": "Trusted DB invariants distinguish baseline, positive and two mutants; child Jest is not trusted."
+      "reason": "Observer SQLite and verdict live outside candidate mounts; child Jest and app DB are not verdict sources."
     },
     {
       "gate_id": "H06",
@@ -125,23 +125,32 @@
     "source_repin": "PASS",
     "license_scope": "PASS_CORE_MIT",
     "fixture_refs": "PASS_REGENERATED",
-    "fixture_patches": "PASS_IDENTICAL",
+    "fixture_patches": "PASS_IDENTICAL_WITH_PINNED_DIFF_CONFIG",
     "historical_evidence": "PASS_PRESERVED",
-    "harness_tests": "PASS_27",
-    "baseline_repro": "NOT_RUN_INFRA_BLOCKED",
-    "oracle": "NOT_BUILT",
-    "isolation_negative_controls": "PASS_BWRAP_LOCAL",
-    "production_isolation": "NOT_IMPLEMENTED",
+    "harness_tests": "PASS_32",
+    "baseline_repro": "REAL_FOCUSED_65_66_35_39_5_CURRENCY; BASELINE_NEGATIVE_CONFIRMED",
+    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V2",
+    "candidate_build_isolation": "PASS_SANDBOXED_NO_HOST_PRIVATE_PATHS",
+    "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED",
+    "verdict_manipulation_control": "PASS_ATTEMPT_REJECTED",
+    "isolation_negative_controls": "PASS_BWRAP_14_CHECKS_PLUS_7_BUILD_CHECKS",
+    "jest_report_verifier": "DIAGNOSTIC_ONLY",
+    "historical_evaluator_disclosure": "PERMANENTLY_DISCLOSED_NO_HISTORY_REWRITE",
+    "production_isolation": "NOT_IMPLEMENTED_SAME_UID_HOST",
     "full_sdvg": "NOT_VERIFIED"
   },
   "resource": {
-    "free_disk_gib": 1.34,
-    "ram_available_gib": 2.26,
+    "free_disk_gib": 8.8,
+    "ram_available_gib": 6.08,
     "focused_gate_gib": 8.0,
     "docker_gate_gib": 20.0,
+    "measured_fresh_working_set_gib": 2.9,
+    "oracle_peak_rss_mib": 855.2,
     "owner_target_gb_decimal": "5-6",
     "owner_target_gib": "4.66-5.59",
-    "target_confirmed": false
+    "target_confirmed_on_alt_path": true,
+    "target_confirmed_on_home": false,
+    "full_docker_gate_met": false
   },
   "ready_for_ab": false,
   "main_ab_authorized": false,

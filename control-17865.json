@@ -23,17 +23,22 @@
   },
   "status": {
     "baseline_repro": "BASELINE_NEGATIVE_CONFIRMED_REAL_MEDUSA",
-    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX",
+    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V2",
     "preservation_checks": "PASS_IN_BASELINE_AND_POSITIVE",
-    "negative_controls": "PASS_10_SANDBOX_25_REPORT_11_PROVENANCE",
+    "negative_controls": "PASS_14_SANDBOX_7_BUILD_25_REPORT_11_PROVENANCE",
     "full_sdvg": "PARTIAL_VERIFIED_TS_ONBOARDING_AND_GRAPH_BOUNDARIES",
     "ready_for_ab": false,
     "main_ab_authorized": false,
-    "independent_oracle": "YES"
+    "independent_oracle": "YES_V2",
+    "candidate_build_isolation": "PASS_SANDBOXED_NO_HOST_PRIVATE_PATHS",
+    "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED",
+    "verdict_manipulation_control": "PASS_ATTEMPT_REJECTED",
+    "jest_report_verifier": "DIAGNOSTIC_ONLY"
   },
   "approvals_required": [
     "owner approval of the public control task and six obligations",
     "owner decision on unrelated-customer concurrency if it is to become mandatory",
-    "owner approval of Oracle scope and hidden test policy before implementation"
+    "owner approval of Oracle scope and hidden test policy before implementation",
+    "separate host UID/host and gateway allowlist for production isolation"
   ]
 }

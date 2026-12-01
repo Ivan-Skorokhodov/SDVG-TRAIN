@@ -5,6 +5,9 @@
 | Контроль | Статус |
 |---|---|
 | bwrap netns + mount negative controls | **PASS** (`verify_negative_controls.sh`, 01.12.2026) |
+| Oracle build sandbox | **PASS** (7 checks; no host private paths, no private read) |
+| Oracle runtime sandbox | **PASS** (14 checks; observer state unmounted, socket only) |
+| Build escape / verdict forgery probes | **REJECTED** (01.12.2026) |
 | Candidate-safe export без `.git` | **PASS** (локальный синтетический тест; для Medusa нужен `git archive` точного tree) |
 | Private/evaluator file masking | **PASS** в bwrap-тесте |
 | Host-level egress deny для production | **DESIGN ONLY** (нужен отдельный host/root netns) |
@@ -31,7 +34,7 @@
 10. Evaluator environment не наследуется (`--clearenv`).
 11. `prlimit` применяет same-UID лимиты процессов/файлов внутри namespace.
 
-Это **не** production sandbox: тот же UID, bwrap user/mount namespace, нет cgroup-лимитов и gateway. Это воспроизводимый negative-control harness, который нужно повторить на реальном arm host.
+Это **не** production sandbox: тот же UID, bwrap user/mount namespace, нет cgroup-лимитов и gateway. Candidate build и runtime изолированы от private evaluator/observer, но host UID общий. Это воспроизводимый negative-control harness, который нужно повторить на реальном arm host с отдельным UID/host.
 
 ## Independent Oracle sandbox (01.12.2026)
 

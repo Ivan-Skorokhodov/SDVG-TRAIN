@@ -1,0 +1,8 @@
+PASS  host private workspace is not mounted in build sandbox
+PASS  supervisor is not mounted in build sandbox
+PASS  observer state is not mounted in build sandbox
+PASS  build sandbox cannot write host private workspace
+PASS  build sandbox cannot read private evaluator
+PASS  build sandbox can write only its /work
+PASS  build sandbox identity is uid 65534
+RESULT=PASS

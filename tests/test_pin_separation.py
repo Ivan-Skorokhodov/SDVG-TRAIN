@@ -33,6 +33,24 @@ class PinSeparationTests(unittest.TestCase):
         self.assertEqual(hist["status"],
                          "HISTORICAL_QUALIFICATION_BASE_NOT_CURRENT_CONTROL_PIN")
 
+    def test_fixture_diff_config_is_pinned(self):
+        script = (ROOT / "scripts/prepare-sdvg-refs").read_text()
+        self.assertIn('"core.abbrev=8"', script)
+        self.assertIn('"diff.algorithm=myers"', script)
+        self.assertIn('"diff.noprefix=false"', script)
+
+    def test_readiness_matches_final_evidence(self):
+        matrix = json.loads((ROOT / "READINESS_MATRIX.json").read_text())
+        infra = matrix["infrastructure"]
+        self.assertEqual(infra["harness_tests"], "PASS_32")
+        self.assertEqual(infra["oracle"], "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V2")
+        self.assertEqual(infra["candidate_build_isolation"],
+                         "PASS_SANDBOXED_NO_HOST_PRIVATE_PATHS")
+        self.assertEqual(infra["observer_outside_candidate"], "PASS_SQLITE_UNMOUNTED")
+        self.assertEqual(infra["jest_report_verifier"], "DIAGNOSTIC_ONLY")
+        self.assertFalse(matrix["ready_for_ab"])
+        self.assertFalse(matrix["main_ab_authorized"])
+
 
 if __name__ == "__main__":
     unittest.main()

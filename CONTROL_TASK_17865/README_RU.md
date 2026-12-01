@@ -15,6 +15,11 @@ root-cause исследование **не находятся в этом реп
 отдельном рабочем пространстве оценщика вне SDVG-TRAIN и не передаются
 кандидатным arms.
 
+Ранее опубликованный evaluator research считается **постоянно раскрытым**.
+Public Git history не переписывалась без отдельной авторизации владельца.
+Candidate export обязан быть `git archive` без `.git`, а network egress к
+GitHub должен быть заблокирован; см. `docs/EVALUATOR_DISCLOSURE_RU.md`.
+
 ## Почему контроль, а не hard
 
 Независимый аудит 30.11.2026 признал #17865 `REJECT_DIFFICULTY` для hard-A/B: локальная отсутствующая критическая секция, готовый примитив, 50 примеров в дереве, публичный рецепт. Контрольная ценность сохраняется: это реальный concurrency-дефект с несколькими наблюдаемыми обязательствами и хорошим набором мутантов. Но результат нельзя выдавать за измерение hard-сложности.
@@ -25,9 +30,12 @@ root-cause исследование **не находятся в этом реп
 |---|---|
 | Source pin | `9ae9e32…` / tree `ab48769a…`, Medusa 2.23.0, core MIT |
 | Baseline repro | `REAL` (payment 65/66; workflow 35/39; baseline-negative confirmed) |
-| Oracle | `BUILT_AND_EXECUTED_IN_INDEPENDENT_SANDBOX` |
+| Oracle | `BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V2` |
 | Preservation checks | `PASS_BASELINE_AND_POSITIVE` |
-| Negative controls | `PASS: 25 report + 11 provenance + 10 sandbox checks` |
+| Negative controls | `PASS: 25 report + 11 provenance + 14 runtime sandbox + 7 build sandbox` |
+| Candidate build isolation | `PASS_SANDBOXED_NO_HOST_PRIVATE_PATHS` |
+| Verdict manipulation control | `PASS_ATTEMPT_REJECTED` |
+| Jest report verifier | `DIAGNOSTIC_ONLY` |
 | Full SDVG | `PARTIAL_VERIFIED` |
 | READY_FOR_AB | `false` |
 | MAIN_AB_AUTHORIZED | `false` |

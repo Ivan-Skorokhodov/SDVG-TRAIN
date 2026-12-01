@@ -20,7 +20,7 @@
   "license_scope": "CORE_MIT_AFTER_9AE9E32_ENTERPRISE_RBAC_OIDC_AUDIT",
   "baseline_repro": "REAL_BASELINE_NEGATIVE_CONFIRMED: 4/5 preserve, concurrent-recovery assertion fails",
   "oracle_feasibility": "VALIDATED_ON_REAL_MEDUSA_APP",
-  "independent_oracle": "BUILT_AND_EXECUTED_IN_INDEPENDENT_UID_NET_MOUNT_SANDBOX",
+  "independent_oracle": "BUILT_AND_EXECUTED_IN_INDEPENDENT_UID_NET_MOUNT_SANDBOX_V2",
   "model_task_difficulty": "UNMEASURED",
   "full_sdvg_treatment": "NOT_VERIFIED",
   "sdvg_target_commit": "81f32bc881fb202eccca82f9182756c19006e79c",
@@ -37,15 +37,23 @@
     "oracle": "evidence/oracle-execution-20261201.json",
     "independent": "evidence/independent-oracle-20261201.json",
     "dependency": "evidence/dependency-closure-20261201.json",
-    "provenance": "evidence/provenance-20261201.json"
+    "provenance": "evidence/provenance-20261201.json",
+    "independent_v2": "evidence/independent-oracle-v2-20261201.json",
+    "sandbox_negative_controls": "evidence/independent-negative-controls-v2-20261201.log",
+    "build_negative_controls": "evidence/build-negative-controls-v2-20261201.log",
+    "tamper_controls": "evidence/tamper-negative-controls-v2-20261201.json",
+    "git_diff_config": "evidence/git-diff-config-20261201.log"
   },
   "private_evaluator_workspace": "EXTERNAL_NOT_IN_THIS_REPOSITORY",
-  "updated_utc": "2026-12-01T12:45:00Z",
+  "updated_utc": "2026-12-01T16:30:00Z",
   "baseline_execution": {
     "payment": "65/66 (1 upstream test/source contradiction)",
     "workflow_engine": "35/39 with 4 intentional upstream skips",
     "currency_controls": "5 exact refs executed; regression and masked-base-test detected"
   },
-  "oracle_verdict_source": "trusted supervisor PostgreSQL/provider rows; not child Jest",
-  "negative_controls": "PASS: 10 sandbox checks; 25 report adversarial; 11 provenance"
+  "oracle_verdict_source": "trusted observer SQLite outside candidate mounts; not child Jest and not candidate app DB",
+  "negative_controls": "PASS: 14 runtime sandbox checks; 7 build sandbox checks; 25 report adversarial; 11 provenance",
+  "candidate_build_isolation": "PASS_SANDBOXED_NO_HOST_PRIVATE_PATHS",
+  "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED_SOCKET_ONLY",
+  "jest_report_verifier": "DIAGNOSTIC_ONLY"
 }

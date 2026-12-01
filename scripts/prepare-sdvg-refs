@@ -64,7 +64,9 @@ EDITS = {
 def run(repo, *args, inp=None, env=None, check=True):
     proc = subprocess.run(
         ["git", "-C", str(repo), "-c", "core.hooksPath=/dev/null",
-         "-c", "commit.gpgSign=false", *args],
+         "-c", "commit.gpgSign=false", "-c", "core.abbrev=8",
+         "-c", "diff.algorithm=myers", "-c", "diff.noprefix=false",
+         "-c", "diff.mnemonicPrefix=false", "-c", "core.quotePath=true", *args],
         input=inp, text=True, capture_output=True, env=env or COMMIT_ENV,
     )
     if check and proc.returncode != 0:

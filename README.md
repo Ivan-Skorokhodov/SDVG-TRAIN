@@ -72,3 +72,5 @@ GitHub хранит оснастку и зафиксированные иден�
 Изоляция будущих arms и фактические negative controls: [isolation/README_RU.md](isolation/README_RU.md). Контрольная постановка #17865: [CONTROL_TASK_17865/README_RU.md](CONTROL_TASK_17865/README_RU.md).
 
 Текущий статус и недостающие доказательства описаны в [аудите](AUDIT_RU.md) и [READINESS_MATRIX_RU.md](READINESS_MATRIX_RU.md). `AUDIT_RU.md` — исторический документ; актуальные решения — в `docs/` и `CONTROL_TASK_17865/`.
+
+Ранее опубликованный evaluator research #17865 считается постоянно раскрытым; history rewrite без авторизации владельца не выполнялся. См. [docs/EVALUATOR_DISCLOSURE_RU.md](docs/EVALUATOR_DISCLOSURE_RU.md).

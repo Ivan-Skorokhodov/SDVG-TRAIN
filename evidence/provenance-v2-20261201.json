@@ -1,0 +1,28 @@
+{
+  "schema": "medusa-lab-provenance-v2/1",
+  "source_pin": {
+    "medusa_commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "medusa_tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "medusa_version": "2.23.0"
+  },
+  "historical_pin": {
+    "medusa_commit": "542caefc231959d2f98fefcea4291521b9aef94a",
+    "medusa_tree": "070638fa47bd80671ab2f50d575387a021edd38f",
+    "medusa_version": "2.22.7"
+  },
+  "sdvg": {
+    "historical_scenario_commit": "24ec3e3268c7e36ae56fc654538501ce1c95d178",
+    "experimental_target_commit": "81f32bc881fb202eccca82f9182756c19006e79c",
+    "experimental_target_tree": "a9851c9ad7b254d4e6deb0fa204f8f7bae172726"
+  },
+  "lab_head_at_oracle_execution": "58e7ff39260e137c6551b64848aa65ec6bd94c14",
+  "evaluator_manifest_schema": "sdvg-medusa-independent-oracle/2",
+  "git_diff_config": {
+    "core.abbrev": 8,
+    "diff.algorithm": "myers",
+    "diff.noprefix": false,
+    "diff.mnemonicPrefix": false,
+    "core.quotePath": true
+  },
+  "note": "Final PR head and package SHAs are recorded in the regenerated handoff."
+}

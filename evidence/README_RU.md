@@ -26,3 +26,18 @@
 cd evidence
 sha256sum -c SHA256SUMS
 ```
+
+## Oracle v2 hardening (01.12.2026)
+
+| Путь | Что доказывает |
+|---|---|
+| `independent-oracle-v2-20261201.json` | Independent supervisor: sandboxed candidate build/runtime, observer outside candidate, baseline/positive/mutants. |
+| `independent-negative-controls-v2-20261201.log` | 14 runtime sandbox checks: observer state unmounted, socket only, read-only mounts, network/DB isolation. |
+| `build-negative-controls-v2-20261201.log` | 7 build sandbox checks: no host private paths, no private evaluator read, only `/work` writable. |
+| `tamper-negative-controls-v2-20261201.json` | Build escape rejected; fake app-DB verdict rows ignored; observer state unreadable. |
+| `provenance-v2-20261201.json` | Source pins, historical pins, SDVG pins and pinned Git diff config. |
+| `git-diff-config-20261201.log` | `core.abbrev=8` diff config reproduces recorded patch SHA; `PATCH_MANIFEST_MATCH`. |
+
+Standalone `verify_jest_report.py` is `DIAGNOSTIC_ONLY`; it is not a verdict or
+trust boundary. The trusted verdict is the observer SQLite computed by the
+supervisor.
