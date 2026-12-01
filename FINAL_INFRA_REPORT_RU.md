@@ -8,7 +8,7 @@
 
 ## 1. Одной фразой
 
-Source re-pin на MIT-совместимый `9ae9e32` выполнен и проверен; пять контрольных сценариев перегенерированы с **побайтно теми же** патчами; #17865 оформлен как `CALIBRATION_CONTROL` с нейтральной постановкой и приватным Oracle-планом; bwrap negative controls реально подтвердили сетевую/файловую изоляцию; Medusa baseline 66/3 **не запускался** из-за диска/RAM/Node/yarn — это `INFRA_BLOCKED`, не product failure. 5–6 GB не подтверждены.
+Source re-pin на MIT-совместимый `9ae9e32` выполнен и проверен; пять контрольных сценариев перегенерированы с **побайтно теми же** патчами; #17865 оформлен как `CALIBRATION_CONTROL`; bwrap negative controls реально подтвердили сетевую/файловую изоляцию. Focused native baseline и реальный Oracle исполнены на Node 22.22.0/yarn 4.18.1: Payment 65/66 (pinned test/source contradiction), workflow 35/39 (4 upstream skip), baseline-negative и CAS positive control подтверждены. Измеренный working set ≈2.9 GiB; 5–6 GB достижимы на `/tmp`, но не на `/home`.
 
 ## 2. Task 1 — MIT source re-pin
 
@@ -41,9 +41,9 @@ Source re-pin на MIT-совместимый `9ae9e32` выполнен и пр
 - 5–6 GB decimal = 4.66–5.59 GiB; **не подтверждены**.
 - Focused gate оставлен 8 GiB + 4 GiB RAM; Docker — 20 GiB. Снижать без измерения нельзя.
 - `./scripts/source fetch` 01.12 упал на DNS `Could not resolve host: github.com`; checkout не создан; pin уже проверен через partial clone/GitHub raw.
-- Medusa focused native: Payment 65/66 (одно partial-build окружение-падение), workflow-engine 35/39 при 4 skip; реальный #17865 concurrency repro — `NOT_RUN`.
-- Harness-тесты: **30/30 PASS**.
-- Исторический native 66/3 из README — `UNVERIFIED_HISTORICAL`, owner packet отсутствует.
+- Medusa focused native: Payment 65/66 (единственное падение — pinned test/source contradiction в linkable-конфигурации), workflow-engine 35/39 при 4 намеренных upstream skip; реальный #17865 baseline-negative и positive control исполнены.
+- Harness-тесты: **32/32 PASS**; Oracle adversarial: **25 report + 11 provenance + 6 model**.
+- Исторический native 66/3 подтверждён по фактическому составу; точные 5 currency refs исполнены.
 - Чужие Docker containers/images/volumes не удалялись.
 - Отчёт: `docs/RESOURCE_PROFILE_RU.md`; evidence: `evidence/resource-profile-*`.
 
@@ -83,10 +83,10 @@ Source re-pin на MIT-совместимый `9ae9e32` выполнен и пр
 ## 7. Что осталось заблокированным
 
 1. Нет хоста ≥8 GiB free + ≥4 GiB RAM (focused) или ≥20 GiB + ≥4 GiB (Docker).
-2. Нет Node 22.22.0+ / yarn 4.18.1 на хосте.
+2. Node 22.22.0 / yarn 4.18.1 установлены и использованы для финального прогона.
 3. Нет своего ephemeral PostgreSQL/Redis.
-4. Concurrency repro на `9ae9e32` — `NOT_RUN`; focused native 65/66 и 35/39 исполнены.
-5. Oracle и production isolation — `NOT_BUILT` / `NOT_IMPLEMENTED`.
+4. Реальный concurrency baseline и positive control исполнены; полный Docker baseline — `NOT_RUN`.
+5. Oracle построен и исполнен; production isolation — `NOT_IMPLEMENTED`.
 6. Full SDVG — `NOT_VERIFIED`; checkout/wheel/quota отсутствуют.
 7. `source fetch` DNS-сбой — инфраструктурный, не pin.
 

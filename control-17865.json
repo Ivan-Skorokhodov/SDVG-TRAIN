@@ -22,10 +22,10 @@
     "private_evaluator": "EXTERNAL_PRIVATE_WORKSPACE_NOT_IN_THIS_REPOSITORY"
   },
   "status": {
-    "baseline_repro": "PARTIAL",
-    "oracle": "COMPONENTS_IMPLEMENTED_RUNTIME_NOT_RUN",
-    "preservation_checks": "IMPLEMENTED_MODEL_ONLY",
-    "negative_controls": "IMPLEMENTED_MODEL_ONLY",
+    "baseline_repro": "BASELINE_NEGATIVE_CONFIRMED_REAL_MEDUSA",
+    "oracle": "BUILT_AND_EXECUTED",
+    "preservation_checks": "PASS_IN_BASELINE_AND_POSITIVE",
+    "negative_controls": "PASS_ADVERSARIAL_25_TESTS",
     "full_sdvg": "PARTIAL_VERIFIED_TS_ONBOARDING_AND_GRAPH_BOUNDARIES",
     "ready_for_ab": false,
     "main_ab_authorized": false

@@ -8,11 +8,11 @@
 | Gate | Статус | Причина |
 |---|---|---|
 | Q01 REAL_ISSUE | PASS | Issue открыт, body hash проверен, исходник подтверждает дефект. |
-| Q02 SNAPSHOT_PINNED | PASS | `9ae9e32` / `ab48769a`; core MIT; build instructions есть; runtime не запускался. |
+| Q02 SNAPSHOT_PINNED | PASS | `9ae9e32` / `ab48769a`; core MIT; build instructions есть; runtime исполнен. |
 | Q03 NO_READY_SOLUTION | FAIL | Патча нет, но публичный issue даёт near-copyable рецепт и регрессию. |
 | Q04 MULTI_OBLIGATION | PASS | Четыре семейства A–D различимы; collapse к одной lock-паре учтён. |
-| Q05 ORACLE_FEASIBLE | PASS_MODEL_VALIDATED | Компоненты Oracle реализованы; детерминированная модель 6/6 PASS. Реальный Medusa adapter — NOT_RUN. |
-| Q06 ENV_FEASIBLE | PASS_FOCUSED_NATIVE_ALT_PATH | Payment 65/66, workflow-engine 35/39 исполнены под `/tmp` с ephemeral PG/Redis. `/home` по-прежнему мал; Docker baseline не запускался. |
+| Q05 ORACLE_FEASIBLE | PASS | Реальный baseline-negative, CAS positive control и два мутанта исполнены на Node 22.22. |
+| Q06 ENV_FEASIBLE | PASS | Node 22.22.0, yarn 4.18.1, ephemeral PG/Redis, focused native + real Oracle. `/home` мал; работа на `/tmp`. |
 | Q07 FAIR_INPUT | PENDING | Нейтральная задача подготовлена, но не утверждена; arms не запускались. |
 | Q08 RISK_AND_LICENSE | PASS | Core MIT на `9ae9e32`; Enterprise только RBAC/OIDC/Audit и не включается. |
 | Q09 MODEL_NOVELTY | UNKNOWN | Upstream fix нет; training exposure недоказуема. |
@@ -26,9 +26,9 @@
 | H02 INDEPENDENT_OBLIGATIONS | PASS | Четыре наблюдаемых семейства; один primitive закрывает все. |
 | H03 NO_TRIVIAL_REVERT_OR_COPY | FAIL | Публичный рецепт; offline не убирает training exposure. |
 | H04 NONTRIVIAL_REASONING | FAIL | Решения = параметры primitive; частичные ремонты перечислены. |
-| H05 DISCRIMINATIVE_ORACLE_POSSIBLE | PASS_MODEL_VALIDATED | Модель различает baseline, lock/CAS, db-only, provider-only, no-recovery. Реальный adapter — NOT_RUN. |
+| H05 DISCRIMINATIVE_ORACLE_POSSIBLE | PASS | Baseline-negative, CAS positive, no-recovery и DB-only mutants различаются. |
 | H06 FAIR_NONLEAKING_TASK | PENDING | Candidate task есть; approval/isolation run нет. |
-| H07 COST_AND_RUNNABILITY | PARTIAL_PASS_FOCUSED | Измеренный fresh working set ≈2.8 GiB (tree+cache+2 images); focused native прошёл. Full Docker 20 GiB не подтверждён. |
+| H07 COST_AND_RUNNABILITY | PARTIAL_PASS | Working set ≈2.9 GiB; Oracle peak RSS 855 MiB, suites 330–366 MiB. Full Docker 20 GiB не подтверждён. |
 | H08 INDEPENDENT_CHALLENGE | FAIL | Задача medium/механическая, не hard. |
 
 ## Infrastructure
@@ -41,8 +41,8 @@
 | Fixture patches identical | PASS |
 | Historical evidence preserved | PASS |
 | Harness tests | PASS 27/27 |
-| Baseline repro | NOT_RUN / INFRA_BLOCKED |
-| Oracle | NOT_BUILT |
+| Baseline repro | REAL: 65/66, 35/39, 5 currency refs; baseline-negative confirmed |
+| Oracle | BUILT_AND_EXECUTED |
 | Isolation negative controls (bwrap) | PASS (local) |
 | Production isolation | NOT_IMPLEMENTED |
 | Full SDVG | NOT_VERIFIED |
@@ -52,7 +52,7 @@
 ## Блокеры
 
 1. Нет выделенного хоста: focused — ≥8 GiB free + ≥4 GiB RAM; Docker — ≥20 GiB + ≥4 GiB.
-2. Node 22.22.0+ и yarn 4.18.1 отсутствуют на хосте.
+2. Node 22.22.0 / yarn 4.18.1 установлены; использованы в финальном прогоне.
 3. Нет своего ephemeral PostgreSQL/Redis; shared 5432 не использовать.
 4. Baseline 66/3 не прогнан на `9ae9e32`.
 5. Oracle и concurrency repro не построены.

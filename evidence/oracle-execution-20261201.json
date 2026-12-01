@@ -1,0 +1,44 @@
+{
+  "schema": "medusa-lab-oracle-execution-public/1",
+  "executed_utc": "2026-12-01",
+  "source_pin": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+  "runtime": "Node 22.22.0 / yarn 4.18.1 / ephemeral PostgreSQL",
+  "summary": {
+    "baseline_negative": "CONFIRMED: exactly the concurrent-recovery assertion fails; preservation and guest pass",
+    "independent_positive_control": "PASS: all 5 required behaviours",
+    "dangerous_partial_repairs": "REJECTED: no-recovery and DB-only-and-retain-old-provider mutants",
+    "report_validation_adversarial_tests": 25,
+    "provenance_tests": 11,
+    "model_design_tests": 6,
+    "real_medusa_baseline_executed": true,
+    "real_medusa_positive_executed": true
+  },
+  "evidence_manifests": {
+    "baseline": {
+      "manifest_sha256": "ca0c252782352fe83e4022ba8373b7213db7834a5a66a88ac349b18d834fc481",
+      "verdict": "PASS",
+      "mode": "baseline"
+    },
+    "positive": {
+      "manifest_sha256": "ab65d49ea75f6e27313708fb1600008d131e7557b490a3d47d930ca4faa63817",
+      "verdict": "PASS",
+      "mode": "candidate"
+    },
+    "mutant-no-recovery": {
+      "manifest_sha256": "0c1d96197d29565b9024e236a5e4a658d4e982d71466c96e8fff90c7bdd26d89",
+      "verdict": "PASS",
+      "mode": "mutant"
+    },
+    "mutant-db-only": {
+      "manifest_sha256": "629e8f5433bb1345b85ee2babfe5975153bcc5a5abfe8f9361fbaac7f09ef9a3",
+      "verdict": "PASS",
+      "mode": "mutant"
+    }
+  },
+  "solution_details_public": false,
+  "private_package_required_for": "positive-control patch, expected outputs, mutant source",
+  "flags": {
+    "ready_for_ab": false,
+    "main_ab_authorized": false
+  }
+}

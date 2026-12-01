@@ -5,11 +5,14 @@
 | `repin-identity-check.log` | `prepare-sdvg-refs` воспроизводит исторический и текущий `refs.json` (`IDENTITY_MATCH`); патчи `542caefc` и `9ae9e32` совпадают. |
 | `harness-tests-20261201.log` | 30/30 harness-тестов на текущем дереве (27 исходных + 3 confidentiality). |
 | `isolation-negative-controls-20261201.log` | bwrap negative controls: net blocked, private masked, source ro, no `.git`. |
-| `resource-profile-*/profile.json` | Read-only ресурсный профиль прошлого замера; новый фактический прогон — в `baseline-execution-20261201.json`. |
+| `resource-profile-*/profile.json` | Read-only ресурсный профиль прошлого замера; фактический профиль — в `runtime-verification-20261201.json`. |
 | `check-repin.log` | Статическая согласованность source.env, SOURCE_PINS, qualification, control, refs и отсутствие приватных маркеров; PASS. |
 | `source-fetch-attempt-20261201.log` | Историческая попытка `source fetch`; DNS fail, checkout не создан; pin не затронут. |
 | `pin-verification-20261201.json` | Точные Medusa и SDVG commit/tree, версии и лицензионные границы. |
-| `baseline-execution-20261201.json` | Фактические native-прогоны Payment/Workflow Engine, метрики, окружение и ограничения. |
+| `baseline-execution-20261201.json` | Исторический focused-прогон; актуальные метрики — в `runtime-verification-20261201.json`. |
+| `runtime-verification-20261201.json` | Node 22.22, Payment/Workflow, peak RSS, storage и ограничения. |
+| `currency-controls-20261201.json` + `currency-controls/` | Все пять точных refs, masked base-test и логи. |
+| `oracle-execution-20261201.json` | Публичная сводка реального #17865 Oracle без приватного patch. |
 | `sdvg-verification-20261201.json` | Исполненные SDVG проверки и карта доступных/недоступных возможностей. |
 | `resource-profile-*/SHA256SUMS` | Хеши профиля. |
 

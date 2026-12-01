@@ -24,10 +24,10 @@ root-cause исследование **не находятся в этом реп
 | Аспект | Статус |
 |---|---|
 | Source pin | `9ae9e32…` / tree `ab48769a…`, Medusa 2.23.0, core MIT |
-| Baseline repro | `PARTIAL` (payment 65/66, workflow-engine 35/39; concurrency repro `NOT_RUN`) |
-| Oracle | `COMPONENTS_IMPLEMENTED_RUNTIME_NOT_RUN` |
-| Preservation checks | `IMPLEMENTED_MODEL_ONLY` |
-| Negative controls | `IMPLEMENTED_MODEL_ONLY` |
+| Baseline repro | `REAL` (payment 65/66; workflow 35/39; baseline-negative confirmed) |
+| Oracle | `BUILT_AND_EXECUTED_ON_REAL_MEDUSA` |
+| Preservation checks | `PASS_BASELINE_AND_POSITIVE` |
+| Negative controls | `PASS_25_ADVERSARIAL_REPORT_TESTS` |
 | Full SDVG | `PARTIAL_VERIFIED` |
 | READY_FOR_AB | `false` |
 | MAIN_AB_AUTHORIZED | `false` |

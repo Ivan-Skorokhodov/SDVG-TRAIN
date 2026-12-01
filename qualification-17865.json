@@ -18,9 +18,9 @@
     "evidence": "historical/SOURCE_PIN_542caefc.json"
   },
   "license_scope": "CORE_MIT_AFTER_9AE9E32_ENTERPRISE_RBAC_OIDC_AUDIT",
-  "baseline_repro": "PARTIAL: payment 65/66, one partial-build linkable failure; workflow-engine 35/39 with 4 skips; concurrency repro NOT_RUN",
-  "oracle_feasibility": "DESIGN_VALIDATED_ON_DETERMINISTIC_MODEL; MEDUSA_ADAPTER_NOT_RUN",
-  "independent_oracle": "COMPONENTS_IMPLEMENTED_RUNTIME_NOT_RUN",
+  "baseline_repro": "REAL_BASELINE_NEGATIVE_CONFIRMED: 4/5 preserve, concurrent-recovery assertion fails",
+  "oracle_feasibility": "VALIDATED_ON_REAL_MEDUSA_APP",
+  "independent_oracle": "BUILT_AND_EXECUTED: baseline-negative + positive control + 2 dangerous mutants",
   "model_task_difficulty": "UNMEASURED",
   "full_sdvg_treatment": "NOT_VERIFIED",
   "sdvg_target_commit": "81f32bc881fb202eccca82f9182756c19006e79c",
@@ -31,8 +31,16 @@
   "evidence": {
     "pin": "evidence/pin-verification-20261201.json",
     "baseline": "evidence/baseline-execution-20261201.json",
-    "sdvg": "evidence/sdvg-verification-20261201.json"
+    "sdvg": "evidence/sdvg-verification-20261201.json",
+    "runtime": "evidence/runtime-verification-20261201.json",
+    "currency": "evidence/currency-controls-20261201.json",
+    "oracle": "evidence/oracle-execution-20261201.json"
   },
   "private_evaluator_workspace": "EXTERNAL_NOT_IN_THIS_REPOSITORY",
-  "updated_utc": "2026-12-01T04:55:00Z"
+  "updated_utc": "2026-12-01T10:00:00Z",
+  "baseline_execution": {
+    "payment": "65/66 (1 upstream test/source contradiction)",
+    "workflow_engine": "35/39 with 4 intentional upstream skips",
+    "currency_controls": "5 exact refs executed; regression and masked-base-test detected"
+  }
 }

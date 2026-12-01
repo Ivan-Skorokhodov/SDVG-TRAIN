@@ -1,0 +1,6 @@
+docs-only rc=0
+safe-refactor rc=0
+currency-regression rc=1
+test-only rc=0
+masked-regression rc=0
+masked-regression-base-test rc=1

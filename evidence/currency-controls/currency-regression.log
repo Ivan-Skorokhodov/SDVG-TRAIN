@@ -1,0 +1,76 @@
+FAIL src/services/__tests__/round-to-currency-precision.spec.ts
+  ● roundToCurrencyPrecision › under en-US › should round kwd to its currency precision
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1.235
+    Received: 1.23
+
+      31 |       ["kwd", 1.23456, 1.235],
+      32 |     ])("should round %s to its currency precision", (currency, amount, expected) => {
+    > 33 |       expect(roundToCurrencyPrecision(amount, currency)).toBe(expected)
+         |                                                          ^
+      34 |     })
+      35 |   })
+      36 |
+
+      at toBe (src/services/__tests__/round-to-currency-precision.spec.ts:33:58)
+
+  ● roundToCurrencyPrecision › under de-DE › should round kwd to its currency precision
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1.235
+    Received: 1.23
+
+      31 |       ["kwd", 1.23456, 1.235],
+      32 |     ])("should round %s to its currency precision", (currency, amount, expected) => {
+    > 33 |       expect(roundToCurrencyPrecision(amount, currency)).toBe(expected)
+         |                                                          ^
+      34 |     })
+      35 |   })
+      36 |
+
+      at toBe (src/services/__tests__/round-to-currency-precision.spec.ts:33:58)
+
+  ● roundToCurrencyPrecision › under ja-JP › should round kwd to its currency precision
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1.235
+    Received: 1.23
+
+      31 |       ["kwd", 1.23456, 1.235],
+      32 |     ])("should round %s to its currency precision", (currency, amount, expected) => {
+    > 33 |       expect(roundToCurrencyPrecision(amount, currency)).toBe(expected)
+         |                                                          ^
+      34 |     })
+      35 |   })
+      36 |
+
+      at toBe (src/services/__tests__/round-to-currency-precision.spec.ts:33:58)
+
+  ● roundToCurrencyPrecision › under ar-EG › should round kwd to its currency precision
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1.235
+    Received: 1.23
+
+      31 |       ["kwd", 1.23456, 1.235],
+      32 |     ])("should round %s to its currency precision", (currency, amount, expected) => {
+    > 33 |       expect(roundToCurrencyPrecision(amount, currency)).toBe(expected)
+         |                                                          ^
+      34 |     })
+      35 |   })
+      36 |
+
+      at toBe (src/services/__tests__/round-to-currency-precision.spec.ts:33:58)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 13 passed, 17 total
+Snapshots:   0 total
+Time:        0.683 s, estimated 1 s
+Ran all test suites within paths "src/services/__tests__/round-to-currency-precision.spec.ts".
+Test results written to: ../../../../currency-controls-20261201/currency-regression.json
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

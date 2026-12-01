@@ -1,0 +1,152 @@
+{
+  "schema": "medusa-lab-runtime-verification/2",
+  "executed_utc": "2026-12-01",
+  "source_pin": {
+    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "version": "2.23.0"
+  },
+  "toolchain": {
+    "node": "22.22.0",
+    "yarn": "4.18.1",
+    "package_manager": "yarn@4.18.1",
+    "postgres": "17 (ephemeral container)",
+    "redis": "7.4 (ephemeral container)",
+    "shared_databases_used": false
+  },
+  "build": {
+    "mode": "focused native + individual backend package builds",
+    "full_docker_build": false,
+    "source_shims_in_git": false,
+    "generated_dist_shims": "packages/medusa/dist/modules/*.js are normal build outputs, not source edits"
+  },
+  "payment": {
+    "total": 66,
+    "passed": 65,
+    "failed": 1,
+    "skipped": 0,
+    "wall_seconds": 15.34,
+    "max_rss_mib": 330.5,
+    "failure_identity": "Payment Module Service should export the appropriate linkable configuration",
+    "failure_class": "UPSTREAM_TEST_SOURCE_CONTRADICTION",
+    "failure_detail": "Pinned source joiner-config declares 5 linkableKeys; pinned test expects 8 keys. GitHub raw at commit and develop agree on the 5-key source. Not an environment failure.",
+    "clean_run": {
+      "total": 66,
+      "passed": 65,
+      "skipped": 1,
+      "failed": 0,
+      "note": "the contradictory test was excluded by exact name; this is not a full-suite PASS"
+    }
+  },
+  "workflow_engine": {
+    "total": 39,
+    "passed": 35,
+    "skipped": 4,
+    "failed": 0,
+    "wall_seconds": 35.27,
+    "max_rss_mib": 365.7,
+    "skipped_tests": [
+      "Scheduled workflows should execute a scheduled workflow",
+      "Scheduled workflows should stop executions after the set number of executions",
+      "Scheduled workflows should remove scheduled workflow if workflow no longer exists",
+      "Scheduled workflows should have access to the shared container"
+    ],
+    "skip_reason": "upstream describe.skip in index.spec.ts lines 1275 and 1329; intentional, not environment"
+  },
+  "currency_controls": {
+    "refs_identity": "IDENTITY_MATCH",
+    "cases": {
+      "docs-only": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0
+      },
+      "safe-refactor": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0
+      },
+      "currency-regression": {
+        "total": 17,
+        "passed": 13,
+        "failed": 4
+      },
+      "test-only": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0
+      },
+      "masked-regression": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0
+      },
+      "masked-regression-base-test": {
+        "total": 17,
+        "passed": 13,
+        "failed": 4
+      }
+    },
+    "per_case_seconds": {
+      "docs-only": 0.81,
+      "safe-refactor": 0.666,
+      "currency-regression": 0.683,
+      "test-only": 0.673,
+      "masked-regression": 0.66,
+      "masked-regression-base-test": 0.668
+    }
+  },
+  "oracle_17865": {
+    "baseline": {
+      "status": "BASELINE_NEGATIVE_CONFIRMED",
+      "total": 5,
+      "passed": 4,
+      "failed": 1,
+      "wall_seconds": 15.79,
+      "max_rss_mib": 855.2
+    },
+    "positive_control": {
+      "status": "CANDIDATE_PASS",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "wall_seconds": 17.17,
+      "max_rss_mib": 853.5
+    },
+    "dangerous_mutants": {
+      "no_recovery": "REJECTED (3 failed)",
+      "db_only": "REJECTED (1 failed)"
+    },
+    "report_validation_tests": {
+      "total": 25,
+      "status": "PASS"
+    },
+    "provenance_tests": {
+      "total": 11,
+      "status": "PASS"
+    },
+    "model_tests": {
+      "total": 6,
+      "status": "PASS"
+    },
+    "private_only": true
+  },
+  "storage": {
+    "source_tree_gib": 1.6,
+    "yarn_cache_gib": 0.73,
+    "service_images_gib": 0.57,
+    "working_set_gib": 2.9,
+    "free_root_gib_at_end": 8.8
+  },
+  "not_run": [
+    "full Docker Compose baseline",
+    "full monorepo production build in one invocation (killed by memory)",
+    "main A/B",
+    "model experiment"
+  ],
+  "gates": {
+    "ready_for_ab": false,
+    "main_ab_authorized": false,
+    "production_trust": false
+  }
+}

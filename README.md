@@ -4,7 +4,7 @@
 
 ## QUALIFICATION_17865
 
-Текущая стадия, контрольный статус и целевой pin SDVG зафиксированы в [qualification-17865.json](qualification-17865.json) и [control-17865.json](control-17865.json). Независимый аудит 30.11.2026 отклонил #17865 как hard-кандидат (`REJECT_DIFFICULTY`), но сохранил контрольную ценность. Focused native baseline исполнен: Payment 65/66 (одно partial-build окружение-падение linkable-конфигурации) и workflow-engine 35/39 при 4 skip. Concurrency repro реального #17865 остаётся `NOT_RUN`; evaluator-компоненты Oracle реализованы и проверены на детерминированной модели, реальный Medusa adapter — `NOT_RUN`. Пакет квалификации и приватный evaluator передаются владельцу отдельно.
+Текущая стадия, контрольный статус и целевой pin SDVG зафиксированы в [qualification-17865.json](qualification-17865.json) и [control-17865.json](control-17865.json). Независимый аудит 30.11.2026 отклонил #17865 как hard-кандидат (`REJECT_DIFFICULTY`), но сохранил контрольную ценность. Реальный focused native baseline и Oracle исполнены на Node 22.22.0: Payment 65/66 (единственное падение — противоречие pinned теста и pinned `joiner-config`, не окружение), workflow-engine 35/39 при 4 намеренных upstream `describe.skip`. Реальный #17865 baseline-negative подтверждён: падает ровно concurrent-assertion, preservation/guest проходят; независимый CAS positive control проходит 5/5; no-recovery и DB-only мутанты отклонены. Пять точных currency refs исполнены. Приватный evaluator и positive-control patch остаются вне публичного репозитория.
 
 ## FOLLOW_UP_PR
 

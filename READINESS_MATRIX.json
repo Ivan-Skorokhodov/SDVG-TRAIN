@@ -1,6 +1,6 @@
 {
   "schema": "sdvg-medusa-readiness-matrix/2",
-  "utc": "2026-12-01T04:55:00Z",
+  "utc": "2026-12-01T10:00:00Z",
   "verdict": "REJECT_DIFFICULTY_FOR_HARD; CALIBRATION_CONTROL_PREPARED",
   "hard_candidate": false,
   "calibration_control": true,
@@ -39,14 +39,14 @@
     {
       "gate_id": "Q05",
       "name": "ORACLE_FEASIBLE",
-      "status": "PASS_MODEL_VALIDATED",
-      "reason": "Oracle components implemented; deterministic model discrimination 6/6 PASS. Real Medusa adapter NOT_RUN."
+      "status": "PASS",
+      "reason": "Real Medusa baseline-negative, positive control and dangerous mutants executed."
     },
     {
       "gate_id": "Q06",
       "name": "ENV_FEASIBLE",
-      "status": "PASS_FOCUSED_NATIVE_ALT_PATH",
-      "reason": "Payment 65/66 and workflow-engine 35/39 executed under /tmp with ephemeral PG/Redis; /home remains too small; Docker baseline not run."
+      "status": "PASS",
+      "reason": "Node 22.22.0, focused native build, ephemeral PG/Redis, 2.9 GiB working set."
     },
     {
       "gate_id": "Q07",
@@ -99,8 +99,8 @@
     {
       "gate_id": "H05",
       "name": "DISCRIMINATIVE_ORACLE_POSSIBLE",
-      "status": "PASS_MODEL_VALIDATED",
-      "reason": "Model distinguishes baseline, CAS/lock, db-only, provider-only and no-recovery; real adapter not run."
+      "status": "PASS",
+      "reason": "Oracle distinguishes baseline, CAS positive control, no-recovery and DB-only mutants."
     },
     {
       "gate_id": "H06",

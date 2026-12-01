@@ -47,6 +47,18 @@ def main():
     if ctrl["stage"] != "CALIBRATION_CONTROL":
         errors.append("control stage mismatch")
 
+    cases = read("sdvg/cases.json")
+    sdvg_pin = cases.get("sdvg_pin", {})
+    if cases.get("sdvg_commit") != sdvg_pin.get("historical_scenario_commit"):
+        errors.append("cases historical SDVG pin mismatch")
+    if qual.get("sdvg_target_commit") != sdvg_pin.get("experimental_target_commit"):
+        errors.append("qualification SDVG target mismatch")
+    historical_pin = read("historical/SOURCE_PIN_542caefc.json")
+    if historical_pin["commit"] != pins["historical"]["commit"]:
+        errors.append("historical source pin commit mismatch")
+    if historical_pin["tree"] != pins["historical"].get("tree", historical_pin["tree"]):
+        errors.append("historical source pin tree mismatch")
+
     refs = read("sdvg/refs.json")
     if (refs["base"]["commit"], refs["base"]["tree"]) != (current["commit"], current["tree"]):
         errors.append("sdvg base != current pin")
