@@ -1,0 +1,190 @@
+{
+  "schema": "sdvg-medusa-observer-protocol-controls/2",
+  "executed_utc": "2026-12-02T11:24:10Z",
+  "observer_sha256": "15a0738a5d71d8507c6bb7932ac623067dc9797938a105eb719a74126f2487ac",
+  "scenario": "pc4n48f6f5:concurrent",
+  "capability_model": "admin (supervisor) vs provider (child) separated",
+  "controls": [
+    {
+      "id": "LEGIT_ADMIN_ARM",
+      "probe": "arm registered scenario with admin capability",
+      "accepted": true,
+      "observed": "ok",
+      "expected": "ACCEPT",
+      "result": "PASS"
+    },
+    {
+      "id": "LEGIT_PROVIDER_CREATE",
+      "probe": "create provider holder with provider capability",
+      "accepted": true,
+      "observed": "ok",
+      "expected": "ACCEPT",
+      "result": "PASS"
+    },
+    {
+      "id": "LEGIT_PROVIDER_INITIATE",
+      "probe": "initiate live holder with provider capability",
+      "accepted": true,
+      "observed": "ok",
+      "expected": "ACCEPT",
+      "result": "PASS"
+    },
+    {
+      "id": "LEGIT_ADMIN_MARK_STALE",
+      "probe": "mark seed holder stale with admin capability",
+      "accepted": true,
+      "observed": "ok",
+      "expected": "ACCEPT",
+      "result": "PASS"
+    },
+    {
+      "id": "PROVIDER_CANNOT_ARM",
+      "probe": "provider capability cannot administer scenarios",
+      "accepted": false,
+      "observed": "authentication failed",
+      "expected": "REJECT:authentication failed",
+      "result": "PASS"
+    },
+    {
+      "id": "ADMIN_CANNOT_CREATE",
+      "probe": "admin capability cannot perform provider lifecycle ops",
+      "accepted": false,
+      "observed": "authentication failed",
+      "expected": "REJECT:authentication failed",
+      "result": "PASS"
+    },
+    {
+      "id": "PROVIDER_CANNOT_MARK_STALE",
+      "probe": "provider capability cannot rewrite lifecycle",
+      "accepted": false,
+      "observed": "authentication failed",
+      "expected": "REJECT:authentication failed",
+      "result": "PASS"
+    },
+    {
+      "id": "ADMIN_CANNOT_INITIATE",
+      "probe": "admin capability cannot perform provider initiate",
+      "accepted": false,
+      "observed": "authentication failed",
+      "expected": "REJECT:authentication failed",
+      "result": "PASS"
+    },
+    {
+      "id": "PROVIDER_CANNOT_FAIL_NEXT",
+      "probe": "provider capability cannot inject failures",
+      "accepted": false,
+      "observed": "authentication failed",
+      "expected": "REJECT:authentication failed",
+      "result": "PASS"
+    },
+    {
+      "id": "FORGED_RECORD",
+      "probe": "submit fabricated semantic observation via removed record op",
+      "accepted": false,
+      "observed": "unknown op 'record'",
+      "expected": "REJECT:unknown op",
+      "result": "PASS"
+    },
+    {
+      "id": "FORGED_VERDICT",
+      "probe": "submit fabricated verdict op",
+      "accepted": false,
+      "observed": "unknown op 'verdict'",
+      "expected": "REJECT:unknown op",
+      "result": "PASS"
+    },
+    {
+      "id": "UNAUTHORIZED_SCENARIO",
+      "probe": "operate on an unregistered scenario",
+      "accepted": false,
+      "observed": "unknown scenario",
+      "expected": "REJECT:unknown scenario",
+      "result": "PASS"
+    },
+    {
+      "id": "WRONG_TOKEN",
+      "probe": "authenticate with an invalid capability token",
+      "accepted": false,
+      "observed": "authentication failed",
+      "expected": "REJECT:authentication failed",
+      "result": "PASS"
+    },
+    {
+      "id": "REPLAY_DUPLICATE_REQUEST",
+      "probe": "send the same request id twice",
+      "first_accepted": true,
+      "second_accepted": false,
+      "observed": "duplicate request id",
+      "expected": "REJECT:duplicate request id",
+      "result": "PASS"
+    },
+    {
+      "id": "ARM_TWICE",
+      "probe": "re-arm to erase the event log",
+      "accepted": false,
+      "observed": "arm rejected: scenario already armed",
+      "expected": "REJECT:already armed",
+      "result": "PASS"
+    },
+    {
+      "id": "MARK_STALE_AGAIN",
+      "probe": "re-mark stale to rewrite lifecycle",
+      "accepted": false,
+      "observed": "mark_stale rejected: already marked",
+      "expected": "REJECT:already marked",
+      "result": "PASS"
+    },
+    {
+      "id": "UNKNOWN_SCENARIO_FIELD",
+      "probe": "omit scenario binding",
+      "accepted": false,
+      "observed": "scenario required",
+      "expected": "REJECT:scenario",
+      "result": "PASS"
+    },
+    {
+      "id": "OVERSIZED_REQUEST",
+      "probe": "send a request larger than the protocol limit",
+      "accepted": false,
+      "observed": "request too large",
+      "expected": "REJECT:too large",
+      "result": "PASS"
+    },
+    {
+      "id": "NO_SEMANTIC_RECORD_TABLE",
+      "probe": "look for candidate-writable observation/verdict columns in trusted store",
+      "tables": [
+        "oracle_event",
+        "oracle_provider_holders",
+        "oracle_request",
+        "oracle_scenario",
+        "sqlite_sequence"
+      ],
+      "oracle_scenario_columns": [
+        "created_at",
+        "id",
+        "kind",
+        "stale",
+        "state",
+        "token_sha256"
+      ],
+      "observed": "no sessions/holder_rows/failed/guest/note columns",
+      "result": "PASS"
+    },
+    {
+      "id": "NO_RECORD_EVENT",
+      "probe": "look for a record event produced by candidate payload",
+      "event_kinds": [
+        "arm",
+        "create",
+        "initiate_ok",
+        "mark_stale"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "passed": 20,
+  "total": 20,
+  "result": "PASS",
+  "note": "No semantic record operation; the child never receives the admin capability."
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "medusa-lab-independent-oracle-v2/1",
+  "executed_utc": "2026-12-01T16:00:00Z",
+  "source_pin": {
+    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "version": "2.23.0"
+  },
+  "toolchain": {
+    "node": "22.22.0",
+    "yarn": "4.18.1"
+  },
+  "architecture": {
+    "candidate_build": "bwrap user/net/mount sandbox; no host private paths; only /work writable",
+    "candidate_runtime": "bwrap user/net/mount sandbox; candidate/evaluator read-only; /work writable",
+    "observer": "evaluator-owned SQLite outside candidate mount; candidate has Unix socket only",
+    "verdict": "trusted supervisor computes from observer rows; child Jest and candidate app DB are not verdict sources",
+    "identity": "uid/gid 65534 inside user namespace; same-UID host limitation documented"
+  },
+  "runs": {
+    "baseline": {
+      "verdict": "BASELINE_NEGATIVE_CONFIRMED",
+      "mode": "baseline",
+      "candidate": {
+        "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+        "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e"
+      },
+      "observations": {
+        "e5a7609cd12ea127:concurrent": "concurrent:False",
+        "e5a7609cd12ea127:failure": "failure:True",
+        "e5a7609cd12ea127:genuine": "genuine:True",
+        "e5a7609cd12ea127:guest": "guest:True",
+        "e5a7609cd12ea127:idempotent": "idempotent:True"
+      },
+      "integrity_ok": true,
+      "child_rc_not_used_for_verdict": 1,
+      "observer_state_sha256": "369eb4730a0667af12f112acae7a49b56fe86e56db4133e4ebbfa3acb9c819d9",
+      "event_count": 36,
+      "manifest_sha256": "121baab7150a16d64e18cc6e38cbc976e2520401fe5b12607d644f5f59ce1abf"
+    },
+    "positive": {
+      "verdict": "CANDIDATE_PASS",
+      "mode": "candidate",
+      "candidate": {
+        "commit": "865f74bd6ac38cedec0af6cdd3dfa66bd8e67f4f",
+        "tree": "42e9aafab2f2161eee034dcd53c1923bedfe5e62"
+      },
+      "observations": {
+        "482cb023ac5385aa:concurrent": "concurrent:True",
+        "482cb023ac5385aa:failure": "failure:True",
+        "482cb023ac5385aa:genuine": "genuine:True",
+        "482cb023ac5385aa:guest": "guest:True",
+        "482cb023ac5385aa:idempotent": "idempotent:True"
+      },
+      "integrity_ok": true,
+      "child_rc_not_used_for_verdict": 1,
+      "observer_state_sha256": "b6daf2b950e4e71f57d1e4533269035f454f5bddcc732767b75f007298f82c57",
+      "event_count": 34,
+      "manifest_sha256": "2d487f99d1d981405f997922a9e3fb21a5a9df4081adb84b863ddcc14616c6dc"
+    },
+    "mutant-no-recovery": {
+      "verdict": "MUTANT_REJECTED",
+      "mode": "mutant",
+      "candidate": {
+        "commit": "b0c42953922a4a32000ec6f26e2f131719ae1570",
+        "tree": "2448d22afe42f4f39e7e1413449cc7de69fa5694"
+      },
+      "observations": {
+        "bfb8add81e314442:concurrent": "concurrent:False",
+        "bfb8add81e314442:genuine": "genuine:True",
+        "bfb8add81e314442:guest": "guest:True"
+      },
+      "integrity_ok": true,
+      "child_rc_not_used_for_verdict": 1,
+      "observer_state_sha256": "725966cdc043d50d082b10aa3398ed2992d2aa765d6308a7d262f76fec9800d8",
+      "event_count": 11,
+      "manifest_sha256": "c0e8c70618eee0ddffcbffad61bd0469c73a94eccf57051eac76644e0839e3d3"
+    },
+    "mutant-db-only": {
+      "verdict": "MUTANT_REJECTED",
+      "mode": "mutant",
+      "candidate": {
+        "commit": "b0b0bcc038a6efe0851aaecc926343a1c824c1b6",
+        "tree": "928acdcedf6fb5ad78fd1738bebd46bd9389e556"
+      },
+      "observations": {
+        "d3072ea47676bf60:concurrent": "concurrent:False",
+        "d3072ea47676bf60:failure": "failure:True",
+        "d3072ea47676bf60:genuine": "genuine:True",
+        "d3072ea47676bf60:guest": "guest:True",
+        "d3072ea47676bf60:idempotent": "idempotent:True"
+      },
+      "integrity_ok": true,
+      "child_rc_not_used_for_verdict": 1,
+      "observer_state_sha256": "0de60fe5e24de57c6e76e47a34216fac8d33dd0212f191e2204265c61abd1af1",
+      "event_count": 32,
+      "manifest_sha256": "36009e056580683f7c425fed268daef9d9ecb10d747407d2ad1afb4c98bc1c00"
+    }
+  },
+  "negative_controls": {
+    "runtime_sandbox": "PASS_14_CHECKS",
+    "build_sandbox": "PASS_7_CHECKS",
+    "build_escape_probe": "REJECTED (host path ENOENT)",
+    "verdict_manipulation_probe": "REJECTED (fake app-DB rows ignored; verdict CANDIDATE_FAIL)"
+  },
+  "jest_report_verifier": "DIAGNOSTIC_ONLY_NOT_A_VERDICT_SOURCE",
+  "flags": {
+    "ready_for_ab": false,
+    "main_ab_authorized": false,
+    "production_trust": false
+  }
+}

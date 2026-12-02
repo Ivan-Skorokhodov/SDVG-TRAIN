@@ -1,4 +1,5 @@
 /source/
+/source-meta/
 /runs/
 __pycache__/
 *.pyc

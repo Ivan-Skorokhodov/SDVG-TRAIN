@@ -1,0 +1,97 @@
+{
+  "schema": "sdvg-medusa-isolation-evidence/9",
+  "generated_utc": "2026-12-02T12:05:00Z",
+  "process_separation": {
+    "implemented": true,
+    "candidate_process_probe": {
+      "ok": true,
+      "observer_socket_present": false,
+      "observer_state_present": false,
+      "evaluator_supervisor_present": false,
+      "evaluator_wrapper_present": false,
+      "app_host_present": true,
+      "admin_capability_env": null,
+      "legacy_capabilities_env": null,
+      "provider_capability_env": null,
+      "provider_relay_present": true,
+      "app_control_present": true
+    },
+    "process_separation": {
+      "app_process": "separate bwrap process",
+      "app_has_observer_socket": false,
+      "app_has_admin_capability": false,
+      "app_has_provider_capability": false,
+      "app_has_db_role": "least-privilege owner of ephemeral app DB",
+      "evaluator_db_role": "separate SELECT-only role",
+      "relay": "command_id-scoped provider operations"
+    }
+  },
+  "app_runtime": {
+    "path": "/app",
+    "narrow_mount": true,
+    "contains_supervisor": false,
+    "contains_observer": false,
+    "contains_wrapper": false,
+    "contains": [
+      "oracle-v5/app-host.js",
+      "oracle-v5/config",
+      "oracle-v5/provider",
+      "oracle-v5/preload.js",
+      "jest.config.js",
+      "node_modules (ro)"
+    ]
+  },
+  "build_sandbox": {
+    "bwrap": true,
+    "unshare_net": true,
+    "cap_drop_all": true,
+    "source_read_only": true,
+    "node_modules_read_only": true,
+    "only_out_writable": true,
+    "controller_tsconfig": true,
+    "candidate_tsconfig_ignored": true,
+    "fsmonitor_disabled": true
+  },
+  "postgres": {
+    "model": "per-run container",
+    "network": "none",
+    "auth": "scram-sha-256",
+    "app_role": "least-privilege owner of ephemeral DB",
+    "eval_role": "SELECT-only, password supervisor-only",
+    "postgres_superuser_password": "random per run, supervisor-only",
+    "public_connect_postgres_revoked": true,
+    "copy_to_program": "denied",
+    "db_control": "8/8 PASS"
+  },
+  "host_identity": {
+    "status": "BLOCKED_EXTERNAL",
+    "verified": false,
+    "current": "same host uid 1000; user namespace uid 65534 maps to 1000",
+    "missing": "setuid newuidmap/newgidmap or dedicated user; passwordless sudo absent",
+    "exact_owner_commands": [
+      "sudo apt-get update && sudo apt-get install -y uidmap",
+      "sudo useradd -m -s /bin/bash sdvg-candidate",
+      "sudo install -d -o sdvg-candidate -g sdvg-candidate /work",
+      "ORACLE_CANDIDATE_WRAPPER='[\"sudo\",\"-u\",\"sdvg-candidate\",\"--\"]' python3 run_independent_v5.py --mode candidate --candidate-package <pkg> --out <out>"
+    ]
+  },
+  "controls": {
+    "db_isolation": "8/8 PASS",
+    "build_escape": "6/6 PASS",
+    "direct_package": "2/2 PASS",
+    "v5_mount": "9/9 PASS",
+    "isolation": "21/21 PASS",
+    "symlink_escape": "8/8 PASS"
+  },
+  "resource_limits": {
+    "cgroup_memory_max": "12G",
+    "as_limit_gib": 32,
+    "node_heap_mb": 4096,
+    "peak_cgroup_memory_mib": 392.6
+  },
+  "flags": {
+    "READY_FOR_AB": false,
+    "MAIN_AB_AUTHORIZED": false,
+    "PRODUCTION_TRUST": false
+  }
+}

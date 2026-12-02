@@ -40,7 +40,7 @@ PY
 printf 'commit=%s\ntree=%s\n' "${pins[0]}" "${pins[1]}" > "$out/sdvg-pin.txt"
 git rev-parse HEAD > "$out/lab-head.txt"
 git status --porcelain --untracked-files=all > "$out/lab-status.txt"
-sha256sum qualification-17865.json scripts/run-pinned-review scripts/run-sdvg-review scripts/prepare-sdvg sdvg/cases.json sdvg/refs.json > "$out/lab-inputs.sha256"
+sha256sum qualification-17865.json control-17865.json SOURCE_PINS.json READINESS_MATRIX.json scripts/run-pinned-review scripts/run-sdvg-review scripts/prepare-sdvg scripts/prepare-sdvg-refs sdvg/cases.json sdvg/refs.json sdvg/patches.sha256 historical/refs-542caefc.json historical/patches-542caefc.sha256 > "$out/lab-inputs.sha256"
 mkdir "$out/core" "$out/dist"
 git -C "$core" archive HEAD | tar -xf - -C "$out/core"
 export UV_OFFLINE=1 UV_NO_PROGRESS=1
@@ -67,8 +67,8 @@ assert p['data']['version']==importlib.metadata.version('sdvg')=='0.7.1'
 assert Path(importlib.util.find_spec('sdvg.cli').origin).resolve().is_relative_to(Path(sys.prefix).resolve())
 PY
 cd "$lab"
-# Existing controls remain historically pinned; this wrapper is a separate replay on current main.
-# Retain its own per-case commands and result manifest.
+# Controls use the current MIT-compatible control pin in sdvg/refs.json; the historical
+# 542caefc set is preserved under historical/. Retain per-case commands and result manifests.
 set +e
 "$python" -I "$lab/scripts/run-sdvg-review" > "$out/review.stdout" 2> "$out/review.stderr"
 status=$?

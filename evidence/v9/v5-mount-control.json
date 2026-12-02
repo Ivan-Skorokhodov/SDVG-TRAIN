@@ -1,0 +1,65 @@
+{
+  "schema": "sdvg-medusa-v5-mount-control/1",
+  "executed_utc": "2026-12-02T11:52:34Z",
+  "app_runtime": "/tmp/opencode/v5-mount-control-fkaobhdz/run/app-runtime",
+  "mount_model": "exact prepare_app_runtime + app_mount_args from run_independent_v5.py",
+  "cases": [
+    {
+      "id": "NO_SUPERVISOR_SOURCE",
+      "rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "NO_OBSERVER_SOURCE",
+      "rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "NO_WRAPPER_SOURCE",
+      "rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "NO_BUILD_SOURCE",
+      "rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "NO_OBSERVER_SOCKET",
+      "rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "NO_OBSERVER_STATE",
+      "rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "APP_NODE_MODULES_PRESENT",
+      "rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "APP_HOST_PRESENT",
+      "rc": 0,
+      "observed": "",
+      "result": "PASS"
+    },
+    {
+      "id": "INNER_UID_65534",
+      "rc": 0,
+      "observed": "65534",
+      "result": "PASS"
+    }
+  ],
+  "passed": 9,
+  "total": 9,
+  "result": "PASS"
+}

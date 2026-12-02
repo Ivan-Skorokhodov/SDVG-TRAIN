@@ -1,0 +1,25 @@
+{
+  "schema": "medusa-lab-provenance/1",
+  "source_pin": {
+    "medusa_commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "medusa_tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "medusa_version": "2.23.0"
+  },
+  "historical_pin": {
+    "medusa_commit": "542caefc231959d2f98fefcea4291521b9aef94a",
+    "medusa_tree": "070638fa47bd80671ab2f50d575387a021edd38f",
+    "medusa_version": "2.22.7"
+  },
+  "sdvg": {
+    "historical_scenario_commit": "24ec3e3268c7e36ae56fc654538501ce1c95d178",
+    "experimental_target_commit": "81f32bc881fb202eccca82f9182756c19006e79c",
+    "experimental_target_tree": "a9851c9ad7b254d4e6deb0fa204f8f7bae172726"
+  },
+  "lab_head_at_oracle_execution": "4dda1702934dace7e6a8bb867fbd96cf149f5d4a",
+  "evaluator_manifest_sha256": "cc06545544767b877fa5e53671bcad60d9c38ef9a2ec59e9c21d4fa00771fad7",
+  "toolchain": {
+    "node": "22.22.0",
+    "yarn": "4.18.1"
+  },
+  "note": "The evaluator manifest is content-addressed; the final auditor handoff records the immutable PR head and package SHAs."
+}

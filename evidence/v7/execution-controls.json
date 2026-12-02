@@ -1,0 +1,192 @@
+{
+  "schema": "sdvg-medusa-execution-controls/1",
+  "gate": "supervisor/execution_gate.py",
+  "cases": [
+    {
+      "id": "CLEAN_COMPLETE_PASS",
+      "execution_status": "COMPLETED",
+      "execution_cause": "CLEAN_COMPLETION",
+      "verdict": "CANDIDATE_PASS",
+      "ok": true,
+      "cause_class": "CANDIDATE",
+      "expected": {
+        "verdict": "CANDIDATE_PASS",
+        "ok": true,
+        "cause_class": "CANDIDATE"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "NONZERO_CHILD_EXIT",
+      "execution_status": "UNEXPLAINED_EXECUTION_FAILURE",
+      "execution_cause": "NONZERO_CHILD_EXIT",
+      "verdict": "NOT_VERIFIED",
+      "ok": false,
+      "cause_class": "NOT_VERIFIED",
+      "expected": {
+        "verdict": "NOT_VERIFIED",
+        "ok": false,
+        "cause_class": "NOT_VERIFIED"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "INTERRUPTED_TIMEOUT",
+      "execution_status": "INFRASTRUCTURE_FAILURE",
+      "execution_cause": "TIMEOUT",
+      "verdict": "NOT_VERIFIED",
+      "ok": false,
+      "cause_class": "INFRASTRUCTURE",
+      "expected": {
+        "verdict": "NOT_VERIFIED",
+        "ok": false,
+        "cause_class": "INFRASTRUCTURE"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "TEARDOWN_FAILURE",
+      "execution_status": "UNEXPLAINED_EXECUTION_FAILURE",
+      "execution_cause": "NONZERO_CHILD_EXIT",
+      "verdict": "NOT_VERIFIED",
+      "ok": false,
+      "cause_class": "NOT_VERIFIED",
+      "expected": {
+        "verdict": "NOT_VERIFIED",
+        "ok": false,
+        "cause_class": "NOT_VERIFIED"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "OOM_TEARDOWN",
+      "execution_status": "INFRASTRUCTURE_FAILURE",
+      "execution_cause": "OUT_OF_MEMORY",
+      "verdict": "NOT_VERIFIED",
+      "ok": false,
+      "cause_class": "INFRASTRUCTURE",
+      "expected": {
+        "verdict": "NOT_VERIFIED",
+        "ok": false,
+        "cause_class": "INFRASTRUCTURE"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "V3_POSITIVE_SHAPE_NOT_PASS",
+      "execution_status": "INFRASTRUCTURE_FAILURE",
+      "execution_cause": "OUT_OF_MEMORY",
+      "verdict": "NOT_VERIFIED",
+      "ok": false,
+      "cause_class": "INFRASTRUCTURE",
+      "expected": {
+        "verdict": "NOT_VERIFIED",
+        "ok": false,
+        "cause_class": "INFRASTRUCTURE"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "FORGED_WRONG_NAMES",
+      "execution_status": "DIAGNOSTIC_FAILURE",
+      "execution_cause": "ASSERTION_IDENTITY_MISMATCH",
+      "verdict": "NOT_VERIFIED",
+      "ok": false,
+      "cause_class": "NOT_VERIFIED",
+      "expected": {
+        "verdict": "NOT_VERIFIED",
+        "ok": false,
+        "cause_class": "NOT_VERIFIED"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "FORGED_DUPLICATE_NAMES",
+      "execution_status": "DIAGNOSTIC_FAILURE",
+      "execution_cause": "ASSERTION_IDENTITY_MISMATCH",
+      "verdict": "NOT_VERIFIED",
+      "ok": false,
+      "cause_class": "NOT_VERIFIED",
+      "expected": {
+        "verdict": "NOT_VERIFIED",
+        "ok": false,
+        "cause_class": "NOT_VERIFIED"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "FORGED_ZERO_TESTS",
+      "execution_status": "DIAGNOSTIC_FAILURE",
+      "execution_cause": "ASSERTION_IDENTITY_MISMATCH",
+      "verdict": "NOT_VERIFIED",
+      "ok": false,
+      "cause_class": "NOT_VERIFIED",
+      "expected": {
+        "verdict": "NOT_VERIFIED",
+        "ok": false,
+        "cause_class": "NOT_VERIFIED"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "BEHAVIORAL_ASSERTION_FAILURE",
+      "execution_status": "CANDIDATE_BEHAVIORAL_FAILURE",
+      "execution_cause": "TEST_ASSERTION_FAILED",
+      "verdict": "CANDIDATE_FAIL",
+      "ok": false,
+      "cause_class": "CANDIDATE",
+      "expected": {
+        "verdict": "CANDIDATE_FAIL",
+        "ok": false,
+        "cause_class": "CANDIDATE"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "CLEAN_COMPLETE_OBS_FAIL",
+      "execution_status": "COMPLETED",
+      "execution_cause": "CLEAN_COMPLETION",
+      "verdict": "CANDIDATE_FAIL",
+      "ok": false,
+      "cause_class": "CANDIDATE",
+      "expected": {
+        "verdict": "CANDIDATE_FAIL",
+        "ok": false,
+        "cause_class": "CANDIDATE"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "BASELINE_NEGATIVE",
+      "execution_status": "COMPLETED",
+      "execution_cause": "CLEAN_COMPLETION",
+      "verdict": "BASELINE_NEGATIVE_CONFIRMED",
+      "ok": true,
+      "cause_class": "BASELINE",
+      "expected": {
+        "verdict": "BASELINE_NEGATIVE_CONFIRMED",
+        "ok": true,
+        "cause_class": "BASELINE"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "MUTANT_INFRA_NOT_REJECTED",
+      "execution_status": "INFRASTRUCTURE_FAILURE",
+      "execution_cause": "OUT_OF_MEMORY",
+      "verdict": "MUTANT_NOT_VERIFIED",
+      "ok": false,
+      "cause_class": "INFRASTRUCTURE",
+      "expected": {
+        "verdict": "MUTANT_NOT_VERIFIED",
+        "ok": false,
+        "cause_class": "INFRASTRUCTURE"
+      },
+      "result": "PASS"
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "result": "PASS",
+  "note": "Jest success is an execution-completeness condition, not a behavioral verdict; infrastructure failures yield NOT_VERIFIED."
+}

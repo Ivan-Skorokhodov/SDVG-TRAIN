@@ -1,0 +1,5 @@
+utc=2026-11-30T21:34:23Z
+command=./scripts/source fetch
+result=FAILED
+error=Could not resolve host: github.com
+note=DNS/network transient; pin already verified via local partial clone and GitHub raw; no source checkout created

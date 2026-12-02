@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Static consistency checks for the Medusa source re-pin.
+
+Does not need a source checkout. Verifies that source.env, SOURCE_PINS.json,
+qualification-17865.json, control-17865.json, sdvg/refs.json and the historical
+manifest agree. This is an integrity guard, not a runtime or license approval.
+"""
+import json
+from pathlib import Path
+import sys
+
+lab = Path(__file__).resolve().parent.parent
+
+
+def read(name):
+    return json.loads((lab / name).read_text(encoding="utf-8"))
+
+
+def env():
+    out = {}
+    for line in (lab / "source.env").read_text(encoding="utf-8").splitlines():
+        if "=" in line and not line.startswith("#"):
+            k, v = line.split("=", 1)
+            out[k] = v
+    return out
+
+
+def main():
+    errors = []
+    e = env()
+    pins = read("SOURCE_PINS.json")
+    current = pins["current_control"]
+    if e.get("MEDUSA_COMMIT") != current["commit"]:
+        errors.append("source.env commit != SOURCE_PINS current")
+    if e.get("MEDUSA_TREE") != current["tree"]:
+        errors.append("source.env tree != SOURCE_PINS current")
+
+    qual = read("qualification-17865.json")
+    if (qual["upstream_commit"], qual["upstream_tree"]) != (current["commit"], current["tree"]):
+        errors.append("qualification pin != SOURCE_PINS current")
+    if qual["historical_qualification_pin"]["commit"] != pins["historical"]["commit"]:
+        errors.append("qualification historical pin mismatch")
+
+    ctrl = read("control-17865.json")
+    if (ctrl["source"]["commit"], ctrl["source"]["tree"]) != (current["commit"], current["tree"]):
+        errors.append("control pin != SOURCE_PINS current")
+    if ctrl["stage"] != "CALIBRATION_CONTROL":
+        errors.append("control stage mismatch")
+
+    cases = read("sdvg/cases.json")
+    sdvg_pin = cases.get("sdvg_pin", {})
+    if cases.get("sdvg_commit") != sdvg_pin.get("historical_scenario_commit"):
+        errors.append("cases historical SDVG pin mismatch")
+    if qual.get("sdvg_target_commit") != sdvg_pin.get("experimental_target_commit"):
+        errors.append("qualification SDVG target mismatch")
+    historical_pin = read("historical/SOURCE_PIN_542caefc.json")
+    if historical_pin["commit"] != pins["historical"]["commit"]:
+        errors.append("historical source pin commit mismatch")
+    if historical_pin["tree"] != pins["historical"].get("tree", historical_pin["tree"]):
+        errors.append("historical source pin tree mismatch")
+
+    refs = read("sdvg/refs.json")
+    if (refs["base"]["commit"], refs["base"]["tree"]) != (current["commit"], current["tree"]):
+        errors.append("sdvg base != current pin")
+    hist = read("historical/refs-542caefc.json")
+    if hist["base"]["commit"] != pins["historical"]["commit"]:
+        errors.append("historical refs base mismatch")
+    if refs["base"]["commit"] == hist["base"]["commit"]:
+        errors.append("historical and current base are not distinct")
+
+    for p in ("sdvg/patches.sha256", "historical/patches-542caefc.sha256",
+              "CONTROL_TASK_17865/CANDIDATE_TASK_EN.md",
+              "CONTROL_TASK_17865/README_RU.md"):
+        if not (lab / p).is_file():
+            errors.append(f"missing {p}")
+
+    # Evaluator-private material must not return to the public tree. These are
+    # markers, not a substitute for the full audit in PR3_REMEDIATION_REPORT.md.
+    forbidden = (
+        "PRIVATE_EVALUATION_PLAN",
+        "replaceAccountHolder",
+        "account-holder-not-found",
+        "bug_closure_blobs",
+    )
+    self_referential = {
+        Path("scripts/check-repin"),
+        Path("tests/test_public_confidentiality.py"),
+    }
+    for path in lab.rglob("*"):
+        if not path.is_file() or ".git" in path.parts:
+            continue
+        if path.relative_to(lab) in self_referential:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        for marker in forbidden:
+            if marker in text:
+                errors.append(f"private marker {marker!r} in {path.relative_to(lab)}")
+    if (lab / "CONTROL_TASK_17865/PRIVATE_EVALUATION_PLAN_RU.md").exists():
+        errors.append("private evaluation plan is still tracked in the public tree")
+
+    result = {"status": "PASS" if not errors else "FAIL",
+              "public_confidentiality": "PASS" if not any(
+                  "private marker" in e or "private evaluation plan" in e
+                  for e in errors) else "FAIL",
+              "current": {"commit": current["commit"], "tree": current["tree"]},
+              "historical": {"commit": pins["historical"]["commit"]},
+              "refs_base": refs["base"], "errors": errors}
+    print(json.dumps(result, indent=2))
+    return 0 if not errors else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

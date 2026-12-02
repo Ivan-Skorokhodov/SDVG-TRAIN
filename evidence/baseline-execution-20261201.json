@@ -1,0 +1,83 @@
+{
+  "schema": "medusa-lab-baseline-execution/1",
+  "executed_utc": "2026-12-01",
+  "source_pin": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+  "environment": {
+    "node": "22.19.0",
+    "yarn": "4.18.1 via corepack",
+    "postgres": "postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7 (ephemeral, 127.0.0.1:55432)",
+    "redis": "redis:7.4-bookworm@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738 (ephemeral, 127.0.0.1:6379)",
+    "shared_databases_used": false
+  },
+  "build": {
+    "command": "yarn turbo run build --filter=@medusajs/payment... --filter=@medusajs/workflow-engine-redis...",
+    "wall_seconds": 28.3,
+    "packages": 14,
+    "status": "PASS",
+    "local_dist_shims": [
+      "packages/medusa/dist/modules/payment.js",
+      "packages/medusa/dist/modules/link-modules.js"
+    ],
+    "note": "Shims are local build artifacts for partial-build test resolution, not upstream source edits."
+  },
+  "suites": [
+    {
+      "suite": "packages/modules/payment/integration-tests/__tests__/services/payment-module/index.spec.ts",
+      "total": 66,
+      "passed": 65,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 14.7,
+      "max_rss_mib": 400.9,
+      "cpu_percent": 82,
+      "failure": "should export the appropriate linkable configuration: expected 8 linkable keys, received 5 under the partial build; not a product assertion failure in the tested logic",
+      "status": "EXECUTED_WITH_ENVIRONMENT_FAILURE"
+    },
+    {
+      "suite": "packages/modules/workflow-engine-redis/integration-tests/__tests__/retry-interval.spec.ts",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 7.3,
+      "status": "PASS"
+    },
+    {
+      "suite": "workflow-engine-redis index+race+retry",
+      "total": 39,
+      "passed": 35,
+      "failed": 0,
+      "skipped": 4,
+      "duration_seconds": 35.9,
+      "status": "PASS_WITH_SKIPS"
+    },
+    {
+      "suite": "packages/modules/payment/src/services/__tests__/round-to-currency-precision.spec.ts (base)",
+      "total": 17,
+      "passed": 17,
+      "failed": 0,
+      "status": "PASS",
+      "identity": "17 tests: 4 locales x 4 currencies + malformed-currency case"
+    },
+    {
+      "suite": "reconstructed two-decimal currency regression (not the pinned ref identity)",
+      "total": 17,
+      "passed": 12,
+      "failed": 5,
+      "status": "DETECTED",
+      "note": "Equivalent reconstruction only; the five lab ref commits are not available locally, so the other four controls are NOT_RUN."
+    }
+  ],
+  "resource_totals": {
+    "working_tree_gib": 1.5,
+    "yarn_cache_gib": 0.73,
+    "postgres_image_mib": 434.4,
+    "redis_image_mib": 107.7,
+    "measured_fresh_working_set_gib": 2.8
+  },
+  "not_run": [
+    "the five pinned SDVG currency ref identities (docs-only, safe-refactor, currency-regression, test-only, masked-regression)",
+    "the #17865 concurrency Oracle against real Medusa",
+    "the full Docker-based lab baseline"
+  ]
+}

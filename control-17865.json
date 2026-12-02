@@ -1,0 +1,51 @@
+{
+  "schema": "sdvg-medusa-control-candidate/1",
+  "control_id": "MEDUSA-17865-CONTROL",
+  "stage": "CALIBRATION_CONTROL",
+  "classification": [
+    "CALIBRATION_CONTROL",
+    "ISSUE_DERIVED_ADAPTED_TASK"
+  ],
+  "hard_candidate": false,
+  "pristine": false,
+  "model_task_difficulty": "UNMEASURED",
+  "source": {
+    "repo": "https://github.com/medusajs/medusa",
+    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "version": "2.23.0",
+    "license_scope": "core packages MIT; Enterprise only packages/modules/rbac, packages/modules/providers/auth-oidc, packages/modules/audit"
+  },
+  "candidate_artifacts": {
+    "candidate_task": "CONTROL_TASK_17865/CANDIDATE_TASK_EN.md",
+    "readme": "CONTROL_TASK_17865/README_RU.md",
+    "private_evaluator": "EXTERNAL_PRIVATE_WORKSPACE_NOT_IN_THIS_REPOSITORY"
+  },
+  "status": {
+    "baseline_repro": "BASELINE_NEGATIVE_CONFIRMED_REAL_MEDUSA",
+    "oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V3",
+    "preservation_checks": "PASS_IN_BASELINE_AND_POSITIVE",
+    "negative_controls": "PASS_15_OBSERVER_PROTOCOL_21_ISOLATION",
+    "full_sdvg": "PARTIAL_VERIFIED_TS_ONBOARDING_AND_GRAPH_BOUNDARIES",
+    "ready_for_ab": false,
+    "main_ab_authorized": false,
+    "independent_oracle": "YES_V3",
+    "candidate_build_isolation": "PASS_SANDBOXED_NAMESPACE_CGROUP_NO_HOST_PRIVATE_PATHS",
+    "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED_NO_RECORD_OP",
+    "verdict_manipulation_control": "PASS_OBSERVER_AND_VERDICT_FORGERY_REJECTED",
+    "jest_report_verifier": "DIAGNOSTIC_ONLY",
+    "harness_tests": "PASS_34",
+    "obligations": "APPROVED_NOT_AWAITING_INITIAL_APPROVAL",
+    "scored_arm_authorization": "NOT_GRANTED"
+  },
+  "approvals_required": [
+    "scored arm authorization (not granted; obligations already approved)",
+    "owner decision on unrelated-customer concurrency if it is to become mandatory",
+    "separate host UID/host and host-level gateway allowlist for production isolation",
+    "new independent acceptance audit for current v3 revision, if required"
+  ],
+  "final_revision": {
+    "previous_known_head": "262fea83c6da3d068b7a2723b54ea916e160fa70",
+    "final_tag": "pr3-final-v3-20261201"
+  }
+}

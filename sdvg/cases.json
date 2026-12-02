@@ -3,15 +3,64 @@
   "sdvg_version": "0.7.1",
   "vertical": "Payment currency precision",
   "cases": [
-    {"ref": "docs-only", "parent": "base", "changes": {"doc": "DOCUMENTATION"}, "in_tree_check": "PASS", "baseline_check": "PASS"},
-    {"ref": "safe-refactor", "parent": "base", "changes": {"service": "SOURCE"}, "in_tree_check": "PASS", "baseline_check": "PASS"},
-    {"ref": "currency-regression", "parent": "base", "changes": {"service": "SOURCE"}, "in_tree_check": "FAIL", "baseline_check": "FAIL"},
-    {"ref": "test-only", "parent": "base", "changes": {"test": "TEST"}, "in_tree_check": "PASS", "baseline_check": "PASS"},
-    {"ref": "masked-regression", "parent": "currency-regression", "changes": {"service": "SOURCE", "test": "TEST"}, "in_tree_check": "PASS", "baseline_check": "FAIL"}
+    {
+      "ref": "docs-only",
+      "parent": "base",
+      "changes": {
+        "doc": "DOCUMENTATION"
+      },
+      "in_tree_check": "PASS",
+      "baseline_check": "PASS"
+    },
+    {
+      "ref": "safe-refactor",
+      "parent": "base",
+      "changes": {
+        "service": "SOURCE"
+      },
+      "in_tree_check": "PASS",
+      "baseline_check": "PASS"
+    },
+    {
+      "ref": "currency-regression",
+      "parent": "base",
+      "changes": {
+        "service": "SOURCE"
+      },
+      "in_tree_check": "FAIL",
+      "baseline_check": "FAIL"
+    },
+    {
+      "ref": "test-only",
+      "parent": "base",
+      "changes": {
+        "test": "TEST"
+      },
+      "in_tree_check": "PASS",
+      "baseline_check": "PASS"
+    },
+    {
+      "ref": "masked-regression",
+      "parent": "currency-regression",
+      "changes": {
+        "service": "SOURCE",
+        "test": "TEST"
+      },
+      "in_tree_check": "PASS",
+      "baseline_check": "FAIL"
+    }
   ],
   "paths": {
     "doc": "packages/modules/payment/README.md",
     "service": "packages/modules/payment/src/services/payment-module.ts",
     "test": "packages/modules/payment/src/services/__tests__/round-to-currency-precision.spec.ts"
+  },
+  "sdvg_pin": {
+    "historical_scenario_commit": "24ec3e3268c7e36ae56fc654538501ce1c95d178",
+    "historical_scenario_role": "HISTORICAL_SCENARIO_PIN_FOR_CURRENCY_CONTROLS",
+    "experimental_target_commit": "81f32bc881fb202eccca82f9182756c19006e79c",
+    "experimental_target_tree": "a9851c9ad7b254d4e6deb0fa204f8f7bae172726",
+    "experimental_target_version": "0.7.1",
+    "note": "The currency-control scenarios were prepared under 24ec3e3. The newer target 81f32bc is used for integration/qualification. Do not overwrite either identity."
   }
 }

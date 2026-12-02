@@ -1,0 +1,43 @@
+{
+  "base": {
+    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "changed_paths": []
+  },
+  "docs-only": {
+    "commit": "ea32dfd38ae24f98e6e7cfa13ab96bd4da511d0b",
+    "tree": "eafbc47a02431db8c29aab729e3dbde70ba1229b",
+    "changed_paths": [
+      "packages/modules/payment/README.md"
+    ]
+  },
+  "safe-refactor": {
+    "commit": "1b0de83eeaf573af6853a24560886dc7142ac6f5",
+    "tree": "d5e092b220afdb98d44db697dbb4edbbdc2cac80",
+    "changed_paths": [
+      "packages/modules/payment/src/services/payment-module.ts"
+    ]
+  },
+  "currency-regression": {
+    "commit": "8ec6a7b112195de12aac32a3a4047b070c83e271",
+    "tree": "bacdd9d8f66f30aceb00e695952cb2e15e536e3b",
+    "changed_paths": [
+      "packages/modules/payment/src/services/payment-module.ts"
+    ]
+  },
+  "test-only": {
+    "commit": "3bb76f4050756c42971e8c7d5b9bfb72f90655bc",
+    "tree": "0202a99b0ce5eb695e3bf566851fe155dbc02344",
+    "changed_paths": [
+      "packages/modules/payment/src/services/__tests__/round-to-currency-precision.spec.ts"
+    ]
+  },
+  "masked-regression": {
+    "commit": "3832acde2296ecd8affd4c6a3b67d6f7ff7e0d2d",
+    "tree": "3884cbb9fcf26d65b9741765b2342bec1b621ac8",
+    "changed_paths": [
+      "packages/modules/payment/src/services/__tests__/round-to-currency-precision.spec.ts",
+      "packages/modules/payment/src/services/payment-module.ts"
+    ]
+  }
+}

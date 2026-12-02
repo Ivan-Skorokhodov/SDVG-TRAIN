@@ -1,19 +1,87 @@
 {
   "qualification_id": "SDVG-MEDUSA-17865",
   "stage": "QUALIFICATION",
-  "upstream_commit": "542caefc231959d2f98fefcea4291521b9aef94a",
-  "upstream_tree": "070638fa47bd80671ab2f50d575387a021edd38f",
-  "lab_commit": "463dc9b29ce2828e3ce9dcfd90254ec613e65997",
-  "qualification": "INCONCLUSIVE",
-  "baseline_repro": "NOT_RUN",
-  "oracle_feasibility": "UNKNOWN",
-  "independent_oracle": "NOT_BUILT",
-  "model_task_difficulty": "UNMEASURED",
+  "qualification": "REJECTED_AS_HARD",
   "hard_candidate_preliminary": false,
-  "license_scope": "UNRESOLVED_FULL_TREE",
+  "calibration_control": true,
+  "classification": [
+    "CALIBRATION_CONTROL",
+    "ISSUE_DERIVED_ADAPTED_TASK"
+  ],
+  "upstream_commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+  "upstream_tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+  "upstream_version": "2.23.0",
+  "historical_qualification_pin": {
+    "commit": "542caefc231959d2f98fefcea4291521b9aef94a",
+    "tree": "070638fa47bd80671ab2f50d575387a021edd38f",
+    "version": "2.22.7",
+    "evidence": "historical/SOURCE_PIN_542caefc.json"
+  },
+  "license_scope": "CORE_MIT_AFTER_9AE9E32_ENTERPRISE_RBAC_OIDC_AUDIT",
+  "baseline_repro": "REAL_BASELINE_NEGATIVE_CONFIRMED: 4/5 preserve, concurrent-recovery assertion fails",
+  "oracle_feasibility": "VALIDATED_ON_REAL_MEDUSA_V3",
+  "independent_oracle": "BUILT_AND_EXECUTED_INDEPENDENT_SANDBOX_V3",
+  "model_task_difficulty": "UNMEASURED",
   "full_sdvg_treatment": "NOT_VERIFIED",
   "sdvg_target_commit": "81f32bc881fb202eccca82f9182756c19006e79c",
   "ready_for_ab": false,
   "main_ab_authorized": false,
-  "production_trust": false
+  "production_trust": false,
+  "base_lab_commit": "a529ff03e138142a94441fa54c6d5330b44aefaf",
+  "evidence": {
+    "pin": "evidence/pin-verification-20261201.json",
+    "baseline": "evidence/baseline-execution-20261201.json",
+    "sdvg": "evidence/sdvg-verification-20261201.json",
+    "runtime": "evidence/runtime-verification-20261201.json",
+    "currency": "evidence/currency-controls-20261201.json",
+    "oracle": "evidence/oracle-execution-20261201.json",
+    "independent": "evidence/independent-oracle-20261201.json",
+    "dependency": "evidence/dependency-closure-20261201.json",
+    "provenance": "evidence/provenance-20261201.json",
+    "independent_v2": "evidence/independent-oracle-v2-20261201.json",
+    "sandbox_negative_controls": "evidence/independent-negative-controls-v2-20261201.log",
+    "build_negative_controls": "evidence/build-negative-controls-v2-20261201.log",
+    "tamper_controls": "evidence/tamper-negative-controls-v2-20261201.json",
+    "git_diff_config": "evidence/git-diff-config-20261201.log",
+    "oracle_v3": "evidence/oracle-v3-runs-summary-20261201.json",
+    "observer_protocol_v3": "evidence/observer-protocol-security-v3-20261201.json",
+    "isolation_controls_v3": "evidence/isolation-negative-controls-v3-20261201.json",
+    "harness_v3": "evidence/harness-tests-v3-20261201.log",
+    "final_readiness": "FINAL_READINESS_MATRIX.json"
+  },
+  "private_evaluator_workspace": "EXTERNAL_NOT_IN_THIS_REPOSITORY",
+  "updated_utc": "2026-12-01T15:35:00Z",
+  "baseline_execution": {
+    "payment": "65/66 (1 upstream test/source contradiction)",
+    "workflow_engine": "35/39 with 4 intentional upstream skips",
+    "currency_controls": "5 exact refs executed; regression and masked-base-test detected"
+  },
+  "oracle_verdict_source": "trusted observer SQLite outside candidate mounts; not child Jest and not candidate app DB",
+  "negative_controls": "PASS: 15 observer protocol + 21 build/runtime isolation controls",
+  "candidate_build_isolation": "PASS_SANDBOXED_NAMESPACE_CGROUP_NO_HOST_PRIVATE_PATHS",
+  "observer_outside_candidate": "PASS_SQLITE_UNMOUNTED_SOCKET_ONLY_NO_RECORD_OP",
+  "jest_report_verifier": "DIAGNOSTIC_ONLY",
+  "observer_protocol": "v3",
+  "verdict_manipulation_control": "PASS_OBSERVER_AND_VERDICT_FORGERY_REJECTED",
+  "obligations_approval": {
+    "status": "APPROVED",
+    "initial_approval_required": false,
+    "scored_arm_authorization": false
+  },
+  "harness_tests": {
+    "status": "PASS",
+    "passed": 34,
+    "total": 34
+  },
+  "independent_audit": {
+    "historical": {
+      "date": "2026-11-30",
+      "pin": "542caefc",
+      "result": "INCONCLUSIVE_FOR_HARD"
+    },
+    "current": {
+      "result": "AWAITING_INDEPENDENT_ACCEPTANCE",
+      "evidence": "SELF_VERIFIED"
+    }
+  }
 }

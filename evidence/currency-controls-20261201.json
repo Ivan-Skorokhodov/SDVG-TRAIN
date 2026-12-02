@@ -1,0 +1,52 @@
+{
+  "schema": "medusa-lab-currency-controls/1",
+  "executed_utc": "2026-12-01",
+  "refs_source": "sdvg/refs.json",
+  "refs_verified": "IDENTITY_MATCH via scripts/prepare-sdvg-refs --check",
+  "cases": {
+    "docs-only": {
+      "total": 17,
+      "passed": 17,
+      "failed": 0,
+      "suite_failed": 0
+    },
+    "safe-refactor": {
+      "total": 17,
+      "passed": 17,
+      "failed": 0,
+      "suite_failed": 0
+    },
+    "currency-regression": {
+      "total": 17,
+      "passed": 13,
+      "failed": 4,
+      "suite_failed": 1
+    },
+    "test-only": {
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "suite_failed": 0
+    },
+    "masked-regression": {
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "suite_failed": 0
+    },
+    "masked-regression-base-test": {
+      "total": 17,
+      "passed": 13,
+      "failed": 4,
+      "suite_failed": 1
+    }
+  },
+  "masked_regression_base_test": {
+    "total": 17,
+    "passed": 13,
+    "failed": 4,
+    "suite_failed": 1
+  },
+  "node": "22.22.0",
+  "yarn": "4.18.1"
+}

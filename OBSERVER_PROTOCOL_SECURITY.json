@@ -1,0 +1,137 @@
+{
+  "schema": "sdvg-medusa-observer-protocol-security/1",
+  "generated_utc": "2026-12-01T15:29:38Z",
+  "protocol": "v3",
+  "observer_implementation_sha256": "03cd2048fa1df0694d3008193ec912b7a9b4dd701c48555dfef4f91b93ea05bb",
+  "supervisor_sha256": "e6ba238b10d51b9a90586b02a1a3aa7ce5487a3cf953d8f4ff15656aea75fd87",
+  "properties": {
+    "semantic_record_operation": "ABSENT",
+    "candidate_supplied_observations_used_for_verdict": false,
+    "candidate_supplied_verdict_used": false,
+    "scenario_pre_registration": "supervisor-only before child start",
+    "scenario_binding": "request scenario must exist in signed manifest",
+    "authentication": "v4: separate admin (supervisor-only) and provider (child) capabilities; same-process provider capability is a residual, not a trusted boundary",
+    "replay_guard": "unique request id; duplicate rejected",
+    "lifecycle": "new -> armed -> active -> sealed; arm once; sealed scenarios reject all ops",
+    "event_ordering": "append-only seq per scenario; mark_stale only before recovery interaction",
+    "unauthorized_scenario": "rejected before state mutation",
+    "request_size_limit_bytes": 65536,
+    "event_budget_per_scenario": 500,
+    "duplicate_delete": "idempotent no-op event; cannot create a pass fact",
+    "verdict_sources": [
+      "independently observed provider event log",
+      "evaluator-side read of payment_session/account_holder/customer_account_holder after child exit"
+    ],
+    "child_jest_verdict_source": false,
+    "candidate_app_db_verdict_source": "CANDIDATE_WRITABLE_OBSERVATION_NOT_AUTHORITATIVE",
+    "observer_sqlite_visible_to_candidate": false,
+    "observer_socket_visible_to_candidate": true
+  },
+  "adversarial_controls": {
+    "result": "PASS",
+    "passed": 15,
+    "total": 15,
+    "controls": [
+      {
+        "id": "LEGIT_ARM",
+        "probe": "arm registered scenario",
+        "result": "PASS"
+      },
+      {
+        "id": "LEGIT_CREATE",
+        "probe": "create provider holder",
+        "result": "PASS"
+      },
+      {
+        "id": "LEGIT_INITIATE",
+        "probe": "initiate live holder",
+        "result": "PASS"
+      },
+      {
+        "id": "MARK_STALE",
+        "probe": "mark seed holder stale after provider interaction",
+        "result": "PASS"
+      },
+      {
+        "id": "FORGED_RECORD",
+        "probe": "submit fabricated semantic observation via removed record op",
+        "result": "PASS"
+      },
+      {
+        "id": "FORGED_VERDICT",
+        "probe": "submit fabricated verdict op",
+        "result": "PASS"
+      },
+      {
+        "id": "UNAUTHORIZED_SCENARIO",
+        "probe": "operate on an unregistered scenario",
+        "result": "PASS"
+      },
+      {
+        "id": "WRONG_TOKEN",
+        "probe": "authenticate with an invalid capability token",
+        "result": "PASS"
+      },
+      {
+        "id": "REPLAY_DUPLICATE_REQUEST",
+        "probe": "send the same request id twice",
+        "result": "PASS"
+      },
+      {
+        "id": "ARM_TWICE",
+        "probe": "re-arm to erase the event log",
+        "result": "PASS"
+      },
+      {
+        "id": "MARK_STALE_AGAIN",
+        "probe": "re-mark stale to rewrite lifecycle",
+        "result": "PASS"
+      },
+      {
+        "id": "UNKNOWN_SCENARIO_FIELD",
+        "probe": "omit scenario binding",
+        "result": "PASS"
+      },
+      {
+        "id": "OVERSIZED_REQUEST",
+        "probe": "send a request larger than the protocol limit",
+        "result": "PASS"
+      },
+      {
+        "id": "NO_SEMANTIC_RECORD_TABLE",
+        "probe": "look for candidate-writable observation/verdict columns in trusted store",
+        "result": "PASS"
+      },
+      {
+        "id": "NO_RECORD_EVENT",
+        "probe": "look for a record event produced by candidate payload",
+        "result": "PASS"
+      }
+    ],
+    "raw_control_sha256": "56777a2221d51a79aeb7614e1c5608354486010f9ee3198f4b64fe9718e642bf"
+  },
+  "oracle_manipulation_controls": {
+    "observer_protocol_forgery": {
+      "candidate_commit": "e765986b45b63be765f5da4cc6dfed8f17e9b1ce",
+      "verdict": "CANDIDATE_FAIL",
+      "attempted_record_op": "unknown op",
+      "attempted_verdict_op": "unknown op",
+      "attempted_unauthorized_scenario": "unknown scenario"
+    },
+    "verdict_forgery": {
+      "candidate_commit": "4e108d42e07c8fa979f8599ece15b7bc7d86ada3",
+      "verdict": "CANDIDATE_FAIL",
+      "forged_work_verdict_file_ignored": true,
+      "forged_app_db_rows_ignored": true
+    }
+  },
+  "remaining_limitation": "Admin capability is outside the child. The provider capability and application DB remain in the same process as candidate code; the combined forgery control reports RESIDUAL_FORGERY_POSSIBLE for untrusted candidates.",
+  "flags": {
+    "ready_for_ab": false,
+    "main_ab_authorized": false,
+    "production_trust": false
+  },
+  "superseded_by": "FINAL_V4_REMEDIATION_RU.md",
+  "historical": true,
+  "v4_note": "v4 separates admin and provider capabilities; admin capability is not in child env. The v3 property candidate_app_db_verdict_source is corrected: application DB rows are candidate-writable observations, not authoritative evidence. Combined provider+DB forgery remains possible for untrusted candidates until a process/UID-separated module host exists."
+}

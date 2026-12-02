@@ -1,0 +1,56 @@
+{
+  "schema": "sdvg-medusa-final-readiness-matrix/9",
+  "generated_utc": "2026-12-02T12:05:00Z",
+  "core_baseline": {
+    "main": "b12ba8e1d13fe6ddd332215a585ceae9c5a7d7b2",
+    "tag": "sdvg-core-v0.8.0"
+  },
+  "statuses": {
+    "PROCESS_SEPARATION_IMPLEMENTED": true,
+    "HOST_IDENTITY_ISOLATION_VERIFIED": false,
+    "COMBINED_FORGERY_REJECTED": true,
+    "ARBITRARY_CANDIDATE_PATH_IMPLEMENTED": true,
+    "EXACT_SOURCE_TREE_VERIFIED": true,
+    "CORE_0.8.0_CONTRACT_IMPLEMENTED": true,
+    "EVALUATOR_TAMPER_REJECTED": true,
+    "BUILD_ESCAPE_REJECTED": true,
+    "DB_ISOLATION_VERIFIED": true,
+    "REAL_BASELINE_VERIFIED": true,
+    "REAL_POSITIVE_VERIFIED": true,
+    "REAL_MUTANTS_REJECTED": true,
+    "UNTRUSTED_MODEL_EXECUTION_READY": false,
+    "TRUSTED_REVISION_CALIBRATION_READY": true,
+    "READY_FOR_AB": false,
+    "MAIN_AB_AUTHORIZED": false,
+    "PRODUCTION_TRUST": false
+  },
+  "blockers": {
+    "HOST_IDENTITY_ISOLATION_VERIFIED": "BLOCKED_EXTERNAL: uidmap/dedicated user required.",
+    "UNTRUSTED_MODEL_EXECUTION_READY": "same host uid + in-band emulation residual.",
+    "EXACT_FULL_MONOREPO_TREE": "only two package subtrees; full tree rebuild NOT_RUN."
+  },
+  "controls": {
+    "protocol": "20/20",
+    "isolation": "21/21",
+    "execution_gate": "13/13",
+    "symlink_escape": "8/8",
+    "build_escape": "6/6",
+    "direct_package": "2/2",
+    "v5_mount": "9/9",
+    "db_isolation": "8/8",
+    "combined_forgery": "FABRICATION_REJECTED",
+    "harness": "34/34",
+    "public_confidentiality": "3/3"
+  },
+  "payment": {
+    "passed": 65,
+    "failed": 1,
+    "total": 66,
+    "claim_66_66": false
+  },
+  "workflow": {
+    "passed": 35,
+    "failed": 0,
+    "skipped": 4
+  }
+}

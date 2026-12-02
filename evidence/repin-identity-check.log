@@ -1,0 +1,11 @@
+utc=2026-11-30T21:33:04Z
+--- historical check ---
+IDENTITY_MATCH
+historical_rc=0
+--- current check ---
+IDENTITY_MATCH
+current_rc=0
+--- patch equality ---
+PATCHES_IDENTICAL
+--- old vs new patch equality ---
+HISTORICAL_PATCHES_IDENTICAL

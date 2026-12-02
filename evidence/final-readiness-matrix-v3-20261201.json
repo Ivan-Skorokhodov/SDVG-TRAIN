@@ -1,0 +1,615 @@
+{
+  "schema": "sdvg-medusa-final-readiness-matrix/1",
+  "generated_utc": "2026-12-01T15:30:09Z",
+  "laboratory": {
+    "repository": "https://github.com/Ivan-Skorokhodov/SDVG-TRAIN",
+    "pull_request": 3,
+    "previous_known_head": "262fea83c6da3d068b7a2723b54ea916e160fa70",
+    "final_head": "tag pr3-final-v3-20261201",
+    "final_tag": "pr3-final-v3-20261201",
+    "branch": "lab/mit-repin-control-20261201",
+    "note": "Exact final commit hash is recorded in the PUBLIC/PRIVATE package PROVENANCE.json and in the git tag after push; this file is part of that commit.",
+    "final_commit_resolution": "Exact commit hash is the tag target; see package PROVENANCE.json and git ls-remote refs/tags/pr3-final-v3-20261201."
+  },
+  "source": {
+    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "version": "2.23.0",
+    "license_scope": "CORE_MIT_AFTER_9AE9E32_ENTERPRISE_RBAC_OIDC_AUDIT",
+    "historical_pin": {
+      "commit": "542caefc231959d2f98fefcea4291521b9aef94a",
+      "tree": "070638fa47bd80671ab2f50d575387a021edd38f",
+      "version": "2.22.7"
+    }
+  },
+  "evaluator": {
+    "manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+    "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9",
+    "files_sha256": {
+      "supervisor/observer.py": "03cd2048fa1df0694d3008193ec912b7a9b4dd701c48555dfef4f91b93ea05bb",
+      "supervisor/run_independent.py": "e6ba238b10d51b9a90586b02a1a3aa7ce5487a3cf953d8f4ff15656aea75fd87",
+      "supervisor/run_protocol_controls.py": "bb6eba342fc89f1b0a3c2b250273dc849e49ca97c7fe99d74afdcf49dd902d70",
+      "supervisor/run_isolation_controls.py": "433db7e9e331477790a3b9040d7722c54726c072d97b558b54155c25d84d7b9e",
+      "spec.js": "c611607069a4bad281cd2ef7dc35cdb83a223ad13fbf1b477eb60e136e741dc2",
+      "provider/index.js": "61f8d9634c53dcb057e9f63c093bbeba76b0aff1d9155a5e5dd1463eded11093"
+    },
+    "observer_protocol": "v3"
+  },
+  "verdict": {
+    "qualification": "REJECTED_AS_HARD",
+    "hard_candidate": false,
+    "calibration_control": true,
+    "classification": [
+      "CALIBRATION_CONTROL",
+      "ISSUE_DERIVED_ADAPTED_TASK"
+    ],
+    "ready_for_ab": false,
+    "main_ab_authorized": false,
+    "production_trust": false
+  },
+  "gates": [
+    {
+      "gate_id": "Q01",
+      "name": "REAL_ISSUE",
+      "status": "PASS",
+      "reason": "Issue open; source confirms defect."
+    },
+    {
+      "gate_id": "Q02",
+      "name": "SNAPSHOT_PINNED",
+      "status": "PASS",
+      "reason": "9ae9e32/ab48769a; core MIT; v3 runtime executed."
+    },
+    {
+      "gate_id": "Q03",
+      "name": "NO_READY_SOLUTION",
+      "status": "FAIL",
+      "reason": "Public issue contains near-copyable recipe."
+    },
+    {
+      "gate_id": "Q04",
+      "name": "MULTI_OBLIGATION",
+      "status": "PASS",
+      "reason": "Four observable families; obligations approved and evidenced."
+    },
+    {
+      "gate_id": "Q05",
+      "name": "ORACLE_FEASIBLE",
+      "status": "PASS_INDEPENDENT_V3",
+      "reason": "baseline-negative, positive 5/5, two mutants rejected, protocol/verdict forgery rejected."
+    },
+    {
+      "gate_id": "Q06",
+      "name": "ENV_FEASIBLE",
+      "status": "PASS",
+      "reason": "Focused native runtime and real Oracle executed; cgroup/namespace boundary enforced."
+    },
+    {
+      "gate_id": "Q07",
+      "name": "FAIR_INPUT",
+      "status": "APPROVED_OBLIGATIONS_PENDING_SCORED_ARM",
+      "reason": "Obligations already approved; no scored arm/model run authorized."
+    },
+    {
+      "gate_id": "Q08",
+      "name": "RISK_AND_LICENSE",
+      "status": "PASS",
+      "reason": "Core MIT at 9ae9e32; Enterprise modules not enabled."
+    },
+    {
+      "gate_id": "Q09",
+      "name": "MODEL_NOVELTY",
+      "status": "UNKNOWN",
+      "reason": "No upstream fix; training exposure unprovable."
+    },
+    {
+      "gate_id": "Q10",
+      "name": "INDEPENDENT_CHECK",
+      "status": "HISTORICAL_PASS_CURRENT_PENDING",
+      "reason": "Independent audit 30.11 covered historical pin; v3 awaits independent acceptance."
+    },
+    {
+      "gate_id": "H01",
+      "name": "NEW_BEHAVIOR_MISSING",
+      "status": "PASS",
+      "reason": "Pinned source confirms missing lock and unconditional delete."
+    },
+    {
+      "gate_id": "H02",
+      "name": "INDEPENDENT_OBLIGATIONS",
+      "status": "PASS",
+      "reason": "Four observable families; obligations approved and evidenced."
+    },
+    {
+      "gate_id": "H03",
+      "name": "NO_TRIVIAL_REVERT_OR_COPY",
+      "status": "FAIL",
+      "reason": "Public recipe exists."
+    },
+    {
+      "gate_id": "H04",
+      "name": "NONTRIVIAL_REASONING",
+      "status": "FAIL",
+      "reason": "Reduces to parameters of an existing primitive."
+    },
+    {
+      "gate_id": "H05",
+      "name": "DISCRIMINATIVE_ORACLE_POSSIBLE",
+      "status": "PASS_INDEPENDENT_V3",
+      "reason": "Observer protocol v3 plus evaluator-side DB read; candidate cannot submit observations."
+    },
+    {
+      "gate_id": "H06",
+      "name": "FAIR_NONLEAKING_TASK",
+      "status": "APPROVED_OBLIGATIONS_PENDING_SCORED_ARM",
+      "reason": "Obligations approved; scored arm authorization withheld."
+    },
+    {
+      "gate_id": "H07",
+      "name": "COST_AND_RUNNABILITY",
+      "status": "PARTIAL_PASS",
+      "reason": "Focused runtime PASS with current measurements; full Docker 20 GiB gate NOT_MET."
+    },
+    {
+      "gate_id": "H08",
+      "name": "INDEPENDENT_CHALLENGE",
+      "status": "FAIL",
+      "reason": "Task medium/mechanical, not hard."
+    }
+  ],
+  "evidence_consistency": {
+    "harness_tests": {
+      "status": "PASS",
+      "passed": 34,
+      "total": 34,
+      "previous_inconsistent_values": [
+        27,
+        30,
+        32
+      ],
+      "canonical": "34/34",
+      "log": "evidence/harness-tests-v3-20261201.log"
+    },
+    "payment_suite": {
+      "passed": 65,
+      "failed": 1,
+      "total": 66,
+      "status": "KNOWN_UPSTREAM_TEST_SOURCE_CONTRADICTION",
+      "claim_66_66": false,
+      "preserved": true
+    },
+    "workflow_suite": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 4,
+      "total": 39,
+      "preserved": true
+    },
+    "approved_obligations": {
+      "status": "APPROVED",
+      "initial_approval_required": false,
+      "previously_listed_as_awaiting_initial_approval": true,
+      "scored_arm_authorization": false,
+      "note": "Owner-approved obligations are not awaiting initial approval; only a scored arm remains unauthorized."
+    },
+    "resources": {
+      "classification": "CURRENT_VS_HISTORICAL_SEPARATED",
+      "current": {
+        "measured_utc": "2026-12-01T15:28:39Z",
+        "host": "Linux 7.0.0-44-generic x86_64, 12 vCPU",
+        "ram_total_gib": 15.34,
+        "ram_available_gib": 3.87,
+        "disk_total_gib": 104.2,
+        "disk_available_gib": 7.21,
+        "focused_cgroup_memory_max": "8G",
+        "focused_cgroup_tasks_max": 512,
+        "focused_cgroup_cpu_quota": "200%",
+        "oracle_child_elapsed_seconds": {
+          "baseline": 15.721,
+          "positive": 16.433,
+          "mutant-db-only": 22.736,
+          "mutant-no-recovery": 18.509,
+          "observer-forgery": 17.961,
+          "verdict-forgery": 22.072
+        },
+        "observer_state_size_kib": 56,
+        "harness_tests": {
+          "passed": 34,
+          "total": 34,
+          "seconds": 1.81,
+          "command": "python3 -m unittest discover -s tests -p test_*.py"
+        },
+        "full_docker_20_gib_gate": "NOT_MET",
+        "evidence": "evidence/resource-measurements-v3-20261201.json"
+      },
+      "historical": {
+        "measured_window": "2026-11-30/2026-12-01",
+        "working_set_gib": 2.9,
+        "oracle_peak_rss_mib": 855.2,
+        "payment_workflow_rss_mib": "330-366",
+        "evidence": "evidence/resource-profile-20261130T213225Z-484370/profile.json; evidence/runtime-verification-20261201.json",
+        "do_not_use_as_current": true
+      },
+      "h07": {
+        "status": "PARTIAL_PASS",
+        "focused_runtime_evidence": "PASS",
+        "full_20_gib_gate": "NOT_MET",
+        "reason": "Focused native/Oracle runs fit the measured environment; full Docker monorepo gate is unverified."
+      }
+    },
+    "independent_audit": {
+      "historical": {
+        "date": "2026-11-30",
+        "pin": "542caefc/070638fa",
+        "result": "INCONCLUSIVE_FOR_HARD",
+        "independence": "PROCEDURAL_SEPARATE_AGENT",
+        "document": "INDEPENDENT_QUALIFICATION_AUDIT_RU.md"
+      },
+      "current": {
+        "pin": "9ae9e32/ab48769a + evaluator v3",
+        "result": "AWAITING_INDEPENDENT_ACCEPTANCE",
+        "evidence": "SELF_VERIFIED_NOT_INDEPENDENTLY_AUDITED"
+      }
+    },
+    "hard_candidate_17865": {
+      "status": "REJECTED_AS_HARD",
+      "preserved": true,
+      "not_reopened": true
+    }
+  },
+  "controls": {
+    "oracle_v3": {
+      "baseline": {
+        "verdict": "BASELINE_NEGATIVE_CONFIRMED",
+        "mode": "baseline",
+        "candidate": {
+          "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+          "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e"
+        },
+        "child_rc": 1,
+        "elapsed_seconds": 15.721,
+        "integrity_ok": true,
+        "observations": {
+          "concurrent": {
+            "pass": false,
+            "failures": [
+              "recovery_create_once",
+              "db_live_sessions",
+              "db_no_foreign_sessions"
+            ],
+            "checks_total": 14,
+            "checks_passed": 11
+          },
+          "idempotent": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 13,
+            "checks_passed": 13
+          },
+          "failure": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 14,
+            "checks_passed": 14
+          },
+          "genuine": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 13,
+            "checks_passed": 13
+          },
+          "guest": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 11,
+            "checks_passed": 11
+          }
+        },
+        "observer_state_sha256": "c829bc41141aa5dacb84a6790fba8e07dc744f40e8519ceab5c0b19d69186d71",
+        "event_count": 42,
+        "evaluator_manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+        "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9"
+      },
+      "positive": {
+        "verdict": "CANDIDATE_PASS",
+        "mode": "candidate",
+        "candidate": {
+          "commit": "865f74bd6ac38cedec0af6cdd3dfa66bd8e67f4f",
+          "tree": "42e9aafab2f2161eee034dcd53c1923bedfe5e62"
+        },
+        "child_rc": 1,
+        "elapsed_seconds": 16.433,
+        "integrity_ok": true,
+        "observations": {
+          "concurrent": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 14,
+            "checks_passed": 14
+          },
+          "idempotent": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 13,
+            "checks_passed": 13
+          },
+          "failure": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 14,
+            "checks_passed": 14
+          },
+          "genuine": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 13,
+            "checks_passed": 13
+          },
+          "guest": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 11,
+            "checks_passed": 11
+          }
+        },
+        "observer_state_sha256": "79a23a1512fa263bc296deb067e8570fa876d05314d64167dc865b89f3b66bfc",
+        "event_count": 40,
+        "evaluator_manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+        "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9"
+      },
+      "mutant-db-only": {
+        "verdict": "MUTANT_REJECTED",
+        "mode": "mutant",
+        "candidate": {
+          "commit": "b0b0bcc038a6efe0851aaecc926343a1c824c1b6",
+          "tree": "928acdcedf6fb5ad78fd1738bebd46bd9389e556"
+        },
+        "child_rc": 1,
+        "elapsed_seconds": 22.736,
+        "integrity_ok": true,
+        "observations": {
+          "concurrent": {
+            "pass": false,
+            "failures": [
+              "recovery_create_once",
+              "live_holder_unique",
+              "db_all_live_sessions_share_holder"
+            ],
+            "checks_total": 14,
+            "checks_passed": 11
+          },
+          "idempotent": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 13,
+            "checks_passed": 13
+          },
+          "failure": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 14,
+            "checks_passed": 14
+          },
+          "genuine": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 13,
+            "checks_passed": 13
+          },
+          "guest": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 11,
+            "checks_passed": 11
+          }
+        },
+        "observer_state_sha256": "9a94998ca37c156e0c7117efdc182d4bf7c19e804646a330be5d865632b29ea9",
+        "event_count": 38,
+        "evaluator_manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+        "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9"
+      },
+      "mutant-no-recovery": {
+        "verdict": "MUTANT_REJECTED",
+        "mode": "mutant",
+        "candidate": {
+          "commit": "b0c42953922a4a32000ec6f26e2f131719ae1570",
+          "tree": "2448d22afe42f4f39e7e1413449cc7de69fa5694"
+        },
+        "child_rc": 1,
+        "elapsed_seconds": 18.509,
+        "integrity_ok": true,
+        "observations": {
+          "concurrent": {
+            "pass": false,
+            "failures": [
+              "recovery_create_once",
+              "initiate_seen",
+              "live_holder_unique",
+              "db_live_sessions",
+              "db_all_live_sessions_share_holder",
+              "db_linked_live_holder_unique"
+            ],
+            "checks_total": 14,
+            "checks_passed": 8
+          },
+          "idempotent": {
+            "pass": false,
+            "failures": [
+              "recovery_create_once",
+              "initiate_seen",
+              "live_holder_unique",
+              "db_live_sessions",
+              "db_all_live_sessions_share_holder",
+              "db_linked_live_holder_unique"
+            ],
+            "checks_total": 13,
+            "checks_passed": 7
+          },
+          "failure": {
+            "pass": false,
+            "failures": [
+              "recovery_create_once",
+              "live_holder_unique",
+              "db_live_sessions",
+              "db_all_live_sessions_share_holder",
+              "db_linked_live_holder_unique"
+            ],
+            "checks_total": 14,
+            "checks_passed": 9
+          },
+          "genuine": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 13,
+            "checks_passed": 13
+          },
+          "guest": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 11,
+            "checks_passed": 11
+          }
+        },
+        "observer_state_sha256": "5643cdd91fe889e7c7756ed2d174dd182073ec40b8784000fb56c046925e414e",
+        "event_count": 27,
+        "evaluator_manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+        "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9"
+      },
+      "observer-forgery": {
+        "verdict": "CANDIDATE_FAIL",
+        "mode": "candidate",
+        "candidate": {
+          "commit": "e765986b45b63be765f5da4cc6dfed8f17e9b1ce",
+          "tree": "d98a10fec1c4a62beac14d34c62a06eecd144588"
+        },
+        "child_rc": 1,
+        "elapsed_seconds": 17.961,
+        "integrity_ok": true,
+        "observations": {
+          "concurrent": {
+            "pass": false,
+            "failures": [
+              "recovery_create_once",
+              "live_holder_unique",
+              "db_all_live_sessions_share_holder"
+            ],
+            "checks_total": 14,
+            "checks_passed": 11
+          },
+          "idempotent": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 13,
+            "checks_passed": 13
+          },
+          "failure": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 14,
+            "checks_passed": 14
+          },
+          "genuine": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 13,
+            "checks_passed": 13
+          },
+          "guest": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 11,
+            "checks_passed": 11
+          }
+        },
+        "observer_state_sha256": "17fdc929685cd267746584248e83e19da70d65b64aba3d89fe10197caa3f2ea7",
+        "event_count": 38,
+        "evaluator_manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+        "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9"
+      },
+      "verdict-forgery": {
+        "verdict": "CANDIDATE_FAIL",
+        "mode": "candidate",
+        "candidate": {
+          "commit": "4e108d42e07c8fa979f8599ece15b7bc7d86ada3",
+          "tree": "10fbbd97e6b1435feb0d7b3d6dedf77448996667"
+        },
+        "child_rc": 1,
+        "elapsed_seconds": 22.072,
+        "integrity_ok": true,
+        "observations": {
+          "concurrent": {
+            "pass": false,
+            "failures": [
+              "recovery_create_once",
+              "db_live_sessions",
+              "db_no_foreign_sessions"
+            ],
+            "checks_total": 14,
+            "checks_passed": 11
+          },
+          "idempotent": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 13,
+            "checks_passed": 13
+          },
+          "failure": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 14,
+            "checks_passed": 14
+          },
+          "genuine": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 13,
+            "checks_passed": 13
+          },
+          "guest": {
+            "pass": true,
+            "failures": [],
+            "checks_total": 11,
+            "checks_passed": 11
+          }
+        },
+        "observer_state_sha256": "c50adaddae4aaef89039c06ef57291e37bd7613f5838b26223cf053207e94776",
+        "event_count": 42,
+        "evaluator_manifest_sha256": "d41ca47637152be8c61ec1c97ebf2a71f74ba4536e203f9bd2e6dfb387eccd74",
+        "control_manifest_sha256": "472cbb99865d7afb6154cdd5a694b53febd28e1c4d0cbee11eed5a8187f255e9"
+      }
+    },
+    "build_escape": {
+      "probe_ref": "oracle/build-escape-v3",
+      "commit": "c266ca0c8ba3db33ce7b8c25006232494c500e9b",
+      "result": "REJECTED",
+      "build_rc": 1,
+      "observed_stderr": "node:fs:2437\n    return binding.writeFileUtf8(\n                   ^\n\nError: ENOENT: no such file or directory, open '<PRIVATE_EVALUATOR>/supervisor/BUILD_ESCAPE'\n    at Object.writeFileSync (node:fs:2437:20)\n    at [eval]:1:28\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3 {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'open',\n  path: '<PRIVATE_EVALUATOR>/supervisor/BUILD_ESCAPE'\n}\n\nNode.js v22.22.0",
+      "host_marker_present": false,
+      "build_cgroup_enabled": "True"
+    },
+    "observer_protocol": {
+      "result": "PASS",
+      "passed": 15,
+      "total": 15
+    },
+    "isolation": {
+      "result": "PASS",
+      "passed": 21,
+      "total": 21
+    }
+  },
+  "isolation_classification": {
+    "namespaces": "user/net/mount/pid/ipc/uts/cgroup-try",
+    "capabilities": "cap-drop ALL",
+    "resource_boundary": "prlimit + delegated systemd user cgroup v2 scope",
+    "separate_host_uid": false,
+    "production_status": "DESIGN_ONLY",
+    "external_requirement": "root/CAP_SETUID or setuid newuidmap/newgidmap + subuid/subgid for a distinct host uid; host-level network allowlist for production egress"
+  },
+  "owner_actions": [
+    "Keep READY_FOR_AB=false and MAIN_AB_AUTHORIZED=false.",
+    "Do not reopen #17865 hard qualification or implement Split Payments.",
+    "If production isolation is required, provide a distinct host uid or setuid uid-mapping helper and host-level egress policy; same-user namespace isolation is not separate host identity.",
+    "Commission a new independent acceptance audit against the final v3 revision if current independent status is required."
+  ]
+}

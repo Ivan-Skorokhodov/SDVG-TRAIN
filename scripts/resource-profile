@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Read-only resource profile for the Medusa control lab.
+
+Measures host capacity, caches, optional source tree size and the selected
+profile gate. It never prunes Docker resources and never writes outside its
+own runs/resource-profile-* directory.
+
+Profiles (GiB, binary):
+  docker       20 free disk, 4 available RAM, 2 CPUs, 10000 inodes
+  focused       8 free disk, 4 available RAM, 2 CPUs, 10000 inodes
+  source-only   1 free disk, 0.5 available RAM, 1 CPU, 10000 inodes
+
+`focused` is deliberately stricter than the owner's tentative 5-6 GB until a
+measured peak exists. 5-6 GB is reported as an experimental target, not a pass.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import random
+import shutil
+import subprocess
+import sys
+import time
+
+PROFILES = {
+    "docker": {"disk_gib": 20.0, "ram_gib": 4.0, "cpus": 2, "inodes": 10000},
+    "focused": {"disk_gib": 8.0, "ram_gib": 4.0, "cpus": 2, "inodes": 10000},
+    "source-only": {"disk_gib": 1.0, "ram_gib": 0.5, "cpus": 1, "inodes": 10000},
+}
+
+
+def run(argv, timeout=20):
+    try:
+        p = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+        return {"argv": argv, "exit": p.returncode,
+                "stdout": p.stdout.strip(), "stderr": p.stderr.strip()}
+    except Exception as e:  # noqa: BLE001 - report executable absence as data
+        return {"argv": argv, "exit": None, "stdout": "", "stderr": str(e)}
+
+
+def meminfo():
+    out = {}
+    for line in Path("/proc/meminfo").read_text().splitlines():
+        key, rest = line.split(":", 1)
+        out[key] = int(rest.split()[0]) * 1024
+    return out
+
+
+def du(path):
+    if not path or not Path(path).exists():
+        return None
+    p = run(["du", "-sb", str(path)], timeout=60)
+    if p["exit"] == 0:
+        return int(p["stdout"].split()[0])
+    return None
+
+
+def gib(n):
+    return round(n / (1024 ** 3), 2)
+
+
+def cpu_max():
+    try:
+        q, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()
+        if q == "max":
+            return None
+        return int(q) / int(period)
+    except Exception:
+        return None
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--profile", choices=PROFILES, default="focused")
+    ap.add_argument("--source", type=Path, help="optional source checkout to measure")
+    ap.add_argument("--target-gb", type=float,
+                    help="experimental owner target in decimal GB (does not lower the profile gate)")
+    ap.add_argument("--out", type=Path, default=Path("runs"))
+    args = ap.parse_args()
+
+    started = time.time()
+    tag = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + f"-{random.randrange(10**6):06d}"
+    out = args.out / f"resource-profile-{tag}"
+    out.mkdir(parents=True, exist_ok=False)
+
+    root = shutil.disk_usage("/")
+    mem = meminfo()
+    cpus = os.cpu_count() or 0
+    cgroup_cpu = cpu_max()
+    profile = PROFILES[args.profile]
+    blockers = []
+
+    free_gib = gib(root.free)
+    ram_gib = gib(mem["MemAvailable"])
+    if free_gib < profile["disk_gib"]:
+        blockers.append(f"DISK_FREE_{free_gib}GiB_BELOW_{profile['disk_gib']}GiB")
+    if ram_gib < profile["ram_gib"]:
+        blockers.append(f"RAM_AVAILABLE_{ram_gib}GiB_BELOW_{profile['ram_gib']}GiB")
+    if cpus < profile["cpus"]:
+        blockers.append(f"CPUS_{cpus}_BELOW_{profile['cpus']}")
+    st = os.statvfs("/")
+    inodes_free = st.f_favail
+    if inodes_free < profile["inodes"]:
+        blockers.append(f"INODES_FREE_{inodes_free}_BELOW_{profile['inodes']}")
+
+    node = run(["node", "-v"])
+    yarn = run(["yarn", "-v"])
+    docker = run(["docker", "version", "--format", "{{.Client.Version}}/{{.Server.Version}}"])
+    compose = run(["docker", "compose", "version"])
+    ss = run(["ss", "-ltn"])
+    listeners = ss["stdout"]
+    caches = {
+        "yarn_berry": du(Path.home() / ".yarn/berry/cache"),
+        "yarn_classic": du(Path.home() / ".cache/yarn"),
+        "npm": du(Path.home() / ".npm"),
+        "uv": du(Path.home() / ".cache/uv"),
+    }
+    source = None
+    if args.source:
+        source = {
+            "path": str(args.source.resolve()),
+            "bytes": du(args.source),
+            "files": sum(1 for p in args.source.rglob("*") if p.is_file())
+            if args.source.exists() else None,
+        }
+    target = None
+    if args.target_gb:
+        target_gib = args.target_gb * 1e9 / (1024 ** 3)
+        target = {
+            "input_gb_decimal": args.target_gb,
+            "target_gib": round(target_gib, 2),
+            "fits_with_20pct_margin": free_gib >= target_gib * 1.2,
+            "note": "experimental target only; does not lower the profile gate",
+        }
+
+    report = {
+        "schema": "medusa-lab-resource-profile/1",
+        "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "profile": args.profile,
+        "requirements": profile,
+        "host": {
+            "disk_root": {"total_gib": gib(root.total), "free_gib": free_gib},
+            "ram_total_gib": gib(mem["MemTotal"]),
+            "ram_available_gib": ram_gib,
+            "swap_total_gib": gib(mem["SwapTotal"]),
+            "swap_free_gib": gib(mem["SwapFree"]),
+            "cpus": cpus,
+            "cgroup_cpu_cores": cgroup_cpu,
+            "inodes_free": inodes_free,
+            "node": node["stdout"] or None,
+            "yarn": yarn["stdout"] or None,
+            "docker": docker["stdout"] or None,
+            "compose": compose["stdout"] or None,
+            "postgres_5432": ":5432" in listeners,
+            "redis_6379": ":6379" in listeners,
+        },
+        "caches_bytes": caches,
+        "source": source,
+        "target": target,
+        "blockers": blockers,
+        "feasible": not blockers,
+        "peak_disk": None,
+        "peak_rss": None,
+        "note": "Read-only. No Docker prune/delete. Peak disk/RSS require an actual build/run.",
+        "elapsed_s": round(time.time() - started, 3),
+    }
+    (out / "profile.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (out / "profile.log").write_text(
+        "\n".join(json.dumps({"argv": a["argv"], "exit": a["exit"],
+                              "stdout": a["stdout"][:4000],
+                              "stderr": a["stderr"][:4000]})
+                  for a in (node, yarn, docker, compose, ss)) + "\n",
+        encoding="utf-8")
+    (out / "SHA256SUMS").write_text(
+        f"{__import__('hashlib').sha256((out/'profile.json').read_bytes()).hexdigest()}  profile.json\n"
+        f"{__import__('hashlib').sha256((out/'profile.log').read_bytes()).hexdigest()}  profile.log\n",
+        encoding="utf-8")
+    print(f"Evidence: {out}")
+    print(json.dumps({"profile": args.profile, "feasible": report["feasible"],
+                      "blockers": blockers, "free_gib": free_gib,
+                      "ram_available_gib": ram_gib}, indent=2))
+    return 0 if report["feasible"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

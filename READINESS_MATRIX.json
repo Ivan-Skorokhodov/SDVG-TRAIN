@@ -1,0 +1,227 @@
+{
+  "schema": "sdvg-medusa-readiness-matrix/2",
+  "utc": "2026-12-02T12:10:00Z",
+  "verdict": "REJECT_DIFFICULTY_FOR_HARD; CALIBRATION_CONTROL_REMEDIATED_V9",
+  "hard_candidate": false,
+  "calibration_control": true,
+  "classification": [
+    "CALIBRATION_CONTROL",
+    "ISSUE_DERIVED_ADAPTED_TASK"
+  ],
+  "source_pin": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+  "source_tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+  "source_version": "2.23.0",
+  "gates": [
+    {
+      "gate_id": "Q01",
+      "name": "REAL_ISSUE",
+      "status": "PASS",
+      "reason": "Issue open, body hash verified, source confirms defect."
+    },
+    {
+      "gate_id": "Q02",
+      "name": "SNAPSHOT_PINNED",
+      "status": "PASS",
+      "reason": "Commit 9ae9e32/tree ab48769a verified; core MIT; focused runtime and Oracle executed."
+    },
+    {
+      "gate_id": "Q03",
+      "name": "NO_READY_SOLUTION",
+      "status": "FAIL",
+      "reason": "No upstream patch/revert, but public issue contains near-copyable recipe and regression statement."
+    },
+    {
+      "gate_id": "Q04",
+      "name": "MULTI_OBLIGATION",
+      "status": "PASS",
+      "reason": "Four observable families A-D distinguishable; collapse to one lock pair noted."
+    },
+    {
+      "gate_id": "Q05",
+      "name": "ORACLE_FEASIBLE",
+      "status": "PASS_INDEPENDENT_V3",
+      "reason": "baseline-negative, positive 5/5, two mutants rejected, observer protocol/verdict forgery rejected."
+    },
+    {
+      "gate_id": "Q06",
+      "name": "ENV_FEASIBLE",
+      "status": "PASS",
+      "reason": "Node 22.22.0, focused native build, ephemeral PG/Redis, 2.9 GiB working set."
+    },
+    {
+      "gate_id": "Q07",
+      "name": "FAIR_INPUT",
+      "status": "APPROVED_OBLIGATIONS_PENDING_SCORED_ARM",
+      "reason": "Six obligations already approved; initial approval not required. No scored arm run authorized."
+    },
+    {
+      "gate_id": "Q08",
+      "name": "RISK_AND_LICENSE",
+      "status": "PASS",
+      "reason": "Core MIT at 9ae9e32; Enterprise only RBAC/OIDC/Audit and not enabled. Legal interpretation of earlier snapshot not needed after re-pin."
+    },
+    {
+      "gate_id": "Q09",
+      "name": "MODEL_NOVELTY",
+      "status": "UNKNOWN",
+      "reason": "No upstream fix; training exposure unprovable."
+    },
+    {
+      "gate_id": "Q10",
+      "name": "INDEPENDENT_CHECK",
+      "status": "HISTORICAL_PASS_CURRENT_PENDING",
+      "reason": "Independent audit 30.11 covered historical 542caefc; v3 awaits independent acceptance."
+    },
+    {
+      "gate_id": "H01",
+      "name": "NEW_BEHAVIOR_MISSING",
+      "status": "PASS",
+      "reason": "Pinned source confirms no lock and unconditional delete."
+    },
+    {
+      "gate_id": "H02",
+      "name": "INDEPENDENT_OBLIGATIONS",
+      "status": "PASS",
+      "reason": "Four observable families; one existing primitive satisfies all."
+    },
+    {
+      "gate_id": "H03",
+      "name": "NO_TRIVIAL_REVERT_OR_COPY",
+      "status": "FAIL",
+      "reason": "Public recipe exists; offline does not remove training exposure."
+    },
+    {
+      "gate_id": "H04",
+      "name": "NONTRIVIAL_REASONING",
+      "status": "FAIL",
+      "reason": "Decisions reduce to parameters of existing primitive; partials enumerated."
+    },
+    {
+      "gate_id": "H05",
+      "name": "DISCRIMINATIVE_ORACLE_POSSIBLE",
+      "status": "PASS_INDEPENDENT_V3",
+      "reason": "Observer protocol v3 has no record op; verdict uses provider events plus evaluator-side DB read."
+    },
+    {
+      "gate_id": "H06",
+      "name": "FAIR_NONLEAKING_TASK",
+      "status": "APPROVED_OBLIGATIONS_PENDING_SCORED_ARM",
+      "reason": "Obligations approved; scored arm authorization withheld."
+    },
+    {
+      "gate_id": "H07",
+      "name": "COST_AND_RUNNABILITY",
+      "status": "PARTIAL_PASS",
+      "reason": "Focused runtime PASS with current measurements; full Docker 20 GiB gate NOT_MET."
+    },
+    {
+      "gate_id": "H08",
+      "name": "INDEPENDENT_CHALLENGE",
+      "status": "FAIL",
+      "reason": "Challenge performed; task medium/mechanical, not hard."
+    }
+  ],
+  "infrastructure": {
+    "source_repin": "PASS",
+    "license_scope": "PASS_CORE_MIT",
+    "fixture_refs": "PASS_REGENERATED",
+    "fixture_patches": "PASS_IDENTICAL_WITH_PINNED_DIFF_CONFIG",
+    "historical_evidence": "PASS_PRESERVED",
+    "harness_tests": "PASS_34",
+    "baseline_repro": "REAL_FOCUSED_65_66_35_39_5_CURRENCY; BASELINE_NEGATIVE_CONFIRMED",
+    "oracle": "BUILT_AND_EXECUTED_EXACT_SOURCE_CANDIDATE_PATH_V9",
+    "candidate_build_isolation": "PASS_BWRAP_SOURCE_AUDIT_CONTROLLER_TSCONFIG_FSMONITOR_OFF",
+    "observer_outside_candidate": "PASS_NARROW_APP_MOUNT_NO_SUPERVISOR_WRAPPER",
+    "verdict_manipulation_control": "PASS_OUT_OF_BAND_AND_DB_FORGERY_REJECTED_IN_BAND_RESIDUAL",
+    "isolation_negative_controls": "PASS_21_RUNTIME_BUILD_CHECKS_CGROUP",
+    "jest_report_verifier": "EXECUTION_COMPLETENESS_GATE_V9",
+    "historical_evaluator_disclosure": "PERMANENTLY_DISCLOSED_NO_HISTORY_REWRITE",
+    "production_isolation": "NOT_IMPLEMENTED_SAME_UID_HOST",
+    "full_sdvg": "NOT_VERIFIED",
+    "approved_obligations": "APPROVED_NOT_AWAITING_INITIAL_APPROVAL",
+    "scored_arm_authorization": "NOT_GRANTED",
+    "execution_failure_controls": "PASS_13_FAIL_CLOSED_GATE",
+    "symlink_escape_controls": "PASS_8_NO_HOST_DEREFERENCE",
+    "combined_forgery_control": "FABRICATION_REJECTED_OUT_OF_BAND_DB_ONLY",
+    "readiness_split": "PROCESS_SEPARATION_TRUE; HOST_IDENTITY_FALSE; UNTRUSTED_EXECUTION_FALSE",
+    "process_separation": "PASS_SEPARATE_BWRAP_APP_HOST_COMMAND_SCOPED_RELAY",
+    "host_identity_isolation": "NOT_IMPLEMENTED_SAME_UID_BLOCKED_EXTERNAL",
+    "real_runtime": "EXACT_PACKAGE_SOURCE_PLUS_PUBLISHED_2.23.0_DEPENDENCY_CLOSURE",
+    "arbitrary_candidate_path": "PASS_GIT_SNAPSHOT_TO_BWRAP_BUILD_AND_VERDICT",
+    "exact_source_package_subtrees": "PASS_941_BLOBS_PAYMENT_2DB3618A_CORE_FLOWS_10EBED8F",
+    "core_0_8_0_contract": "PASS_PER_OBLIGATION_WRAPPER_NO_SECOND_LIFECYCLE",
+    "evaluator_tamper_control": "PASS_MANIFEST_MISMATCH_ERROR",
+    "build_escape_control": "PASS_6_SYMLINK_OUTDIR_PACKAGE_JSON_FSMONITOR_SHIPPED",
+    "v5_mount_control": "PASS_9_NO_SUPERVISOR_OBSERVER_WRAPPER",
+    "direct_package_control": "PASS_2_DIST_AND_ROOT_SYMLINK_SAFE_EXPORT",
+    "db_isolation_control": "PASS_8_PER_RUN_PG_NETWORK_NONE_SCRAM_APP_ROLE_ONLY",
+    "evidence_integrity": "PASS_SHIPPED_BUILD_ESCAPE_6_6_SCHEMA_8_FSMONITOR"
+  },
+  "resource": {
+    "free_disk_gib": 8.8,
+    "ram_available_gib": 6.08,
+    "focused_gate_gib": 8.0,
+    "docker_gate_gib": 20.0,
+    "measured_fresh_working_set_gib": 2.9,
+    "oracle_peak_rss_mib": 855.2,
+    "owner_target_gb_decimal": "5-6",
+    "owner_target_gib": "4.66-5.59",
+    "target_confirmed_on_alt_path": true,
+    "target_confirmed_on_home": false,
+    "full_docker_gate_met": false,
+    "measurement_classification": "CURRENT_VS_HISTORICAL_SEPARATED",
+    "historical_working_set_gib": 2.9,
+    "historical_oracle_peak_rss_mib": 855.2,
+    "current_ram_available_gib": 3.87,
+    "current_free_disk_gib": 7.21,
+    "current_cgroup_memory_max": "8G",
+    "h07_classification": "PARTIAL_PASS_FOCUSED_RUNTIME_PASS_FULL_GATE_NOT_MET",
+    "v4_runtime_memory_max": "12G",
+    "v4_node_heap_mb": 6144,
+    "v5_runtime_memory_max": "12G",
+    "v5_as_limit_gib": 32,
+    "v5_node_heap_mb": 4096,
+    "v5_measured_peak_cgroup_memory_mib": 356.6,
+    "v5_node_modules_mib": 701,
+    "v5_pnpm_store_mib": 40,
+    "v5_oom_at_as16gib": "INFRASTRUCTURE_FAILURE_OOM",
+    "v6_as_limit_gib": 32,
+    "v6_peak_cgroup_memory_mib": 356.6,
+    "v6_exact_source_build": "tsc_5.9.3_tsc_alias"
+  },
+  "ready_for_ab": false,
+  "main_ab_authorized": false,
+  "production_trust": false,
+  "owner_actions": [
+    "Install uidmap/newuidmap (or provide root/CAP_SETUID) and run the candidate app under a dedicated host user/VM to verify HOST_IDENTITY_ISOLATION.",
+    "Do not run untrusted model candidates until host identity and the in-band emulation residual are addressed.",
+    "Keep READY_FOR_AB=false and MAIN_AB_AUTHORIZED=false.",
+    "Preserve the exact-source package subtree evidence and the disclosed evaluator research status."
+  ],
+  "final_revision": {
+    "previous_known_head": "262fea83c6da3d068b7a2723b54ea916e160fa70",
+    "previous_reviewed_head_v8": "f064267d6667d6034977bc1a015715319f77404f",
+    "final_tag": "pr3-final-v9-20261202",
+    "note": "Exact final commit in package PROVENANCE and tag target."
+  },
+  "readiness": {
+    "PROCESS_SEPARATION_IMPLEMENTED": true,
+    "HOST_IDENTITY_ISOLATION_VERIFIED": false,
+    "COMBINED_FORGERY_REJECTED": true,
+    "ARBITRARY_CANDIDATE_PATH_IMPLEMENTED": true,
+    "EXACT_SOURCE_TREE_VERIFIED": true,
+    "CORE_0.8.0_CONTRACT_IMPLEMENTED": true,
+    "EVALUATOR_TAMPER_REJECTED": true,
+    "BUILD_ESCAPE_REJECTED": true,
+    "DB_ISOLATION_VERIFIED": true,
+    "REAL_BASELINE_VERIFIED": true,
+    "REAL_POSITIVE_VERIFIED": true,
+    "REAL_MUTANTS_REJECTED": true,
+    "UNTRUSTED_MODEL_EXECUTION_READY": false,
+    "TRUSTED_REVISION_CALIBRATION_READY": true,
+    "READY_FOR_AB": false,
+    "MAIN_AB_AUTHORIZED": false,
+    "PRODUCTION_TRUST": false,
+    "EVIDENCE_INTEGRITY_VERIFIED": true
+  }
+}

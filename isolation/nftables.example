@@ -1,0 +1,23 @@
+#!/usr/sbin/nft -f
+# Example only. Review and adapt to the real gateway IP/port before use.
+# Apply inside the arm network namespace, after creating its veth/loopback.
+flush ruleset
+table inet arm {
+  chain output {
+    type filter hook output priority 0; policy drop;
+    oifname "lo" accept
+    ip daddr 127.0.0.0/8 accept
+    ip6 daddr ::1 accept
+    # Controlled model gateway only (replace with the real address/port).
+    ip daddr 203.0.113.10 tcp dport 443 accept
+    # DNS is allowed only through the gateway resolver, if required.
+    ip daddr 203.0.113.10 udp dport 53 accept
+    ip daddr 203.0.113.10 tcp dport 53 accept
+    counter reject with icmpx type admin-prohibited
+  }
+  chain input {
+    type filter hook input priority 0; policy drop;
+    iifname "lo" accept
+    ct state established,related accept
+  }
+}

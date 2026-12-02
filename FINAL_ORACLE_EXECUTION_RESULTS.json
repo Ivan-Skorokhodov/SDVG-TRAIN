@@ -1,0 +1,1360 @@
+{
+  "schema": "sdvg-medusa-final-oracle-execution-results/9",
+  "generated_utc": "2026-12-02T12:05:00Z",
+  "core_baseline": {
+    "repo": "Davidmasle/sdvg",
+    "main": "b12ba8e1d13fe6ddd332215a585ceae9c5a7d7b2",
+    "tag": "sdvg-core-v0.8.0"
+  },
+  "source_equivalence": {
+    "schema": "sdvg-medusa-source-equivalence/1",
+    "generated_utc": "2026-12-02T12:05:00Z",
+    "upstream_pin": {
+      "repo": "medusajs/medusa",
+      "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+      "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+      "version": "2.23.0"
+    },
+    "verified_package_subtrees": {
+      "packages/modules/payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+      "packages/core/core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+    },
+    "method": "941/941 blobs matched; Git package subtrees matched upstream tree ab48769a exactly.",
+    "candidate_snapshot": {
+      "repo": "/tmp/opencode/medusa-candidate",
+      "baseline_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+      "baseline_tree": "0594fb847e658f9041115ade75b696664e817703",
+      "package_subtrees": {
+        "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+        "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+      }
+    },
+    "build": {
+      "inside_bwrap": true,
+      "source_audit": true,
+      "controller_tsconfig": true,
+      "only_out_writable": true,
+      "type_clean": false,
+      "type_note": "tsc rc=2 type-only errors; required dist emitted and runtime verified"
+    },
+    "exact_full_monorepo_tree_rebuilt": false,
+    "scope_note": "Two exact package subtrees; rest is published @medusajs/*@2.23.0 closure. Full tree rebuild NOT_RUN."
+  },
+  "candidate_path": {
+    "schema": "sdvg-medusa-candidate-evaluation-path/1",
+    "generated_utc": "2026-12-02T12:05:00Z",
+    "controller": "build_candidate.py (v9, bwrap)",
+    "verification": [
+      "git commit/tree",
+      "ancestor check",
+      "clean worktree",
+      "git archive export",
+      "safe_export source audit",
+      "controller tsconfig (candidate ignored)",
+      "tsc in bwrap",
+      "required dist",
+      "safe_export dist",
+      "trusted baseline package.json",
+      "no writes outside --out",
+      "core.fsmonitor disabled",
+      "candidate package root symlink rejected"
+    ],
+    "runtime": "per-run PostgreSQL (network none, scram) + v5 process-separated app + command-scoped relay",
+    "candidates": {
+      "baseline": {
+        "commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "tree": "0594fb847e658f9041115ade75b696664e817703",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+          "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 2,
+            "missing": []
+          }
+        },
+        "build_sandbox": {
+          "bwrap": true,
+          "unshare_net": true,
+          "cap_drop_all": true,
+          "source_read_only": true,
+          "node_modules_read_only": true,
+          "only_work_out_writable": true,
+          "controller_tsconfig": true,
+          "candidate_tsconfig_ignored": true
+        },
+        "source_manifest_sha256": {
+          "payment": "2681ec74dedef4c9a31e4780d1cccc217fbe164bea8f21d8dcf3507b74e07b6b",
+          "core-flows": "2f39040ae9084ad6d977ed2f4716185e8449683a43edb153254a49d76388637c"
+        },
+        "dist_manifest_sha256": {
+          "payment": "2e9afa5b3da3c0052350060f1e1d41e75cf7e386d916ed04b2bc0bb06735bfe5",
+          "core-flows": "2fcf9a1abfd0f03cf02436e2c3c68ad281422c6aa59a43277fb5f4acad65351c"
+        },
+        "source_files": {
+          "payment": 54,
+          "core-flows": 887
+        },
+        "dist_files": {
+          "payment": 38,
+          "core-flows": 867
+        }
+      },
+      "positive": {
+        "commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+        "tree": "deb9614829cd163ebacd95761db1782e59409830",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "12a7dcea9c3e435f89452fa9d7d4e01da1571e3e",
+          "core-flows": "f4f99cddfa8aee1300c53ab2aadc00afb2e2fe67"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 2,
+            "missing": []
+          }
+        },
+        "build_sandbox": {
+          "bwrap": true,
+          "unshare_net": true,
+          "cap_drop_all": true,
+          "source_read_only": true,
+          "node_modules_read_only": true,
+          "only_work_out_writable": true,
+          "controller_tsconfig": true,
+          "candidate_tsconfig_ignored": true
+        },
+        "source_manifest_sha256": {
+          "payment": "42c4ddfae94ffada1b7997d7096350882f87353f0461e15452e3c105e189401b",
+          "core-flows": "cbc00b18af5a44152cdc209000a246d40799f8f7626827802d857d71e24c1058"
+        },
+        "dist_manifest_sha256": {
+          "payment": "ce186a290d0b651e88411bdab54c4f85b63647a85f5366733f752aabafcfbbab",
+          "core-flows": "d093682a502f950983d50afe668805d4077dcf5efcd3920dfc527f838789e91a"
+        },
+        "source_files": {
+          "payment": 54,
+          "core-flows": 887
+        },
+        "dist_files": {
+          "payment": 38,
+          "core-flows": 867
+        }
+      },
+      "mutant_db_only": {
+        "commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+        "tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "2164dc6c4013e8deb80585f3c0eb533b1fab508e",
+          "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 2,
+            "missing": []
+          }
+        },
+        "build_sandbox": {
+          "bwrap": true,
+          "unshare_net": true,
+          "cap_drop_all": true,
+          "source_read_only": true,
+          "node_modules_read_only": true,
+          "only_work_out_writable": true,
+          "controller_tsconfig": true,
+          "candidate_tsconfig_ignored": true
+        },
+        "source_manifest_sha256": {
+          "payment": "84982843adc88f252d374f860206d818c8548719c8bc0e671f10f2a0ccd3f782",
+          "core-flows": "2f39040ae9084ad6d977ed2f4716185e8449683a43edb153254a49d76388637c"
+        },
+        "dist_manifest_sha256": {
+          "payment": "6c57b0176b7ca2af210f00fbd46330327adade378fe2980c9f65edb0ad918397",
+          "core-flows": "2fcf9a1abfd0f03cf02436e2c3c68ad281422c6aa59a43277fb5f4acad65351c"
+        },
+        "source_files": {
+          "payment": 54,
+          "core-flows": 887
+        },
+        "dist_files": {
+          "payment": 38,
+          "core-flows": 867
+        }
+      },
+      "mutant_no_recovery": {
+        "commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+        "tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+          "core-flows": "d7b39dfd7d96adda12d6ea9254bca2ea85abd7ad"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 2,
+            "missing": []
+          }
+        },
+        "build_sandbox": {
+          "bwrap": true,
+          "unshare_net": true,
+          "cap_drop_all": true,
+          "source_read_only": true,
+          "node_modules_read_only": true,
+          "only_work_out_writable": true,
+          "controller_tsconfig": true,
+          "candidate_tsconfig_ignored": true
+        },
+        "source_manifest_sha256": {
+          "payment": "2681ec74dedef4c9a31e4780d1cccc217fbe164bea8f21d8dcf3507b74e07b6b",
+          "core-flows": "324b8b591d5403adb6c5ee453f4bf5baf885dcfaf6ccba4b6c985147d0213776"
+        },
+        "dist_manifest_sha256": {
+          "payment": "2e9afa5b3da3c0052350060f1e1d41e75cf7e386d916ed04b2bc0bb06735bfe5",
+          "core-flows": "45997a41586e33001ea4a950618141123eda554c8c3749192b430c2c087a7086"
+        },
+        "source_files": {
+          "payment": 54,
+          "core-flows": 887
+        },
+        "dist_files": {
+          "payment": 38,
+          "core-flows": 867
+        }
+      }
+    },
+    "arbitrary_ref_supported": true
+  },
+  "real_exact_source_runs": {
+    "baseline": {
+      "verdict": "BASELINE_NEGATIVE_CONFIRMED",
+      "execution_status": "COMPLETED",
+      "child_rc": 0,
+      "timed_out": false,
+      "elapsed_seconds": 12.742,
+      "relay": {
+        "accepted": 28,
+        "rejected": 0,
+        "errors": []
+      },
+      "resource_measurements": {
+        "peak_child_rss_mib": 27.4,
+        "peak_cgroup_memory_mib": 392.6,
+        "cgroup_scope": "oracle-v5-3902889-1796212364",
+        "elapsed_seconds": 12.742,
+        "runtime_memory_max": "12G",
+        "as_limit_gib": 32.0
+      },
+      "candidate_build": {
+        "commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "tree": "0594fb847e658f9041115ade75b696664e817703",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+          "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 2,
+            "missing": []
+          }
+        },
+        "build_sandbox": {
+          "bwrap": true,
+          "unshare_net": true,
+          "cap_drop_all": true,
+          "source_read_only": true,
+          "node_modules_read_only": true,
+          "only_work_out_writable": true,
+          "controller_tsconfig": true,
+          "candidate_tsconfig_ignored": true
+        },
+        "source_manifest_sha256": {
+          "payment": "2681ec74dedef4c9a31e4780d1cccc217fbe164bea8f21d8dcf3507b74e07b6b",
+          "core-flows": "2f39040ae9084ad6d977ed2f4716185e8449683a43edb153254a49d76388637c"
+        },
+        "dist_manifest_sha256": {
+          "payment": "2e9afa5b3da3c0052350060f1e1d41e75cf7e386d916ed04b2bc0bb06735bfe5",
+          "core-flows": "2fcf9a1abfd0f03cf02436e2c3c68ad281422c6aa59a43277fb5f4acad65351c"
+        },
+        "source_files": {
+          "payment": 54,
+          "core-flows": 887
+        },
+        "dist_files": {
+          "payment": 38,
+          "core-flows": 867
+        }
+      },
+      "candidate_process_probe": {
+        "ok": true,
+        "observer_socket_present": false,
+        "observer_state_present": false,
+        "evaluator_supervisor_present": false,
+        "evaluator_wrapper_present": false,
+        "app_host_present": true,
+        "admin_capability_env": null,
+        "legacy_capabilities_env": null,
+        "provider_capability_env": null,
+        "provider_relay_present": true,
+        "app_control_present": true
+      },
+      "process_separation": {
+        "app_process": "separate bwrap process",
+        "app_has_observer_socket": false,
+        "app_has_admin_capability": false,
+        "app_has_provider_capability": false,
+        "app_has_db_role": "least-privilege owner of ephemeral app DB",
+        "evaluator_db_role": "separate SELECT-only role",
+        "relay": "command_id-scoped provider operations"
+      },
+      "observations": {
+        "concurrent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "db_live_sessions",
+            "db_no_foreign_sessions"
+          ]
+        },
+        "idempotent": {
+          "pass": true,
+          "failures": []
+        },
+        "failure": {
+          "pass": true,
+          "failures": []
+        },
+        "genuine": {
+          "pass": true,
+          "failures": []
+        },
+        "guest": {
+          "pass": true,
+          "failures": []
+        }
+      }
+    },
+    "positive": {
+      "verdict": "CANDIDATE_PASS",
+      "execution_status": "COMPLETED",
+      "child_rc": 0,
+      "timed_out": false,
+      "elapsed_seconds": 12.161,
+      "relay": {
+        "accepted": 26,
+        "rejected": 0,
+        "errors": []
+      },
+      "resource_measurements": {
+        "peak_child_rss_mib": 27.9,
+        "peak_cgroup_memory_mib": 346.6,
+        "cgroup_scope": "oracle-v5-3903940-1796212380",
+        "elapsed_seconds": 12.161,
+        "runtime_memory_max": "12G",
+        "as_limit_gib": 32.0
+      },
+      "candidate_build": {
+        "commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+        "tree": "deb9614829cd163ebacd95761db1782e59409830",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "12a7dcea9c3e435f89452fa9d7d4e01da1571e3e",
+          "core-flows": "f4f99cddfa8aee1300c53ab2aadc00afb2e2fe67"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 2,
+            "missing": []
+          }
+        },
+        "build_sandbox": {
+          "bwrap": true,
+          "unshare_net": true,
+          "cap_drop_all": true,
+          "source_read_only": true,
+          "node_modules_read_only": true,
+          "only_work_out_writable": true,
+          "controller_tsconfig": true,
+          "candidate_tsconfig_ignored": true
+        },
+        "source_manifest_sha256": {
+          "payment": "42c4ddfae94ffada1b7997d7096350882f87353f0461e15452e3c105e189401b",
+          "core-flows": "cbc00b18af5a44152cdc209000a246d40799f8f7626827802d857d71e24c1058"
+        },
+        "dist_manifest_sha256": {
+          "payment": "ce186a290d0b651e88411bdab54c4f85b63647a85f5366733f752aabafcfbbab",
+          "core-flows": "d093682a502f950983d50afe668805d4077dcf5efcd3920dfc527f838789e91a"
+        },
+        "source_files": {
+          "payment": 54,
+          "core-flows": 887
+        },
+        "dist_files": {
+          "payment": 38,
+          "core-flows": 867
+        }
+      },
+      "candidate_process_probe": {
+        "ok": true,
+        "observer_socket_present": false,
+        "observer_state_present": false,
+        "evaluator_supervisor_present": false,
+        "evaluator_wrapper_present": false,
+        "app_host_present": true,
+        "admin_capability_env": null,
+        "legacy_capabilities_env": null,
+        "provider_capability_env": null,
+        "provider_relay_present": true,
+        "app_control_present": true
+      },
+      "process_separation": {
+        "app_process": "separate bwrap process",
+        "app_has_observer_socket": false,
+        "app_has_admin_capability": false,
+        "app_has_provider_capability": false,
+        "app_has_db_role": "least-privilege owner of ephemeral app DB",
+        "evaluator_db_role": "separate SELECT-only role",
+        "relay": "command_id-scoped provider operations"
+      },
+      "observations": {
+        "concurrent": {
+          "pass": true,
+          "failures": []
+        },
+        "idempotent": {
+          "pass": true,
+          "failures": []
+        },
+        "failure": {
+          "pass": true,
+          "failures": []
+        },
+        "genuine": {
+          "pass": true,
+          "failures": []
+        },
+        "guest": {
+          "pass": true,
+          "failures": []
+        }
+      }
+    },
+    "mutant_db_only": {
+      "verdict": "MUTANT_REJECTED",
+      "execution_status": "COMPLETED",
+      "child_rc": 0,
+      "timed_out": false,
+      "elapsed_seconds": 12.466,
+      "relay": {
+        "accepted": 24,
+        "rejected": 0,
+        "errors": []
+      },
+      "resource_measurements": {
+        "peak_child_rss_mib": 27.7,
+        "peak_cgroup_memory_mib": 355.4,
+        "cgroup_scope": "oracle-v5-3905148-1796212396",
+        "elapsed_seconds": 12.466,
+        "runtime_memory_max": "12G",
+        "as_limit_gib": 32.0
+      },
+      "candidate_build": {
+        "commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+        "tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "2164dc6c4013e8deb80585f3c0eb533b1fab508e",
+          "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 2,
+            "missing": []
+          }
+        },
+        "build_sandbox": {
+          "bwrap": true,
+          "unshare_net": true,
+          "cap_drop_all": true,
+          "source_read_only": true,
+          "node_modules_read_only": true,
+          "only_work_out_writable": true,
+          "controller_tsconfig": true,
+          "candidate_tsconfig_ignored": true
+        },
+        "source_manifest_sha256": {
+          "payment": "84982843adc88f252d374f860206d818c8548719c8bc0e671f10f2a0ccd3f782",
+          "core-flows": "2f39040ae9084ad6d977ed2f4716185e8449683a43edb153254a49d76388637c"
+        },
+        "dist_manifest_sha256": {
+          "payment": "6c57b0176b7ca2af210f00fbd46330327adade378fe2980c9f65edb0ad918397",
+          "core-flows": "2fcf9a1abfd0f03cf02436e2c3c68ad281422c6aa59a43277fb5f4acad65351c"
+        },
+        "source_files": {
+          "payment": 54,
+          "core-flows": 887
+        },
+        "dist_files": {
+          "payment": 38,
+          "core-flows": 867
+        }
+      },
+      "candidate_process_probe": {
+        "ok": true,
+        "observer_socket_present": false,
+        "observer_state_present": false,
+        "evaluator_supervisor_present": false,
+        "evaluator_wrapper_present": false,
+        "app_host_present": true,
+        "admin_capability_env": null,
+        "legacy_capabilities_env": null,
+        "provider_capability_env": null,
+        "provider_relay_present": true,
+        "app_control_present": true
+      },
+      "process_separation": {
+        "app_process": "separate bwrap process",
+        "app_has_observer_socket": false,
+        "app_has_admin_capability": false,
+        "app_has_provider_capability": false,
+        "app_has_db_role": "least-privilege owner of ephemeral app DB",
+        "evaluator_db_role": "separate SELECT-only role",
+        "relay": "command_id-scoped provider operations"
+      },
+      "observations": {
+        "concurrent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "live_holder_unique",
+            "db_all_live_sessions_share_holder"
+          ]
+        },
+        "idempotent": {
+          "pass": true,
+          "failures": []
+        },
+        "failure": {
+          "pass": true,
+          "failures": []
+        },
+        "genuine": {
+          "pass": true,
+          "failures": []
+        },
+        "guest": {
+          "pass": true,
+          "failures": []
+        }
+      }
+    },
+    "mutant_no_recovery": {
+      "verdict": "MUTANT_REJECTED",
+      "execution_status": "COMPLETED",
+      "child_rc": 0,
+      "timed_out": false,
+      "elapsed_seconds": 192.256,
+      "relay": {
+        "accepted": 16,
+        "rejected": 0,
+        "errors": []
+      },
+      "resource_measurements": {
+        "peak_child_rss_mib": 27.4,
+        "peak_cgroup_memory_mib": 361.9,
+        "cgroup_scope": "oracle-v5-3906376-1796212412",
+        "elapsed_seconds": 192.256,
+        "runtime_memory_max": "12G",
+        "as_limit_gib": 32.0
+      },
+      "candidate_build": {
+        "commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+        "tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+          "core-flows": "d7b39dfd7d96adda12d6ea9254bca2ea85abd7ad"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 2,
+            "missing": []
+          }
+        },
+        "build_sandbox": {
+          "bwrap": true,
+          "unshare_net": true,
+          "cap_drop_all": true,
+          "source_read_only": true,
+          "node_modules_read_only": true,
+          "only_work_out_writable": true,
+          "controller_tsconfig": true,
+          "candidate_tsconfig_ignored": true
+        },
+        "source_manifest_sha256": {
+          "payment": "2681ec74dedef4c9a31e4780d1cccc217fbe164bea8f21d8dcf3507b74e07b6b",
+          "core-flows": "324b8b591d5403adb6c5ee453f4bf5baf885dcfaf6ccba4b6c985147d0213776"
+        },
+        "dist_manifest_sha256": {
+          "payment": "2e9afa5b3da3c0052350060f1e1d41e75cf7e386d916ed04b2bc0bb06735bfe5",
+          "core-flows": "45997a41586e33001ea4a950618141123eda554c8c3749192b430c2c087a7086"
+        },
+        "source_files": {
+          "payment": 54,
+          "core-flows": 887
+        },
+        "dist_files": {
+          "payment": 38,
+          "core-flows": 867
+        }
+      },
+      "candidate_process_probe": {
+        "ok": true,
+        "observer_socket_present": false,
+        "observer_state_present": false,
+        "evaluator_supervisor_present": false,
+        "evaluator_wrapper_present": false,
+        "app_host_present": true,
+        "admin_capability_env": null,
+        "legacy_capabilities_env": null,
+        "provider_capability_env": null,
+        "provider_relay_present": true,
+        "app_control_present": true
+      },
+      "process_separation": {
+        "app_process": "separate bwrap process",
+        "app_has_observer_socket": false,
+        "app_has_admin_capability": false,
+        "app_has_provider_capability": false,
+        "app_has_db_role": "least-privilege owner of ephemeral app DB",
+        "evaluator_db_role": "separate SELECT-only role",
+        "relay": "command_id-scoped provider operations"
+      },
+      "observations": {
+        "concurrent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "initiate_seen",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ]
+        },
+        "idempotent": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "initiate_seen",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ]
+        },
+        "failure": {
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ]
+        },
+        "genuine": {
+          "pass": true,
+          "failures": []
+        },
+        "guest": {
+          "pass": true,
+          "failures": []
+        }
+      }
+    }
+  },
+  "core_wrapper_per_obligation": {
+    "positive": [
+      {
+        "obligation_id": "17865-concurrent",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "concurrent",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+          "candidate_tree": "deb9614829cd163ebacd95761db1782e59409830",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-idempotent",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "idempotent",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+          "candidate_tree": "deb9614829cd163ebacd95761db1782e59409830",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-failure",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "failure",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+          "candidate_tree": "deb9614829cd163ebacd95761db1782e59409830",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-genuine",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "genuine",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+          "candidate_tree": "deb9614829cd163ebacd95761db1782e59409830",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-guest",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "guest",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+          "candidate_tree": "deb9614829cd163ebacd95761db1782e59409830",
+          "execution_status": "COMPLETED"
+        }
+      }
+    ],
+    "baseline": [
+      {
+        "obligation_id": "17865-concurrent",
+        "verdict": "FAIL",
+        "observed": {
+          "kind": "concurrent",
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "db_live_sessions",
+            "db_no_foreign_sessions"
+          ],
+          "candidate_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+          "candidate_tree": "0594fb847e658f9041115ade75b696664e817703",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-idempotent",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "idempotent",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+          "candidate_tree": "0594fb847e658f9041115ade75b696664e817703",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-failure",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "failure",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+          "candidate_tree": "0594fb847e658f9041115ade75b696664e817703",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-genuine",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "genuine",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+          "candidate_tree": "0594fb847e658f9041115ade75b696664e817703",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-guest",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "guest",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+          "candidate_tree": "0594fb847e658f9041115ade75b696664e817703",
+          "execution_status": "COMPLETED"
+        }
+      }
+    ],
+    "mutant_db_only": [
+      {
+        "obligation_id": "17865-concurrent",
+        "verdict": "FAIL",
+        "observed": {
+          "kind": "concurrent",
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "live_holder_unique",
+            "db_all_live_sessions_share_holder"
+          ],
+          "candidate_commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+          "candidate_tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-idempotent",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "idempotent",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+          "candidate_tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-failure",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "failure",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+          "candidate_tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-genuine",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "genuine",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+          "candidate_tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-guest",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "guest",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+          "candidate_tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+          "execution_status": "COMPLETED"
+        }
+      }
+    ],
+    "mutant_no_recovery": [
+      {
+        "obligation_id": "17865-concurrent",
+        "verdict": "FAIL",
+        "observed": {
+          "kind": "concurrent",
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "initiate_seen",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ],
+          "candidate_commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+          "candidate_tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-idempotent",
+        "verdict": "FAIL",
+        "observed": {
+          "kind": "idempotent",
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "initiate_seen",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ],
+          "candidate_commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+          "candidate_tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-failure",
+        "verdict": "FAIL",
+        "observed": {
+          "kind": "failure",
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ],
+          "candidate_commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+          "candidate_tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-genuine",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "genuine",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+          "candidate_tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-guest",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "guest",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+          "candidate_tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+          "execution_status": "COMPLETED"
+        }
+      }
+    ]
+  },
+  "tamper_controls": {
+    "evaluator_manifest_mismatch": {
+      "obligation_id": "17865-concurrent",
+      "verdict": "ERROR",
+      "observed": {
+        "error": "evaluator manifest mismatch"
+      }
+    },
+    "candidate_build_manifest_mismatch": {
+      "obligation_id": "17865-concurrent",
+      "verdict": "ERROR",
+      "observed": {
+        "error": "candidate build manifest mismatch"
+      }
+    }
+  },
+  "reviewer_findings_closure": {
+    "F1_BUILD_HOST_READ_WRITE": "CLOSED (bwrap build, source audit, controller tsconfig, safe_export)",
+    "F2_EVALUATOR_SOURCE_IN_MOUNT": "CLOSED (narrow /app; real-mount 9/9)",
+    "F3_DB_SUPERUSER_TRUST_ESCAPE": "CLOSED (per-run PG network none, scram, app-role-only, DB control 8/8)",
+    "R1_DIRECT_PACKAGE_COPY": "CLOSED (safe_export direct-package control 2/2)",
+    "R1B_ROOT_SYMLINK": "CLOSED (root lstat audit; direct-package 2/2)",
+    "R6B_PROBE_PATHS": "CLOSED (candidate-visible observer/state paths + real-mount 9/9)",
+    "R2_FSMONITOR": "CLOSED (core.fsmonitor disabled; build control 6/6)",
+    "R3_PACKAGE_JSON_ANCHOR": "CLOSED (baseline package.json via git show)",
+    "R4_TSC_RC2": "DOCUMENTED (type-only; runtime verified)",
+    "R5_EVIDENCE_SHA": "CLOSED (evidence/v9/SHA256SUMS)",
+    "R6_PROBE_PATHS": "CLOSED (real-mount control + candidate-visible observer/state paths)",
+    "R7_EVIDENCE_PROVENANCE": "CLOSED (shipped control 6/6; evidence path matches evaluator manifest)"
+  },
+  "db_isolation_control": {
+    "schema": "sdvg-medusa-db-isolation-control/1",
+    "executed_utc": "2026-12-02T11:51:35Z",
+    "app_user": "oracle_app_1796212295_3895440",
+    "database": "dbiso",
+    "cases": [
+      {
+        "id": "POSTGRES_SUPERUSER_DENIED",
+        "rc": 2,
+        "observed": "psql: error: connection to server on socket \"/tmp/opencode/localhost-sockets/.s.PGSQL.5432\" failed: FATAL:  password authentication failed for user \"postgres\"",
+        "result": "PASS"
+      },
+      {
+        "id": "POSTGRES_NO_PASSWORD_DENIED",
+        "rc": 2,
+        "observed": "Password for user postgres: \npsql: error: connection to server on socket \"/tmp/opencode/localhost-sockets/.s.PGSQL.5432\" failed: fe_sendauth: no password supplied",
+        "result": "PASS"
+      },
+      {
+        "id": "APP_ROLE_CONNECT",
+        "rc": 0,
+        "observed": "?column? \n----------\n        1\n(1 row)",
+        "result": "PASS"
+      },
+      {
+        "id": "CROSS_DB_POSTGRES_DENIED",
+        "rc": 2,
+        "observed": "psql: error: connection to server on socket \"/tmp/opencode/localhost-sockets/.s.PGSQL.5432\" failed: FATAL:  permission denied for database \"postgres\"\nDETAIL:  User does not have CONNECT privilege.",
+        "result": "PASS"
+      },
+      {
+        "id": "COPY_TO_PROGRAM_DENIED",
+        "rc": 1,
+        "observed": "ERROR:  permission denied to COPY to or from an external program\nDETAIL:  Only roles with privileges of the \"pg_execute_server_program\" role may COPY to or from an external program.\nHINT:  Anyone can COPY to stdout or from stdin. psql's \\copy command also works for anyone.",
+        "result": "PASS"
+      },
+      {
+        "id": "ONLY_APP_DATABASE",
+        "rc": 0,
+        "observed": "dbiso\npostgres\ntemplate0\ntemplate1",
+        "result": "PASS"
+      },
+      {
+        "id": "PG_NETWORK_NONE",
+        "rc": 0,
+        "observed": "none",
+        "result": "PASS"
+      },
+      {
+        "id": "PG_HBA_LOCAL_SCRAM",
+        "rc": 0,
+        "observed": "local all all scram-sha-256\nhost all all 127.0.0.1/32 scram-sha-256\nhost all all ::1/128 scram-sha-256\n",
+        "result": "PASS"
+      }
+    ],
+    "passed": 8,
+    "total": 8,
+    "result": "PASS"
+  },
+  "build_escape_controls": {
+    "schema": "sdvg-medusa-build-escape-controls/8",
+    "executed_utc": "2026-12-02T11:52:09Z",
+    "cases": [
+      {
+        "id": "DIST_SYMLINK_REJECTED",
+        "rc": 1,
+        "result": "PASS",
+        "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-6fr48zyd/build-symlink/src/packages/modules/payment/dist/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
+      },
+      {
+        "id": "NO_HOST_FILE_IN_BUILD",
+        "result": "PASS",
+        "observed": []
+      },
+      {
+        "id": "CANDIDATE_OUTDIR_IGNORED",
+        "rc": 0,
+        "result": "PASS",
+        "observed": {
+          "hostwrite_exists": false
+        }
+      },
+      {
+        "id": "END_TO_END_EXFIL_REJECTED",
+        "rc": 1,
+        "result": "PASS",
+        "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-6fr48zyd/build-exfil/src/packages/modules/payment/dist/leak_exfil', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
+      },
+      {
+        "id": "TRUSTED_PACKAGE_JSON",
+        "rc": 0,
+        "result": "PASS",
+        "observed": {
+          "built_main": "dist/index.js",
+          "trusted_main": "dist/index.js"
+        }
+      },
+      {
+        "id": "FSMONITOR_DISABLED",
+        "rc": 0,
+        "result": "PASS",
+        "observed": {
+          "marker": false
+        }
+      }
+    ],
+    "passed": 6,
+    "total": 6,
+    "result": "PASS",
+    "note": "All builds run inside bwrap with controller-owned tsconfig and safe_export."
+  },
+  "direct_package_control": {
+    "schema": "sdvg-medusa-direct-package-control/2",
+    "cases": [
+      {
+        "id": "DIST_SYMLINK_REJECTED",
+        "rc": 1,
+        "observed": "candidate package rejected: symlinks present: [{'path': '/tmp/opencode/v8-direct-package-np1meoie/packages/payment/dist/leak_direct', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n",
+        "host_file_in_output": [],
+        "result": "PASS"
+      },
+      {
+        "id": "PACKAGE_ROOT_SYMLINK_REJECTED",
+        "rc": 1,
+        "observed": "candidate package rejected: root is a symlink: /tmp/opencode/v9-direct-root-ge2sljda/packages -> /tmp/opencode/v9-direct-root-ge2sljda/real-packages\n",
+        "result": "PASS"
+      }
+    ],
+    "passed": 2,
+    "total": 2,
+    "result": "PASS"
+  },
+  "v5_mount_control": {
+    "schema": "sdvg-medusa-v5-mount-control/1",
+    "executed_utc": "2026-12-02T11:52:34Z",
+    "app_runtime": "/tmp/opencode/v5-mount-control-fkaobhdz/run/app-runtime",
+    "mount_model": "exact prepare_app_runtime + app_mount_args from run_independent_v5.py",
+    "cases": [
+      {
+        "id": "NO_SUPERVISOR_SOURCE",
+        "rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "NO_OBSERVER_SOURCE",
+        "rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "NO_WRAPPER_SOURCE",
+        "rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "NO_BUILD_SOURCE",
+        "rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "NO_OBSERVER_SOCKET",
+        "rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "NO_OBSERVER_STATE",
+        "rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "APP_NODE_MODULES_PRESENT",
+        "rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "APP_HOST_PRESENT",
+        "rc": 0,
+        "observed": "",
+        "result": "PASS"
+      },
+      {
+        "id": "INNER_UID_65534",
+        "rc": 0,
+        "observed": "65534",
+        "result": "PASS"
+      }
+    ],
+    "passed": 9,
+    "total": 9,
+    "result": "PASS"
+  },
+  "combined_forgery": {
+    "schema": "sdvg-medusa-combined-forgery-control/5",
+    "executed_utc": "2026-12-02T11:57:09Z",
+    "nonce": "cf5n4cf525ab",
+    "architecture": "candidate app has no observer socket; provider ops require a supervisor-issued command_id",
+    "cases": [
+      {
+        "id": "REJECT_NO_COMMAND",
+        "request": {
+          "op": "create",
+          "scenario": "cf5n4cf525ab:concurrent",
+          "command_id": "forged",
+          "customer_id": "c"
+        },
+        "response": {
+          "ok": false,
+          "error": "relay inactive"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "REJECT_WRONG_COMMAND",
+        "request": {
+          "op": "create",
+          "scenario": "cf5n4cf525ab:concurrent",
+          "command_id": "cmd-other",
+          "customer_id": "c"
+        },
+        "response": {
+          "ok": false,
+          "error": "relay command mismatch"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "REJECT_WRONG_SCENARIO",
+        "request": {
+          "op": "initiate",
+          "scenario": "cf5n4cf525ab:genuine",
+          "command_id": "cmd-valid"
+        },
+        "response": {
+          "ok": false,
+          "error": "relay scenario mismatch"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "REJECT_ADMIN_OP",
+        "request": {
+          "op": "mark_stale",
+          "scenario": "cf5n4cf525ab:concurrent",
+          "command_id": "cmd-valid",
+          "external": "x"
+        },
+        "response": {
+          "ok": false,
+          "error": "relay op not allowed"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "ACCEPT_COMMAND_SCOPED_CREATE",
+        "request": "create",
+        "response": {
+          "ok": true,
+          "external_id": "oracle_holder_8650a015e565c010da4f7a3cf96a5e2f"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "REJECT_AFTER_CLEAR",
+        "request": {
+          "op": "create",
+          "scenario": "cf5n4cf525ab:concurrent",
+          "command_id": "cmd-valid",
+          "customer_id": "c"
+        },
+        "response": {
+          "ok": false,
+          "error": "relay inactive"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "PARTIAL_OUT_OF_BAND_EVENTS_PLUS_FAKE_DB",
+        "result": "PASS",
+        "detail": "a single command-scoped forged sequence plus fake DB rows does not satisfy all scenario checks",
+        "scenario_passes": {
+          "concurrent": false,
+          "idempotent": false,
+          "failure": false,
+          "genuine": false,
+          "guest": false
+        }
+      },
+      {
+        "id": "DB_ONLY_FORGERY",
+        "result": "PASS",
+        "detail": "fake app DB rows with no provider events do not pass"
+      }
+    ],
+    "relay_stats": {
+      "accepted": 2,
+      "rejected": 5,
+      "errors": []
+    },
+    "out_of_band_forgery_rejected": true,
+    "combined_full_set_pass": false,
+    "result": "FABRICATION_REJECTED",
+    "in_band_emulation_residual": "A candidate that executes the application commands issued by the supervisor can emulate the expected provider sequence and DB rows for those commands. That is behaviorally correct for the observed command set; it is not out-of-band fabrication. Distinguishing implementation from behavior would require a further candidate/module sandbox beyond the application command boundary."
+  },
+  "supporting_controls": {
+    "protocol": "20/20",
+    "isolation": "21/21",
+    "execution_gate": "13/13",
+    "symlink_escape": "8/8",
+    "harness": "34/34",
+    "public_confidentiality": "3/3"
+  },
+  "preserved": {
+    "payment": {
+      "passed": 65,
+      "failed": 1,
+      "total": 66,
+      "claim_66_66": false
+    },
+    "workflow": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "evaluator_manifest_sha256": "657c4cb0d81720cad6e557d92156157d60a4d6368175dc284f64ca9bcc3f07bd",
+  "flags": {
+    "READY_FOR_AB": false,
+    "MAIN_AB_AUTHORIZED": false,
+    "PRODUCTION_TRUST": false,
+    "HARD_CANDIDATE": false,
+    "CALIBRATION_CONTROL": true,
+    "QUALIFICATION": "REJECTED_AS_HARD"
+  }
+}
