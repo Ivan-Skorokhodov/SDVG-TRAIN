@@ -116,13 +116,16 @@ Wrapper обязан эмитить отдельное наблюдение на
 - Tamper evaluator/build manifest -> ERROR on all obligations.
 
 
-## 9. v8 digests and DB isolation
+## 9. v9 digests and evidence integrity
 
-- Evaluator manifest: `e4f95432ad5799ce364f66452ba49f72dec9ef4d4cfbd632b7914516c2c4ab0e`.
+- Evaluator manifest: `657c4cb0d81720cad6e557d92156157d60a4d6368175dc284f64ca9bcc3f07bd`.
 - Output root: `after_dir/medusa-oracle`.
 - DB: per-run PostgreSQL container, `--network none`, scram-sha-256, app role
   only; postgres/eval passwords supervisor-only; `COPY TO PROGRAM` denied.
 - DB isolation control from the exact app mount: 8/8 PASS.
+- Shipped build-escape control is schema /8 with FSMONITOR_DISABLED: 6/6 PASS.
+- Direct package control (dist + root symlink): 2/2 PASS.
+- Evidence/v9 is regenerated from the same evaluator manifest used by wrapper plans.
 - Build: bwrap, source audit, controller tsconfig, safe_export, baseline
   package.json, fsmonitor disabled; build escape 6/6, direct package 1/1.
 - Mount: narrow `/app`, no supervisor/observer/wrapper; real-mount 9/9.

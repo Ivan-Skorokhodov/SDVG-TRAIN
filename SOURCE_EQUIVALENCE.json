@@ -1,6 +1,6 @@
 {
   "schema": "sdvg-medusa-source-equivalence/1",
-  "generated_utc": "2026-12-02T11:20:00Z",
+  "generated_utc": "2026-12-02T12:05:00Z",
   "upstream_pin": {
     "repo": "medusajs/medusa",
     "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",

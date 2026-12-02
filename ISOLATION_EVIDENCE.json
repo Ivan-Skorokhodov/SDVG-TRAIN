@@ -1,6 +1,6 @@
 {
-  "schema": "sdvg-medusa-isolation-evidence/8",
-  "generated_utc": "2026-12-02T11:20:00Z",
+  "schema": "sdvg-medusa-isolation-evidence/9",
+  "generated_utc": "2026-12-02T12:05:00Z",
   "process_separation": {
     "implemented": true,
     "candidate_process_probe": {
@@ -78,7 +78,7 @@
   "controls": {
     "db_isolation": "8/8 PASS",
     "build_escape": "6/6 PASS",
-    "direct_package": "1/1 PASS",
+    "direct_package": "2/2 PASS",
     "v5_mount": "9/9 PASS",
     "isolation": "21/21 PASS",
     "symlink_escape": "8/8 PASS"
@@ -87,7 +87,7 @@
     "cgroup_memory_max": "12G",
     "as_limit_gib": 32,
     "node_heap_mb": 4096,
-    "peak_cgroup_memory_mib": 369.1
+    "peak_cgroup_memory_mib": 392.6
   },
   "flags": {
     "READY_FOR_AB": false,

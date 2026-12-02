@@ -1,7 +1,7 @@
 {
   "schema": "sdvg-medusa-readiness-matrix/2",
-  "utc": "2026-12-02T11:30:00Z",
-  "verdict": "REJECT_DIFFICULTY_FOR_HARD; CALIBRATION_CONTROL_REMEDIATED_V8",
+  "utc": "2026-12-02T12:10:00Z",
+  "verdict": "REJECT_DIFFICULTY_FOR_HARD; CALIBRATION_CONTROL_REMEDIATED_V9",
   "hard_candidate": false,
   "calibration_control": true,
   "classification": [
@@ -129,12 +129,12 @@
     "historical_evidence": "PASS_PRESERVED",
     "harness_tests": "PASS_34",
     "baseline_repro": "REAL_FOCUSED_65_66_35_39_5_CURRENCY; BASELINE_NEGATIVE_CONFIRMED",
-    "oracle": "BUILT_AND_EXECUTED_EXACT_SOURCE_CANDIDATE_PATH_V8",
+    "oracle": "BUILT_AND_EXECUTED_EXACT_SOURCE_CANDIDATE_PATH_V9",
     "candidate_build_isolation": "PASS_BWRAP_SOURCE_AUDIT_CONTROLLER_TSCONFIG_FSMONITOR_OFF",
     "observer_outside_candidate": "PASS_NARROW_APP_MOUNT_NO_SUPERVISOR_WRAPPER",
     "verdict_manipulation_control": "PASS_OUT_OF_BAND_AND_DB_FORGERY_REJECTED_IN_BAND_RESIDUAL",
     "isolation_negative_controls": "PASS_21_RUNTIME_BUILD_CHECKS_CGROUP",
-    "jest_report_verifier": "EXECUTION_COMPLETENESS_GATE_V8",
+    "jest_report_verifier": "EXECUTION_COMPLETENESS_GATE_V9",
     "historical_evaluator_disclosure": "PERMANENTLY_DISCLOSED_NO_HISTORY_REWRITE",
     "production_isolation": "NOT_IMPLEMENTED_SAME_UID_HOST",
     "full_sdvg": "NOT_VERIFIED",
@@ -151,10 +151,11 @@
     "exact_source_package_subtrees": "PASS_941_BLOBS_PAYMENT_2DB3618A_CORE_FLOWS_10EBED8F",
     "core_0_8_0_contract": "PASS_PER_OBLIGATION_WRAPPER_NO_SECOND_LIFECYCLE",
     "evaluator_tamper_control": "PASS_MANIFEST_MISMATCH_ERROR",
-    "build_escape_control": "PASS_6_SYMLINK_OUTDIR_PACKAGE_JSON_FSMONITOR",
+    "build_escape_control": "PASS_6_SYMLINK_OUTDIR_PACKAGE_JSON_FSMONITOR_SHIPPED",
     "v5_mount_control": "PASS_9_NO_SUPERVISOR_OBSERVER_WRAPPER",
-    "direct_package_control": "PASS_1_SAFE_EXPORT",
-    "db_isolation_control": "PASS_8_PER_RUN_PG_NETWORK_NONE_SCRAM_APP_ROLE_ONLY"
+    "direct_package_control": "PASS_2_DIST_AND_ROOT_SYMLINK_SAFE_EXPORT",
+    "db_isolation_control": "PASS_8_PER_RUN_PG_NETWORK_NONE_SCRAM_APP_ROLE_ONLY",
+    "evidence_integrity": "PASS_SHIPPED_BUILD_ESCAPE_6_6_SCHEMA_8_FSMONITOR"
   },
   "resource": {
     "free_disk_gib": 8.8,
@@ -199,8 +200,8 @@
   ],
   "final_revision": {
     "previous_known_head": "262fea83c6da3d068b7a2723b54ea916e160fa70",
-    "previous_reviewed_head_v7": "f7cd2f9f2150d163e645abfd0cb21a45a48abc89",
-    "final_tag": "pr3-final-v8-20261202",
+    "previous_reviewed_head_v8": "f064267d6667d6034977bc1a015715319f77404f",
+    "final_tag": "pr3-final-v9-20261202",
     "note": "Exact final commit in package PROVENANCE and tag target."
   },
   "readiness": {
@@ -220,6 +221,7 @@
     "TRUSTED_REVISION_CALIBRATION_READY": true,
     "READY_FOR_AB": false,
     "MAIN_AB_AUTHORIZED": false,
-    "PRODUCTION_TRUST": false
+    "PRODUCTION_TRUST": false,
+    "EVIDENCE_INTEGRITY_VERIFIED": true
   }
 }

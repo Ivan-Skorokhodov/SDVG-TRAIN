@@ -1,7 +1,7 @@
 {
   "schema": "sdvg-medusa-candidate-evaluation-path/1",
-  "generated_utc": "2026-12-02T11:20:00Z",
-  "controller": "build_candidate.py (v8, bwrap)",
+  "generated_utc": "2026-12-02T12:05:00Z",
+  "controller": "build_candidate.py (v9, bwrap)",
   "verification": [
     "git commit/tree",
     "ancestor check",
@@ -14,7 +14,8 @@
     "safe_export dist",
     "trusted baseline package.json",
     "no writes outside --out",
-    "core.fsmonitor disabled"
+    "core.fsmonitor disabled",
+    "candidate package root symlink rejected"
   ],
   "runtime": "per-run PostgreSQL (network none, scram) + v5 process-separated app + command-scoped relay",
   "candidates": {

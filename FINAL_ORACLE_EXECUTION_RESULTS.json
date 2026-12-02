@@ -1,6 +1,6 @@
 {
-  "schema": "sdvg-medusa-final-oracle-execution-results/8",
-  "generated_utc": "2026-12-02T11:20:00Z",
+  "schema": "sdvg-medusa-final-oracle-execution-results/9",
+  "generated_utc": "2026-12-02T12:05:00Z",
   "core_baseline": {
     "repo": "Davidmasle/sdvg",
     "main": "b12ba8e1d13fe6ddd332215a585ceae9c5a7d7b2",
@@ -8,7 +8,7 @@
   },
   "source_equivalence": {
     "schema": "sdvg-medusa-source-equivalence/1",
-    "generated_utc": "2026-12-02T11:20:00Z",
+    "generated_utc": "2026-12-02T12:05:00Z",
     "upstream_pin": {
       "repo": "medusajs/medusa",
       "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
@@ -42,8 +42,8 @@
   },
   "candidate_path": {
     "schema": "sdvg-medusa-candidate-evaluation-path/1",
-    "generated_utc": "2026-12-02T11:20:00Z",
-    "controller": "build_candidate.py (v8, bwrap)",
+    "generated_utc": "2026-12-02T12:05:00Z",
+    "controller": "build_candidate.py (v9, bwrap)",
     "verification": [
       "git commit/tree",
       "ancestor check",
@@ -56,7 +56,8 @@
       "safe_export dist",
       "trusted baseline package.json",
       "no writes outside --out",
-      "core.fsmonitor disabled"
+      "core.fsmonitor disabled",
+      "candidate package root symlink rejected"
     ],
     "runtime": "per-run PostgreSQL (network none, scram) + v5 process-separated app + command-scoped relay",
     "candidates": {
@@ -249,17 +250,17 @@
       "execution_status": "COMPLETED",
       "child_rc": 0,
       "timed_out": false,
-      "elapsed_seconds": 12.131,
+      "elapsed_seconds": 12.742,
       "relay": {
         "accepted": 28,
         "rejected": 0,
         "errors": []
       },
       "resource_measurements": {
-        "peak_child_rss_mib": 27.1,
-        "peak_cgroup_memory_mib": 369.1,
-        "cgroup_scope": "oracle-v5-3733594-1796210073",
-        "elapsed_seconds": 12.131,
+        "peak_child_rss_mib": 27.4,
+        "peak_cgroup_memory_mib": 392.6,
+        "cgroup_scope": "oracle-v5-3902889-1796212364",
+        "elapsed_seconds": 12.742,
         "runtime_memory_max": "12G",
         "as_limit_gib": 32.0
       },
@@ -362,17 +363,17 @@
       "execution_status": "COMPLETED",
       "child_rc": 0,
       "timed_out": false,
-      "elapsed_seconds": 12.452,
+      "elapsed_seconds": 12.161,
       "relay": {
         "accepted": 26,
         "rejected": 0,
         "errors": []
       },
       "resource_measurements": {
-        "peak_child_rss_mib": 27.7,
-        "peak_cgroup_memory_mib": 371.7,
-        "cgroup_scope": "oracle-v5-3734874-1796210118",
-        "elapsed_seconds": 12.452,
+        "peak_child_rss_mib": 27.9,
+        "peak_cgroup_memory_mib": 346.6,
+        "cgroup_scope": "oracle-v5-3903940-1796212380",
+        "elapsed_seconds": 12.161,
         "runtime_memory_max": "12G",
         "as_limit_gib": 32.0
       },
@@ -471,7 +472,7 @@
       "execution_status": "COMPLETED",
       "child_rc": 0,
       "timed_out": false,
-      "elapsed_seconds": 12.255,
+      "elapsed_seconds": 12.466,
       "relay": {
         "accepted": 24,
         "rejected": 0,
@@ -479,9 +480,9 @@
       },
       "resource_measurements": {
         "peak_child_rss_mib": 27.7,
-        "peak_cgroup_memory_mib": 365.1,
-        "cgroup_scope": "oracle-v5-3735768-1796210134",
-        "elapsed_seconds": 12.255,
+        "peak_cgroup_memory_mib": 355.4,
+        "cgroup_scope": "oracle-v5-3905148-1796212396",
+        "elapsed_seconds": 12.466,
         "runtime_memory_max": "12G",
         "as_limit_gib": 32.0
       },
@@ -584,17 +585,17 @@
       "execution_status": "COMPLETED",
       "child_rc": 0,
       "timed_out": false,
-      "elapsed_seconds": 192.528,
+      "elapsed_seconds": 192.256,
       "relay": {
         "accepted": 16,
         "rejected": 0,
         "errors": []
       },
       "resource_measurements": {
-        "peak_child_rss_mib": 27.6,
-        "peak_cgroup_memory_mib": 359.9,
-        "cgroup_scope": "oracle-v5-3736528-1796210150",
-        "elapsed_seconds": 192.528,
+        "peak_child_rss_mib": 27.4,
+        "peak_cgroup_memory_mib": 361.9,
+        "cgroup_scope": "oracle-v5-3906376-1796212412",
+        "elapsed_seconds": 192.256,
         "runtime_memory_max": "12G",
         "as_limit_gib": 32.0
       },
@@ -1007,17 +1008,20 @@
     "F1_BUILD_HOST_READ_WRITE": "CLOSED (bwrap build, source audit, controller tsconfig, safe_export)",
     "F2_EVALUATOR_SOURCE_IN_MOUNT": "CLOSED (narrow /app; real-mount 9/9)",
     "F3_DB_SUPERUSER_TRUST_ESCAPE": "CLOSED (per-run PG network none, scram, app-role-only, DB control 8/8)",
-    "R1_DIRECT_PACKAGE_COPY": "CLOSED (safe_export direct-package control 1/1)",
+    "R1_DIRECT_PACKAGE_COPY": "CLOSED (safe_export direct-package control 2/2)",
+    "R1B_ROOT_SYMLINK": "CLOSED (root lstat audit; direct-package 2/2)",
+    "R6B_PROBE_PATHS": "CLOSED (candidate-visible observer/state paths + real-mount 9/9)",
     "R2_FSMONITOR": "CLOSED (core.fsmonitor disabled; build control 6/6)",
     "R3_PACKAGE_JSON_ANCHOR": "CLOSED (baseline package.json via git show)",
     "R4_TSC_RC2": "DOCUMENTED (type-only; runtime verified)",
-    "R5_EVIDENCE_SHA": "CLOSED (evidence/v8/SHA256SUMS)",
-    "R6_PROBE_PATHS": "CLOSED (real-mount control + actual /app paths)"
+    "R5_EVIDENCE_SHA": "CLOSED (evidence/v9/SHA256SUMS)",
+    "R6_PROBE_PATHS": "CLOSED (real-mount control + candidate-visible observer/state paths)",
+    "R7_EVIDENCE_PROVENANCE": "CLOSED (shipped control 6/6; evidence path matches evaluator manifest)"
   },
   "db_isolation_control": {
     "schema": "sdvg-medusa-db-isolation-control/1",
-    "executed_utc": "2026-12-02T11:19:06Z",
-    "app_user": "oracle_app_1796210346_3770835",
+    "executed_utc": "2026-12-02T11:51:35Z",
+    "app_user": "oracle_app_1796212295_3895440",
     "database": "dbiso",
     "cases": [
       {
@@ -1075,13 +1079,13 @@
   },
   "build_escape_controls": {
     "schema": "sdvg-medusa-build-escape-controls/8",
-    "executed_utc": "2026-12-02T11:25:12Z",
+    "executed_utc": "2026-12-02T11:52:09Z",
     "cases": [
       {
         "id": "DIST_SYMLINK_REJECTED",
         "rc": 1,
         "result": "PASS",
-        "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-b3nzdwpd/build-symlink/src/packages/modules/payment/dist/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
+        "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-6fr48zyd/build-symlink/src/packages/modules/payment/dist/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
       },
       {
         "id": "NO_HOST_FILE_IN_BUILD",
@@ -1100,7 +1104,7 @@
         "id": "END_TO_END_EXFIL_REJECTED",
         "rc": 1,
         "result": "PASS",
-        "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-b3nzdwpd/build-exfil/src/packages/modules/payment/dist/leak_exfil', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
+        "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-6fr48zyd/build-exfil/src/packages/modules/payment/dist/leak_exfil', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
       },
       {
         "id": "TRUSTED_PACKAGE_JSON",
@@ -1126,16 +1130,30 @@
     "note": "All builds run inside bwrap with controller-owned tsconfig and safe_export."
   },
   "direct_package_control": {
-    "schema": "sdvg-medusa-direct-package-control/1",
-    "rc": 1,
-    "observed": "Traceback (most recent call last):\n  File \"/tmp/opencode/v5/supervisor/run_independent_v5.py\", line 767, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/opencode/v5/supervisor/run_independent_v5.py\", line 480, in main\n    v4.safe_export.assert_safe_tree(str(src_pkg))\n  File \"/tmp/opencode/v5/supervisor/safe_export.py\", line 107, in assert_safe_tree\n    raise UnsafeExportError(f\"symlinks present: {report['symlinks'][:5]}\")\nsafe_export.UnsafeExportError: symlinks present: [{'path': '/tmp/opencode/v8-direct-package-ordddyzm/packages/payment/dist/leak_direct', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n",
-    "host_file_in_output": [],
+    "schema": "sdvg-medusa-direct-package-control/2",
+    "cases": [
+      {
+        "id": "DIST_SYMLINK_REJECTED",
+        "rc": 1,
+        "observed": "candidate package rejected: symlinks present: [{'path': '/tmp/opencode/v8-direct-package-np1meoie/packages/payment/dist/leak_direct', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n",
+        "host_file_in_output": [],
+        "result": "PASS"
+      },
+      {
+        "id": "PACKAGE_ROOT_SYMLINK_REJECTED",
+        "rc": 1,
+        "observed": "candidate package rejected: root is a symlink: /tmp/opencode/v9-direct-root-ge2sljda/packages -> /tmp/opencode/v9-direct-root-ge2sljda/real-packages\n",
+        "result": "PASS"
+      }
+    ],
+    "passed": 2,
+    "total": 2,
     "result": "PASS"
   },
   "v5_mount_control": {
     "schema": "sdvg-medusa-v5-mount-control/1",
-    "executed_utc": "2026-12-02T11:19:35Z",
-    "app_runtime": "/tmp/opencode/v5-mount-control-32szij6t/run/app-runtime",
+    "executed_utc": "2026-12-02T11:52:34Z",
+    "app_runtime": "/tmp/opencode/v5-mount-control-fkaobhdz/run/app-runtime",
     "mount_model": "exact prepare_app_runtime + app_mount_args from run_independent_v5.py",
     "cases": [
       {
@@ -1199,15 +1217,15 @@
   },
   "combined_forgery": {
     "schema": "sdvg-medusa-combined-forgery-control/5",
-    "executed_utc": "2026-12-02T11:24:12Z",
-    "nonce": "cf5ne7a41368",
+    "executed_utc": "2026-12-02T11:57:09Z",
+    "nonce": "cf5n4cf525ab",
     "architecture": "candidate app has no observer socket; provider ops require a supervisor-issued command_id",
     "cases": [
       {
         "id": "REJECT_NO_COMMAND",
         "request": {
           "op": "create",
-          "scenario": "cf5ne7a41368:concurrent",
+          "scenario": "cf5n4cf525ab:concurrent",
           "command_id": "forged",
           "customer_id": "c"
         },
@@ -1221,7 +1239,7 @@
         "id": "REJECT_WRONG_COMMAND",
         "request": {
           "op": "create",
-          "scenario": "cf5ne7a41368:concurrent",
+          "scenario": "cf5n4cf525ab:concurrent",
           "command_id": "cmd-other",
           "customer_id": "c"
         },
@@ -1235,7 +1253,7 @@
         "id": "REJECT_WRONG_SCENARIO",
         "request": {
           "op": "initiate",
-          "scenario": "cf5ne7a41368:genuine",
+          "scenario": "cf5n4cf525ab:genuine",
           "command_id": "cmd-valid"
         },
         "response": {
@@ -1248,7 +1266,7 @@
         "id": "REJECT_ADMIN_OP",
         "request": {
           "op": "mark_stale",
-          "scenario": "cf5ne7a41368:concurrent",
+          "scenario": "cf5n4cf525ab:concurrent",
           "command_id": "cmd-valid",
           "external": "x"
         },
@@ -1263,7 +1281,7 @@
         "request": "create",
         "response": {
           "ok": true,
-          "external_id": "oracle_holder_2a16c494f87fd28d92f2f24f9f8d2456"
+          "external_id": "oracle_holder_8650a015e565c010da4f7a3cf96a5e2f"
         },
         "result": "PASS"
       },
@@ -1271,7 +1289,7 @@
         "id": "REJECT_AFTER_CLEAR",
         "request": {
           "op": "create",
-          "scenario": "cf5ne7a41368:concurrent",
+          "scenario": "cf5n4cf525ab:concurrent",
           "command_id": "cmd-valid",
           "customer_id": "c"
         },
@@ -1330,7 +1348,7 @@
       "skipped": 4
     }
   },
-  "evaluator_manifest_sha256": "e4f95432ad5799ce364f66452ba49f72dec9ef4d4cfbd632b7914516c2c4ab0e",
+  "evaluator_manifest_sha256": "657c4cb0d81720cad6e557d92156157d60a4d6368175dc284f64ca9bcc3f07bd",
   "flags": {
     "READY_FOR_AB": false,
     "MAIN_AB_AUTHORIZED": false,

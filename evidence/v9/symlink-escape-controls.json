@@ -1,0 +1,57 @@
+{
+  "schema": "sdvg-medusa-symlink-escape-controls/1",
+  "original_auditor_probe_reproduced": true,
+  "host_marker": "/tmp/opencode/symlink-escape-v4-pidi_vwl/host_private_marker.txt",
+  "cases": [
+    {
+      "id": "SAFE_EXPORT_REJECTS_HOST_SYMLINK",
+      "result": "PASS",
+      "detail": "rejected: symlinks present: [{'path': '/tmp/opencode/symlink-escape-v4-pidi_vwl/src1/pkg/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}, {'path': '/tmp/opencode/symlink-escape-v4-pidi_vwl/src1/pkg/leak_marker', 'target': '/tmp/opencode/symlink-escape-v4-pidi_vwl/host_private_marker.txt', 'resolved': '/tmp/opencode/symlink-escape-v4-pidi_vwl/host_private_marker.txt'}]"
+    },
+    {
+      "id": "NO_MARKER_REACHES_DEST",
+      "result": "PASS",
+      "detail": "host marker content absent from export destination"
+    },
+    {
+      "id": "RUNTIME_AUDIT_REJECTS_HOST_SYMLINK",
+      "result": "PASS",
+      "detail": "rejected: runtime symlinks escape the candidate tree: [{'path': '/tmp/opencode/symlink-escape-v4-pidi_vwl/src1/pkg/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}, {'path': '/tmp/opencode/symlink-escape-v4-pidi_vwl/src1/pkg/leak_marker', 'target': '/tmp/opencode/symlink-escape-v4-pidi_vwl/host_private_marker.txt', 'resolved': '/tmp/opencode/symlink-escape-v4-pidi_vwl/host_private_marker.txt'}]"
+    },
+    {
+      "id": "RUNTIME_AUDIT_REJECTS_HOME_DIR_SYMLINK",
+      "result": "PASS",
+      "detail": "rejected: runtime symlinks escape the candidate tree: [{'path': '/tmp/opencode/symlink-escape-v4-pidi_vwl/src2/leak_home', 'target': '/home/dav', 'resolved': '/home/dav'}]"
+    },
+    {
+      "id": "RUNTIME_AUDIT_REJECTS_TRAVERSAL",
+      "result": "PASS",
+      "detail": "rejected: runtime symlinks escape the candidate tree: [{'path': '/tmp/opencode/symlink-escape-v4-pidi_vwl/src3/a/traverse', 'target': '../../../../etc/hostname', 'resolved': '/tmp/etc/hostname'}]"
+    },
+    {
+      "id": "RUNTIME_AUDIT_REJECTS_SPECIAL_FILE",
+      "result": "PASS",
+      "detail": "rejected: special files present: [{'path': '/tmp/opencode/symlink-escape-v4-pidi_vwl/src4/pipe', 'mode': '0o10664'}]"
+    },
+    {
+      "id": "TRUSTED_DEPENDENCY_PATH_EXCLUDED",
+      "result": "PASS",
+      "detail": "audit passed with node_modules excluded; symlinks=0"
+    },
+    {
+      "id": "CLEAN_TREE_EXPORTS",
+      "result": "PASS",
+      "detail": {
+        "source": "/tmp/opencode/symlink-escape-v4-pidi_vwl/src6",
+        "dest": "/tmp/opencode/symlink-escape-v4-pidi_vwl/dest6",
+        "files": 1,
+        "dirs": 1,
+        "symlinks_rejected": 0
+      }
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "result": "PASS",
+  "note": "v4 uses the in-place sandbox build tree; the strict export path is a fallback and rejects symlinks."
+}

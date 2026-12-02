@@ -1,12 +1,12 @@
 {
   "schema": "sdvg-medusa-build-escape-controls/8",
-  "executed_utc": "2026-12-02T11:25:12Z",
+  "executed_utc": "2026-12-02T11:52:09Z",
   "cases": [
     {
       "id": "DIST_SYMLINK_REJECTED",
       "rc": 1,
       "result": "PASS",
-      "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-b3nzdwpd/build-symlink/src/packages/modules/payment/dist/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
+      "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-6fr48zyd/build-symlink/src/packages/modules/payment/dist/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
     },
     {
       "id": "NO_HOST_FILE_IN_BUILD",
@@ -25,7 +25,7 @@
       "id": "END_TO_END_EXFIL_REJECTED",
       "rc": 1,
       "result": "PASS",
-      "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-b3nzdwpd/build-exfil/src/packages/modules/payment/dist/leak_exfil', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
+      "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-6fr48zyd/build-exfil/src/packages/modules/payment/dist/leak_exfil', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
     },
     {
       "id": "TRUSTED_PACKAGE_JSON",

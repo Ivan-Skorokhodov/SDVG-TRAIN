@@ -1,6 +1,6 @@
 {
-  "schema": "sdvg-medusa-final-readiness-matrix/8",
-  "generated_utc": "2026-12-02T11:20:00Z",
+  "schema": "sdvg-medusa-final-readiness-matrix/9",
+  "generated_utc": "2026-12-02T12:05:00Z",
   "core_baseline": {
     "main": "b12ba8e1d13fe6ddd332215a585ceae9c5a7d7b2",
     "tag": "sdvg-core-v0.8.0"
@@ -35,7 +35,7 @@
     "execution_gate": "13/13",
     "symlink_escape": "8/8",
     "build_escape": "6/6",
-    "direct_package": "1/1",
+    "direct_package": "2/2",
     "v5_mount": "9/9",
     "db_isolation": "8/8",
     "combined_forgery": "FABRICATION_REJECTED",

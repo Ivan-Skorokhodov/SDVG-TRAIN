@@ -1,7 +1,7 @@
 {
-  "schema": "sdvg-medusa-blocking-findings-closure/8",
-  "generated_utc": "2026-12-02T11:20:00Z",
-  "reviewed_head_v7": "f7cd2f9f2150d163e645abfd0cb21a45a48abc89",
+  "schema": "sdvg-medusa-blocking-findings-closure/9",
+  "generated_utc": "2026-12-02T12:05:00Z",
+  "reviewed_head_v8": "f064267d6667d6034977bc1a015715319f77404f",
   "findings": {
     "BLK-ORACLE-FAILOPEN": {
       "status": "CLOSED",
@@ -47,7 +47,11 @@
     },
     "R1_DIRECT_PACKAGE_COPY": {
       "status": "CLOSED",
-      "closure": true
+      "closure": true,
+      "evidence": [
+        "direct package 2/2",
+        "root symlink rejected"
+      ]
     },
     "R2_FSMONITOR": {
       "status": "CLOSED",
@@ -67,7 +71,20 @@
     },
     "R6_PROBE_PATHS": {
       "status": "CLOSED",
-      "closure": true
+      "closure": true,
+      "evidence": [
+        "candidate-visible observer/state paths",
+        "real mount 9/9"
+      ]
+    },
+    "R7_EVIDENCE_PROVENANCE": {
+      "status": "CLOSED",
+      "closure": true,
+      "evidence": [
+        "shipped control schema /8",
+        "FSMONITOR_DISABLED present",
+        "6/6 from shipped evaluator"
+      ]
     },
     "ARBITRARY_CANDIDATE_PATH": {
       "status": "IMPLEMENTED_AND_VERIFIED",

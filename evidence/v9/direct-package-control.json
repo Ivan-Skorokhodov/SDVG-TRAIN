@@ -1,0 +1,21 @@
+{
+  "schema": "sdvg-medusa-direct-package-control/2",
+  "cases": [
+    {
+      "id": "DIST_SYMLINK_REJECTED",
+      "rc": 1,
+      "observed": "candidate package rejected: symlinks present: [{'path': '/tmp/opencode/v8-direct-package-np1meoie/packages/payment/dist/leak_direct', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n",
+      "host_file_in_output": [],
+      "result": "PASS"
+    },
+    {
+      "id": "PACKAGE_ROOT_SYMLINK_REJECTED",
+      "rc": 1,
+      "observed": "candidate package rejected: root is a symlink: /tmp/opencode/v9-direct-root-ge2sljda/packages -> /tmp/opencode/v9-direct-root-ge2sljda/real-packages\n",
+      "result": "PASS"
+    }
+  ],
+  "passed": 2,
+  "total": 2,
+  "result": "PASS"
+}
