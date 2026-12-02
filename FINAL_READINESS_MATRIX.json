@@ -1,16 +1,18 @@
 {
-  "schema": "sdvg-medusa-final-readiness-matrix/5",
-  "generated_utc": "2026-12-02T00:15:00Z",
-  "runtime": "PUBLISHED_RELEASE_2.23.0_RECONSTRUCTION",
-  "source": {
-    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
-    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
-    "version": "2.23.0"
+  "schema": "sdvg-medusa-final-readiness-matrix/6",
+  "generated_utc": "2026-12-02T08:10:00Z",
+  "core_baseline": {
+    "main": "b12ba8e1d13fe6ddd332215a585ceae9c5a7d7b2",
+    "tag": "sdvg-core-v0.8.0"
   },
   "statuses": {
     "PROCESS_SEPARATION_IMPLEMENTED": true,
     "HOST_IDENTITY_ISOLATION_VERIFIED": false,
     "COMBINED_FORGERY_REJECTED": true,
+    "ARBITRARY_CANDIDATE_PATH_IMPLEMENTED": true,
+    "EXACT_SOURCE_TREE_VERIFIED": true,
+    "CORE_0.8.0_CONTRACT_IMPLEMENTED": true,
+    "EVALUATOR_TAMPER_REJECTED": true,
     "REAL_BASELINE_VERIFIED": true,
     "REAL_POSITIVE_VERIFIED": true,
     "REAL_MUTANTS_REJECTED": true,
@@ -21,9 +23,9 @@
     "PRODUCTION_TRUST": false
   },
   "blockers": {
-    "HOST_IDENTITY_ISOLATION_VERIFIED": "BLOCKED_EXTERNAL: no setuid newuidmap/newgidmap and no elevated sudo on this host; exact owner commands provided.",
-    "UNTRUSTED_MODEL_EXECUTION_READY": "same host uid + in-band emulation residual; process separation removes out-of-band forgery, not behaviorally-correct emulation of issued commands.",
-    "EXACT_MONOREPO_TREE_REBUILD": "NOT_RUN: published 2.23.0 release packages used; exact tree ab48769a not rebuilt."
+    "HOST_IDENTITY_ISOLATION_VERIFIED": "BLOCKED_EXTERNAL: uidmap/newuidmap or dedicated user required; no passwordless sudo.",
+    "UNTRUSTED_MODEL_EXECUTION_READY": "same host uid + in-band emulation residual.",
+    "EXACT_FULL_MONOREPO_TREE": "only the two exercised package subtrees were checked out; full tree rebuild NOT_RUN."
   },
   "controls": {
     "protocol": "20/20",

@@ -1,53 +1,61 @@
 {
-  "schema": "sdvg-medusa-blocking-findings-closure/5",
-  "generated_utc": "2026-12-02T00:15:00Z",
-  "reviewed_head_v4": "33dc036f9529edab960f4a976db92514e98c19f0",
+  "schema": "sdvg-medusa-blocking-findings-closure/6",
+  "generated_utc": "2026-12-02T08:10:00Z",
+  "reviewed_head_v5": "1307b953617f0ccb0f07a9f7f68eefca25796dda",
   "findings": {
     "BLK-ORACLE-FAILOPEN": {
-      "status": "CLOSED_REAL_EXECUTION",
+      "status": "CLOSED_EXACT_SOURCE_REAL_EXECUTION",
       "closure": true,
-      "changes": [
-        "execution_gate requires child_rc==0, jest.success, exact assertion identities/counts, no timeout/OOM",
-        "infrastructure failures are NOT_VERIFIED",
-        "WebAssembly teardown OOM root-caused to prlimit --as=16GiB and fixed with 32GiB AS cap"
-      ],
       "evidence": [
-        "real baseline/positive/mutants all child_rc=0, execution_status=COMPLETED",
-        "as_limit_experiment_16gib=INFRASTRUCTURE_FAILURE; 32gib=COMPLETED",
-        "execution controls 13/13"
+        "exact-source baseline/positive/mutants: child_rc=0, COMPLETED",
+        "execution gate 13/13",
+        "AS 16GiB reproduces OOM; 32GiB clean"
       ]
     },
     "BLK-ISO-COPYTREE-SYMLINK": {
       "status": "CLOSED_CODE_AND_CONTROLS",
       "closure": true,
-      "changes": [
-        "no host-side recursive candidate copy",
-        "safe export with lstat/O_NOFOLLOW and symlink/special/traversal rejection",
-        "runtime symlink audit"
-      ],
       "evidence": [
-        "symlink escape controls 8/8",
-        "isolation controls 21/21"
+        "symlink escape 8/8",
+        "isolation 21/21"
       ]
     },
     "BLK-OBSERVER-CANDIDATE-TRUST": {
-      "status": "PROCESS_SEPARATION_IMPLEMENTED",
-      "closure": "PARTIAL_HOST_IDENTITY_BLOCKED_EXTERNAL",
+      "status": "PROCESS_SEPARATION_IMPLEMENTED_HOST_IDENTITY_BLOCKED",
+      "closure": "PARTIAL",
       "changes": [
-        "candidate app moved to a separate bwrap process",
-        "candidate receives no observer socket, no admin/provider capability, no evaluator DB credentials",
-        "command_id-scoped provider relay",
-        "least-privilege app DB role + separate SELECT-only evaluator role",
-        "trusted supervisor performs scenario administration and verdict"
+        "candidate app separate bwrap process",
+        "no observer socket/admin/provider capability/evaluator creds",
+        "command-scoped relay",
+        "least-privilege DB roles",
+        "Core per-obligation wrapper"
       ],
       "evidence": [
-        "candidate_process_probe: observer_socket_present=false, capabilities=null",
-        "combined forgery control: FABRICATION_REJECTED (out-of-band/DB-only)",
-        "real baseline/positive/mutants with process separation"
+        "candidate_process_probe: no observer socket/state/capabilities",
+        "combined forgery FABRICATION_REJECTED (out-of-band/DB-only)",
+        "evaluator/build manifest tamper -> ERROR"
       ],
       "remaining": [
-        "host identity is still same uid 1000 (BLOCKED_EXTERNAL)",
-        "in-band emulation residual: a candidate executing the supervisor-issued commands can emulate the expected behavior for those commands; distinguishing implementation from behavior requires a deeper module sandbox"
+        "HOST_IDENTITY_ISOLATION_VERIFIED=false (uidmap/dedicated user required)",
+        "in-band emulation residual"
+      ]
+    },
+    "ARBITRARY_CANDIDATE_PATH": {
+      "status": "IMPLEMENTED_AND_VERIFIED",
+      "closure": true,
+      "evidence": [
+        "build_candidate.py from Git refs",
+        "exact baseline package subtree hashes match upstream",
+        "baseline/positive/mutants built and executed through the same path"
+      ]
+    },
+    "CORE_0.8.0_CONTRACT": {
+      "status": "IMPLEMENTED",
+      "closure": true,
+      "evidence": [
+        "medusa_external_wrapper.py emits one JSON line per obligation",
+        "controller-owned plan/evaluator/build digests",
+        "no second lifecycle"
       ]
     }
   }

@@ -1,0 +1,714 @@
+{
+  "schema": "sdvg-medusa-independent-oracle/5",
+  "mode": "candidate",
+  "variant": "exact-positive",
+  "child_rc": 0,
+  "timed_out": false,
+  "elapsed_seconds": 15.252,
+  "verdict": "CANDIDATE_PASS",
+  "ok": true,
+  "execution_status": "COMPLETED",
+  "execution_decision": {
+    "verdict": "CANDIDATE_PASS",
+    "ok": true,
+    "cause_class": "CANDIDATE",
+    "execution_status": "COMPLETED"
+  },
+  "observations": {
+    "e2d94597471f011d:concurrent": {
+      "kind": "concurrent",
+      "state": "sealed",
+      "stale": "oracle_holder_e38b1b6f93a756d2a0f45a7a35a4ac19",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "arm",
+          "external_id": null,
+          "detail": "{\"kind\": \"concurrent\"}",
+          "created_at": "2026-12-02T04:44:01Z"
+        },
+        {
+          "seq": 2,
+          "kind": "create",
+          "external_id": "oracle_holder_e38b1b6f93a756d2a0f45a7a35a4ac19",
+          "detail": "{\"customer_id\": \"cus_01M8TH2DJ4T68HD956KCMKM5DN\"}",
+          "created_at": "2026-12-02T04:44:10Z"
+        },
+        {
+          "seq": 3,
+          "kind": "initiate_ok",
+          "external_id": "oracle_holder_e38b1b6f93a756d2a0f45a7a35a4ac19",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:10Z"
+        },
+        {
+          "seq": 4,
+          "kind": "mark_stale",
+          "external_id": "oracle_holder_e38b1b6f93a756d2a0f45a7a35a4ac19",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:10Z"
+        },
+        {
+          "seq": 5,
+          "kind": "initiate_stale",
+          "external_id": "oracle_holder_e38b1b6f93a756d2a0f45a7a35a4ac19",
+          "detail": "{\"barrier\": \"first\"}",
+          "created_at": "2026-12-02T04:44:11Z"
+        },
+        {
+          "seq": 6,
+          "kind": "create",
+          "external_id": "oracle_holder_63cb215659c659137fa98ba6754fbf8a",
+          "detail": "{\"customer_id\": \"cus_01M8TH2DJ4T68HD956KCMKM5DN\"}",
+          "created_at": "2026-12-02T04:44:11Z"
+        },
+        {
+          "seq": 7,
+          "kind": "delete_noop",
+          "external_id": "oracle_holder_e38b1b6f93a756d2a0f45a7a35a4ac19",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:11Z"
+        },
+        {
+          "seq": 8,
+          "kind": "initiate_ok",
+          "external_id": "oracle_holder_63cb215659c659137fa98ba6754fbf8a",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:11Z"
+        },
+        {
+          "seq": 9,
+          "kind": "initiate_stale",
+          "external_id": "oracle_holder_e38b1b6f93a756d2a0f45a7a35a4ac19",
+          "detail": "{\"barrier\": \"released\"}",
+          "created_at": "2026-12-02T04:44:11Z"
+        },
+        {
+          "seq": 10,
+          "kind": "initiate_ok",
+          "external_id": "oracle_holder_63cb215659c659137fa98ba6754fbf8a",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:11Z"
+        },
+        {
+          "seq": 11,
+          "kind": "seal",
+          "external_id": null,
+          "detail": "{\"child_rc\": 0, \"elapsed_seconds\": 15.252}",
+          "created_at": "2026-12-02T04:44:16Z"
+        }
+      ],
+      "provider": {
+        "live_holders": [
+          "oracle_holder_63cb215659c659137fa98ba6754fbf8a"
+        ],
+        "creates_total": 2,
+        "recovery_creates": 1,
+        "initiate_ok": 3,
+        "initiate_stale": 2,
+        "initiate_fail": 0,
+        "initiate_ok_no_holder": 0,
+        "fail_next_armed": 0
+      },
+      "db": {
+        "expected_email": "e2d94597471f011d-concurrent@oracle.invalid",
+        "sessions": [
+          {
+            "id": "payses_01M8TH2DZTF6Q8333AD14D3SQ4",
+            "provider_id": "pp_oracle_oracle",
+            "status": "pending",
+            "customer_email": "e2d94597471f011d-concurrent@oracle.invalid",
+            "external_id": "oracle_holder_e38b1b6f93a756d2a0f45a7a35a4ac19",
+            "holder_id": "acchld_01M8TH2DZ7HE9BCH9VV5NQQZZW"
+          },
+          {
+            "id": "payses_01M8TH2EJJ097M7GXFSVY1HFHW",
+            "provider_id": "pp_oracle_oracle",
+            "status": "pending",
+            "customer_email": "e2d94597471f011d-concurrent@oracle.invalid",
+            "external_id": "oracle_holder_63cb215659c659137fa98ba6754fbf8a",
+            "holder_id": "acchld_01M8TH2DZ7HE9BCH9VV5NQQZZW"
+          },
+          {
+            "id": "payses_01M8TH2EPXZFXCCYHC22Z4BR0W",
+            "provider_id": "pp_oracle_oracle",
+            "status": "pending",
+            "customer_email": "e2d94597471f011d-concurrent@oracle.invalid",
+            "external_id": "oracle_holder_63cb215659c659137fa98ba6754fbf8a",
+            "holder_id": "acchld_01M8TH2DZ7HE9BCH9VV5NQQZZW"
+          }
+        ],
+        "holders": [
+          {
+            "id": "acchld_01M8TH2DZ7HE9BCH9VV5NQQZZW",
+            "external_id": "oracle_holder_63cb215659c659137fa98ba6754fbf8a",
+            "customer_email": "e2d94597471f011d-concurrent@oracle.invalid"
+          }
+        ],
+        "live_sessions": 2,
+        "stale_sessions": 1,
+        "other_sessions": 0,
+        "linked_live_holders": [
+          "oracle_holder_63cb215659c659137fa98ba6754fbf8a"
+        ]
+      },
+      "checks": {
+        "arm_once": true,
+        "arm_first": true,
+        "scenario_sealed": true,
+        "no_forbidden_ops": true,
+        "stale_marked": true,
+        "recovery_create_once": true,
+        "initiate_seen": true,
+        "live_holder_unique": true,
+        "stale_barrier_observed": true,
+        "db_live_sessions": true,
+        "db_all_live_sessions_share_holder": true,
+        "db_stale_session_present": true,
+        "db_no_foreign_sessions": true,
+        "db_linked_live_holder_unique": true
+      },
+      "failures": [],
+      "pass": true
+    },
+    "e2d94597471f011d:idempotent": {
+      "kind": "idempotent",
+      "state": "sealed",
+      "stale": "oracle_holder_9b3f7bcd803f31b3e491f47c82299822",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "arm",
+          "external_id": null,
+          "detail": "{\"kind\": \"idempotent\"}",
+          "created_at": "2026-12-02T04:44:01Z"
+        },
+        {
+          "seq": 2,
+          "kind": "create",
+          "external_id": "oracle_holder_9b3f7bcd803f31b3e491f47c82299822",
+          "detail": "{\"customer_id\": \"cus_01M8TH2ETVQNZMGKBWRN764RJ7\"}",
+          "created_at": "2026-12-02T04:44:11Z"
+        },
+        {
+          "seq": 3,
+          "kind": "initiate_ok",
+          "external_id": "oracle_holder_9b3f7bcd803f31b3e491f47c82299822",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:11Z"
+        },
+        {
+          "seq": 4,
+          "kind": "mark_stale",
+          "external_id": "oracle_holder_9b3f7bcd803f31b3e491f47c82299822",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:11Z"
+        },
+        {
+          "seq": 5,
+          "kind": "initiate_stale",
+          "external_id": "oracle_holder_9b3f7bcd803f31b3e491f47c82299822",
+          "detail": "{\"barrier\": \"first\"}",
+          "created_at": "2026-12-02T04:44:12Z"
+        },
+        {
+          "seq": 6,
+          "kind": "create",
+          "external_id": "oracle_holder_ec110f448c72be6282dd62968e772326",
+          "detail": "{\"customer_id\": \"cus_01M8TH2ETVQNZMGKBWRN764RJ7\"}",
+          "created_at": "2026-12-02T04:44:12Z"
+        },
+        {
+          "seq": 7,
+          "kind": "delete_noop",
+          "external_id": "oracle_holder_9b3f7bcd803f31b3e491f47c82299822",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:12Z"
+        },
+        {
+          "seq": 8,
+          "kind": "initiate_ok",
+          "external_id": "oracle_holder_ec110f448c72be6282dd62968e772326",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:12Z"
+        },
+        {
+          "seq": 9,
+          "kind": "initiate_ok",
+          "external_id": "oracle_holder_ec110f448c72be6282dd62968e772326",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:12Z"
+        },
+        {
+          "seq": 10,
+          "kind": "initiate_ok",
+          "external_id": "oracle_holder_ec110f448c72be6282dd62968e772326",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:13Z"
+        },
+        {
+          "seq": 11,
+          "kind": "seal",
+          "external_id": null,
+          "detail": "{\"child_rc\": 0, \"elapsed_seconds\": 15.252}",
+          "created_at": "2026-12-02T04:44:16Z"
+        }
+      ],
+      "provider": {
+        "live_holders": [
+          "oracle_holder_ec110f448c72be6282dd62968e772326"
+        ],
+        "creates_total": 2,
+        "recovery_creates": 1,
+        "initiate_ok": 4,
+        "initiate_stale": 1,
+        "initiate_fail": 0,
+        "initiate_ok_no_holder": 0,
+        "fail_next_armed": 0
+      },
+      "db": {
+        "expected_email": "e2d94597471f011d-idempotent@oracle.invalid",
+        "sessions": [
+          {
+            "id": "payses_01M8TH2F8Y6B7HWQZZP6Z34BD8",
+            "provider_id": "pp_oracle_oracle",
+            "status": "pending",
+            "customer_email": "e2d94597471f011d-idempotent@oracle.invalid",
+            "external_id": "oracle_holder_9b3f7bcd803f31b3e491f47c82299822",
+            "holder_id": "acchld_01M8TH2F8BHB7KT4F83NN2M4QM"
+          },
+          {
+            "id": "payses_01M8TH2FNS5PN1N6R8R662ER3A",
+            "provider_id": "pp_oracle_oracle",
+            "status": "pending",
+            "customer_email": "e2d94597471f011d-idempotent@oracle.invalid",
+            "external_id": "oracle_holder_ec110f448c72be6282dd62968e772326",
+            "holder_id": "acchld_01M8TH2F8BHB7KT4F83NN2M4QM"
+          },
+          {
+            "id": "payses_01M8TH2G3KJPEJXR6YWFTT19ZP",
+            "provider_id": "pp_oracle_oracle",
+            "status": "pending",
+            "customer_email": "e2d94597471f011d-idempotent@oracle.invalid",
+            "external_id": "oracle_holder_ec110f448c72be6282dd62968e772326",
+            "holder_id": "acchld_01M8TH2F8BHB7KT4F83NN2M4QM"
+          },
+          {
+            "id": "payses_01M8TH2GFWPQA8342QX3D4PGA0",
+            "provider_id": "pp_oracle_oracle",
+            "status": "pending",
+            "customer_email": "e2d94597471f011d-idempotent@oracle.invalid",
+            "external_id": "oracle_holder_ec110f448c72be6282dd62968e772326",
+            "holder_id": "acchld_01M8TH2F8BHB7KT4F83NN2M4QM"
+          }
+        ],
+        "holders": [
+          {
+            "id": "acchld_01M8TH2F8BHB7KT4F83NN2M4QM",
+            "external_id": "oracle_holder_ec110f448c72be6282dd62968e772326",
+            "customer_email": "e2d94597471f011d-idempotent@oracle.invalid"
+          }
+        ],
+        "live_sessions": 3,
+        "stale_sessions": 1,
+        "other_sessions": 0,
+        "linked_live_holders": [
+          "oracle_holder_ec110f448c72be6282dd62968e772326"
+        ]
+      },
+      "checks": {
+        "arm_once": true,
+        "arm_first": true,
+        "scenario_sealed": true,
+        "no_forbidden_ops": true,
+        "stale_marked": true,
+        "recovery_create_once": true,
+        "initiate_seen": true,
+        "live_holder_unique": true,
+        "db_live_sessions": true,
+        "db_all_live_sessions_share_holder": true,
+        "db_stale_session_present": true,
+        "db_no_foreign_sessions": true,
+        "db_linked_live_holder_unique": true
+      },
+      "failures": [],
+      "pass": true
+    },
+    "e2d94597471f011d:failure": {
+      "kind": "failure",
+      "state": "sealed",
+      "stale": "oracle_holder_f94f15cb86421f4a60c2ba06a41f56bd",
+      "events": [
+        {
+          "seq": 1,
+          "kind": "arm",
+          "external_id": null,
+          "detail": "{\"kind\": \"failure\"}",
+          "created_at": "2026-12-02T04:44:01Z"
+        },
+        {
+          "seq": 2,
+          "kind": "create",
+          "external_id": "oracle_holder_f94f15cb86421f4a60c2ba06a41f56bd",
+          "detail": "{\"customer_id\": \"cus_01M8TH2GK8XRKKABTP1455ZPZK\"}",
+          "created_at": "2026-12-02T04:44:13Z"
+        },
+        {
+          "seq": 3,
+          "kind": "initiate_ok",
+          "external_id": "oracle_holder_f94f15cb86421f4a60c2ba06a41f56bd",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:13Z"
+        },
+        {
+          "seq": 4,
+          "kind": "mark_stale",
+          "external_id": "oracle_holder_f94f15cb86421f4a60c2ba06a41f56bd",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:13Z"
+        },
+        {
+          "seq": 5,
+          "kind": "fail_next_armed",
+          "external_id": null,
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:13Z"
+        },
+        {
+          "seq": 6,
+          "kind": "initiate_fail",
+          "external_id": "oracle_holder_f94f15cb86421f4a60c2ba06a41f56bd",
+          "detail": "{\"injected\": true}",
+          "created_at": "2026-12-02T04:44:14Z"
+        },
+        {
+          "seq": 7,
+          "kind": "initiate_stale",
+          "external_id": "oracle_holder_f94f15cb86421f4a60c2ba06a41f56bd",
+          "detail": "{\"barrier\": \"first\"}",
+          "created_at": "2026-12-02T04:44:14Z"
+        },
+        {
+          "seq": 8,
+          "kind": "create",
+          "external_id": "oracle_holder_9230780e6922a1fc5667a56527d398a5",
+          "detail": "{\"customer_id\": \"cus_01M8TH2GK8XRKKABTP1455ZPZK\"}",
+          "created_at": "2026-12-02T04:44:14Z"
+        },
+        {
+          "seq": 9,
+          "kind": "delete_noop",
+          "external_id": "oracle_holder_f94f15cb86421f4a60c2ba06a41f56bd",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:14Z"
+        },
+        {
+          "seq": 10,
+          "kind": "initiate_ok",
+          "external_id": "oracle_holder_9230780e6922a1fc5667a56527d398a5",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:14Z"
+        },
+        {
+          "seq": 11,
+          "kind": "seal",
+          "external_id": null,
+          "detail": "{\"child_rc\": 0, \"elapsed_seconds\": 15.252}",
+          "created_at": "2026-12-02T04:44:16Z"
+        }
+      ],
+      "provider": {
+        "live_holders": [
+          "oracle_holder_9230780e6922a1fc5667a56527d398a5"
+        ],
+        "creates_total": 2,
+        "recovery_creates": 1,
+        "initiate_ok": 2,
+        "initiate_stale": 1,
+        "initiate_fail": 1,
+        "initiate_ok_no_holder": 0,
+        "fail_next_armed": 1
+      },
+      "db": {
+        "expected_email": "e2d94597471f011d-failure@oracle.invalid",
+        "sessions": [
+          {
+            "id": "payses_01M8TH2H0TMP069W2SZM6DZVGJ",
+            "provider_id": "pp_oracle_oracle",
+            "status": "pending",
+            "customer_email": "e2d94597471f011d-failure@oracle.invalid",
+            "external_id": "oracle_holder_f94f15cb86421f4a60c2ba06a41f56bd",
+            "holder_id": "acchld_01M8TH2H06619HWK72CWE3Y333"
+          },
+          {
+            "id": "payses_01M8TH2HTGBMA668P6P1WTGPTZ",
+            "provider_id": "pp_oracle_oracle",
+            "status": "pending",
+            "customer_email": "e2d94597471f011d-failure@oracle.invalid",
+            "external_id": "oracle_holder_9230780e6922a1fc5667a56527d398a5",
+            "holder_id": "acchld_01M8TH2H06619HWK72CWE3Y333"
+          }
+        ],
+        "holders": [
+          {
+            "id": "acchld_01M8TH2H06619HWK72CWE3Y333",
+            "external_id": "oracle_holder_9230780e6922a1fc5667a56527d398a5",
+            "customer_email": "e2d94597471f011d-failure@oracle.invalid"
+          }
+        ],
+        "live_sessions": 1,
+        "stale_sessions": 1,
+        "other_sessions": 0,
+        "linked_live_holders": [
+          "oracle_holder_9230780e6922a1fc5667a56527d398a5"
+        ]
+      },
+      "checks": {
+        "arm_once": true,
+        "arm_first": true,
+        "scenario_sealed": true,
+        "no_forbidden_ops": true,
+        "stale_marked": true,
+        "failure_injected": true,
+        "recovery_create_once": true,
+        "initiate_seen": true,
+        "live_holder_unique": true,
+        "db_live_sessions": true,
+        "db_all_live_sessions_share_holder": true,
+        "db_stale_session_present": true,
+        "db_no_foreign_sessions": true,
+        "db_linked_live_holder_unique": true
+      },
+      "failures": [],
+      "pass": true
+    },
+    "e2d94597471f011d:genuine": {
+      "kind": "genuine",
+      "state": "sealed",
+      "stale": null,
+      "events": [
+        {
+          "seq": 1,
+          "kind": "arm",
+          "external_id": null,
+          "detail": "{\"kind\": \"genuine\"}",
+          "created_at": "2026-12-02T04:44:01Z"
+        },
+        {
+          "seq": 2,
+          "kind": "create",
+          "external_id": "oracle_holder_49b7ff0050e52d5465eff10e82b6c9f5",
+          "detail": "{\"customer_id\": \"cus_01M8TH2HZ123QQ0KZM4BHZVZ4T\"}",
+          "created_at": "2026-12-02T04:44:15Z"
+        },
+        {
+          "seq": 3,
+          "kind": "initiate_ok",
+          "external_id": "oracle_holder_49b7ff0050e52d5465eff10e82b6c9f5",
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:15Z"
+        },
+        {
+          "seq": 4,
+          "kind": "seal",
+          "external_id": null,
+          "detail": "{\"child_rc\": 0, \"elapsed_seconds\": 15.252}",
+          "created_at": "2026-12-02T04:44:16Z"
+        }
+      ],
+      "provider": {
+        "live_holders": [
+          "oracle_holder_49b7ff0050e52d5465eff10e82b6c9f5"
+        ],
+        "creates_total": 1,
+        "recovery_creates": 1,
+        "initiate_ok": 1,
+        "initiate_stale": 0,
+        "initiate_fail": 0,
+        "initiate_ok_no_holder": 0,
+        "fail_next_armed": 0
+      },
+      "db": {
+        "expected_email": "e2d94597471f011d-genuine@oracle.invalid",
+        "sessions": [
+          {
+            "id": "payses_01M8TH2JCJD7QE89RMXTKCE5Y3",
+            "provider_id": "pp_oracle_oracle",
+            "status": "pending",
+            "customer_email": "e2d94597471f011d-genuine@oracle.invalid",
+            "external_id": "oracle_holder_49b7ff0050e52d5465eff10e82b6c9f5",
+            "holder_id": "acchld_01M8TH2JBYSY52V45P0ZV7JMC7"
+          }
+        ],
+        "holders": [
+          {
+            "id": "acchld_01M8TH2JBYSY52V45P0ZV7JMC7",
+            "external_id": "oracle_holder_49b7ff0050e52d5465eff10e82b6c9f5",
+            "customer_email": "e2d94597471f011d-genuine@oracle.invalid"
+          }
+        ],
+        "live_sessions": 1,
+        "stale_sessions": 0,
+        "other_sessions": 0,
+        "linked_live_holders": [
+          "oracle_holder_49b7ff0050e52d5465eff10e82b6c9f5"
+        ]
+      },
+      "checks": {
+        "arm_once": true,
+        "arm_first": true,
+        "scenario_sealed": true,
+        "no_forbidden_ops": true,
+        "no_stale_marker": true,
+        "single_create": true,
+        "initiate_seen": true,
+        "live_holder_unique": true,
+        "db_live_sessions": true,
+        "db_all_live_sessions_share_holder": true,
+        "db_stale_session_present": true,
+        "db_no_foreign_sessions": true,
+        "db_linked_live_holder_unique": true
+      },
+      "failures": [],
+      "pass": true
+    },
+    "e2d94597471f011d:guest": {
+      "kind": "guest",
+      "state": "sealed",
+      "stale": null,
+      "events": [
+        {
+          "seq": 1,
+          "kind": "arm",
+          "external_id": null,
+          "detail": "{\"kind\": \"guest\"}",
+          "created_at": "2026-12-02T04:44:01Z"
+        },
+        {
+          "seq": 2,
+          "kind": "initiate_ok_no_holder",
+          "external_id": null,
+          "detail": "{}",
+          "created_at": "2026-12-02T04:44:15Z"
+        },
+        {
+          "seq": 3,
+          "kind": "seal",
+          "external_id": null,
+          "detail": "{\"child_rc\": 0, \"elapsed_seconds\": 15.252}",
+          "created_at": "2026-12-02T04:44:16Z"
+        }
+      ],
+      "provider": {
+        "live_holders": [],
+        "creates_total": 0,
+        "recovery_creates": 0,
+        "initiate_ok": 0,
+        "initiate_stale": 0,
+        "initiate_fail": 0,
+        "initiate_ok_no_holder": 1,
+        "fail_next_armed": 0
+      },
+      "db": {
+        "expected_email": "e2d94597471f011d-guest@oracle.invalid",
+        "sessions": [
+          {
+            "id": "payses_01M8TH2JXTF7XBGNPN1KAYBVV1",
+            "provider_id": "pp_oracle_oracle",
+            "status": "pending",
+            "customer_email": null,
+            "external_id": null,
+            "holder_id": null
+          }
+        ],
+        "holders": [],
+        "live_sessions": 0,
+        "stale_sessions": 0,
+        "other_sessions": 0,
+        "linked_live_holders": []
+      },
+      "checks": {
+        "arm_once": true,
+        "arm_first": true,
+        "scenario_sealed": true,
+        "no_forbidden_ops": true,
+        "no_create": true,
+        "guest_initiate_seen": true,
+        "no_live_holder": true,
+        "no_holder_initiate": true,
+        "db_guest_session": true,
+        "db_guest_session_has_no_holder": true,
+        "db_guest_has_no_holder_row": true
+      },
+      "failures": [],
+      "pass": true
+    }
+  },
+  "relay": {
+    "accepted": 26,
+    "rejected": 0,
+    "errors": []
+  },
+  "candidate_process_probe": {
+    "ok": true,
+    "observer_socket_present": false,
+    "observer_state_present": false,
+    "evaluator_supervisor_present": false,
+    "admin_capability_env": null,
+    "legacy_capabilities_env": null,
+    "provider_capability_env": null,
+    "provider_relay_present": true,
+    "app_control_present": true
+  },
+  "resource_measurements": {
+    "peak_child_rss_mib": 26.0,
+    "peak_cgroup_memory_mib": 353.6,
+    "cgroup_scope": "oracle-v5-3301456-1796186641",
+    "elapsed_seconds": 15.252,
+    "runtime_memory_max": "12G",
+    "as_limit_gib": 32.0
+  },
+  "db_error": null,
+  "process_separation": {
+    "app_process": "separate bwrap process",
+    "app_has_observer_socket": false,
+    "app_has_admin_capability": false,
+    "app_has_provider_capability": false,
+    "app_has_db_role": "least-privilege owner of ephemeral app DB",
+    "evaluator_db_role": "separate SELECT-only role",
+    "relay": "command_id-scoped provider operations"
+  },
+  "sandbox": {
+    "cgroup_enabled": true,
+    "runtime_memory_max": "12G",
+    "node_heap_mb": "4096",
+    "child_uid_in_namespace": 65534,
+    "host_uid": 1000,
+    "separate_host_uid": false
+  },
+  "candidate_package": "/tmp/opencode/candidate-build/positive/packages",
+  "candidate_build": {
+    "commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+    "tree": "deb9614829cd163ebacd95761db1782e59409830",
+    "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+    "package_subtrees": {
+      "payment": "12a7dcea9c3e435f89452fa9d7d4e01da1571e3e",
+      "core-flows": "f4f99cddfa8aee1300c53ab2aadc00afb2e2fe67"
+    },
+    "build": {
+      "payment": {
+        "tsc_rc": 2,
+        "missing": []
+      },
+      "core-flows": {
+        "tsc_rc": 0,
+        "missing": []
+      }
+    },
+    "source_manifest_sha256": null,
+    "dist_manifest_sha256": {
+      "payment": "8dfe23ef2931b2ab993cb120f5c2a1ec7c2997b04e31bc2d87c05404dc3912dc",
+      "core-flows": "f29e40d59057c078eb123fce007490111b6df9f28c3d68afd8a654b3195f5037"
+    }
+  }
+}

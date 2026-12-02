@@ -1,0 +1,153 @@
+{
+  "schema": "sdvg-medusa-candidate-evaluation-path/1",
+  "generated_utc": "2026-12-02T08:10:00Z",
+  "controller": "build_candidate.py",
+  "inputs": [
+    "--repo",
+    "--ref",
+    "--base",
+    "--out",
+    "--node-modules"
+  ],
+  "verification": [
+    "git rev-parse commit/tree",
+    "merge-base --is-ancestor verified base",
+    "clean worktree",
+    "git archive export",
+    "package subtree SHA",
+    "source manifest",
+    "dist manifest",
+    "required dist files",
+    "tsc/tsc-alias build log"
+  ],
+  "runtime": "v5 process-separated app host + command-scoped provider relay",
+  "binding": [
+    "candidate commit",
+    "candidate tree",
+    "package subtree SHAs",
+    "source manifest SHA",
+    "dist manifest SHA",
+    "evaluator manifest SHA",
+    "observer state SHA",
+    "verdict"
+  ],
+  "candidates": {
+    "baseline": {
+      "commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+      "tree": "0594fb847e658f9041115ade75b696664e817703",
+      "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+      "package_subtrees": {
+        "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+        "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+      },
+      "build": {
+        "payment": {
+          "tsc_rc": 2,
+          "missing": []
+        },
+        "core-flows": {
+          "tsc_rc": 0,
+          "missing": []
+        }
+      },
+      "source_manifest_sha256": null,
+      "dist_manifest_sha256": {
+        "payment": "51dd5d0fdd0263c572d156f570f840efefd60e4e1a7e0ede09a18b4584f9a5e7",
+        "core-flows": "9512c6d4ab8c32a6595c16b191d4bb92ac4908a87a775a00aa99d30fe7026825"
+      },
+      "source_files": 0,
+      "dist_files": {
+        "payment": 75,
+        "core-flows": 1733
+      }
+    },
+    "positive": {
+      "commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+      "tree": "deb9614829cd163ebacd95761db1782e59409830",
+      "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+      "package_subtrees": {
+        "payment": "12a7dcea9c3e435f89452fa9d7d4e01da1571e3e",
+        "core-flows": "f4f99cddfa8aee1300c53ab2aadc00afb2e2fe67"
+      },
+      "build": {
+        "payment": {
+          "tsc_rc": 2,
+          "missing": []
+        },
+        "core-flows": {
+          "tsc_rc": 0,
+          "missing": []
+        }
+      },
+      "source_manifest_sha256": null,
+      "dist_manifest_sha256": {
+        "payment": "8dfe23ef2931b2ab993cb120f5c2a1ec7c2997b04e31bc2d87c05404dc3912dc",
+        "core-flows": "f29e40d59057c078eb123fce007490111b6df9f28c3d68afd8a654b3195f5037"
+      },
+      "source_files": 0,
+      "dist_files": {
+        "payment": 75,
+        "core-flows": 1733
+      }
+    },
+    "mutant_db_only": {
+      "commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+      "tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+      "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+      "package_subtrees": {
+        "payment": "2164dc6c4013e8deb80585f3c0eb533b1fab508e",
+        "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+      },
+      "build": {
+        "payment": {
+          "tsc_rc": 2,
+          "missing": []
+        },
+        "core-flows": {
+          "tsc_rc": 0,
+          "missing": []
+        }
+      },
+      "source_manifest_sha256": null,
+      "dist_manifest_sha256": {
+        "payment": "359b352a3eb20b1de3fe72e57971f6b189e56837c6b3fbea14ba4f46c7e5ad01",
+        "core-flows": "9512c6d4ab8c32a6595c16b191d4bb92ac4908a87a775a00aa99d30fe7026825"
+      },
+      "source_files": 0,
+      "dist_files": {
+        "payment": 75,
+        "core-flows": 1733
+      }
+    },
+    "mutant_no_recovery": {
+      "commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+      "tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+      "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+      "package_subtrees": {
+        "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+        "core-flows": "d7b39dfd7d96adda12d6ea9254bca2ea85abd7ad"
+      },
+      "build": {
+        "payment": {
+          "tsc_rc": 2,
+          "missing": []
+        },
+        "core-flows": {
+          "tsc_rc": 0,
+          "missing": []
+        }
+      },
+      "source_manifest_sha256": null,
+      "dist_manifest_sha256": {
+        "payment": "51dd5d0fdd0263c572d156f570f840efefd60e4e1a7e0ede09a18b4584f9a5e7",
+        "core-flows": "44405212700ba92ae77069d70d46aa2289f2901f8ca3dd1c8398a31582b9c29f"
+      },
+      "source_files": 0,
+      "dist_files": {
+        "payment": 75,
+        "core-flows": 1733
+      }
+    }
+  },
+  "arbitrary_ref_supported": true
+}

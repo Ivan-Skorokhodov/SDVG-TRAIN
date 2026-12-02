@@ -1,3 +1,5 @@
+> **Исторический документ v5.** Актуальная remediation — `FINAL_V6_REMEDIATION_RU.md`; readiness — `FINAL_READINESS_MATRIX.json` / `READINESS_MATRIX_RU.md`.
+
 # Oracle #17865 — hardening v5
 
 Дата: 02.12.2026. Предыдущая v4-ревизия: `33dc036f9529edab960f4a976db92514e98c19f0`.

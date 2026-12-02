@@ -1,43 +1,47 @@
-# Readiness matrix — Medusa #17865 control (v5)
+# Readiness matrix — Medusa #17865 control (v6)
 
 **Вердикт:** `REJECTED_AS_HARD` для hard-корпуса; контрольный кандидат —
 `CALIBRATION_CONTROL` / `ISSUE_DERIVED_ADAPTED_TASK`.
 **Hard candidate:** нет. **Calibration control:** да.
 **READY_FOR_AB:** false. **MAIN_AB_AUTHORIZED:** false. **production_trust:** false.
-**Финальная ревизия v5:** git tag `pr3-final-v5-20261201`; предыдущая v4-ревизия —
-`33dc036f9529edab960f4a976db92514e98c19f0`.
+**Финальная ревизия v6:** git tag `pr3-final-v6-20261202`; предыдущая v5-ревизия —
+`1307b953617f0ccb0f07a9f7f68eefca25796dda`.
+**Core baseline:** `Davidmasle/sdvg` `b12ba8e1…` / `sdvg-core-v0.8.0`.
 
 Полная машиночитаемая версия — `FINAL_READINESS_MATRIX.json`.
-Историческая v3-матрица сохранена в `evidence/final-readiness-matrix-v3-20261201.json`;
-v4 remediation — в `FINAL_V4_REMEDIATION_RU.md` (historical).
+Историческая v3-матрица сохранена; v4/v5 remediation — historical.
 
-## Статусы v5
+## Статусы v6
 
 | Статус | Значение |
 |---|---|
 | `PROCESS_SEPARATION_IMPLEMENTED` | **true** |
 | `HOST_IDENTITY_ISOLATION_VERIFIED` | **false — BLOCKED_EXTERNAL** |
 | `COMBINED_FORGERY_REJECTED` | **true** (out-of-band/DB-only; in-band residual) |
+| `ARBITRARY_CANDIDATE_PATH_IMPLEMENTED` | **true** |
+| `EXACT_SOURCE_TREE_VERIFIED` | **true** для двух package subtrees |
+| `CORE_0.8.0_CONTRACT_IMPLEMENTED` | **true** |
+| `EVALUATOR_TAMPER_REJECTED` | **true** |
 | `REAL_BASELINE_VERIFIED` | **true** |
 | `REAL_POSITIVE_VERIFIED` | **true** |
 | `REAL_MUTANTS_REJECTED` | **true** |
 | `UNTRUSTED_MODEL_EXECUTION_READY` | **false** |
-| `TRUSTED_REVISION_CALIBRATION_READY` | true (2.23.0 release reconstruction) |
+| `TRUSTED_REVISION_CALIBRATION_READY` | true |
 
 ## Q01–Q10
 
 | Gate | Статус | Причина |
 |---|---|---|
 | Q01 REAL_ISSUE | PASS | Issue открыт, source подтверждает дефект. |
-| Q02 SNAPSHOT_PINNED | PASS | `9ae9e32` / `ab48769a`; core MIT; v5 controls исполнены. |
+| Q02 SNAPSHOT_PINNED | PASS | `9ae9e32` / `ab48769a`; exact package subtrees verified; core MIT. |
 | Q03 NO_READY_SOLUTION | FAIL | Публичный issue содержит near-copyable рецепт. |
 | Q04 MULTI_OBLIGATION | PASS | Четыре наблюдаемых семейства; обязательства утверждены. |
-| Q05 ORACLE_FEASIBLE | PASS_INDEPENDENT_V5 | baseline negative, positive, оба мутанта исполнены с process separation; combined out-of-band forgery rejected. |
-| Q06 ENV_FEASIBLE | PASS | Focused 2.23.0 runtime; cgroup 12G peak 356.6 MiB; AS 32GiB. |
+| Q05 ORACLE_FEASIBLE | PASS_INDEPENDENT_V6 | Exact-source baseline/positive/mutants; arbitrary candidate path; Core per-obligation wrapper. |
+| Q06 ENV_FEASIBLE | PASS | Focused 2.23.0 dependency closure; cgroup 12G peak 356.6 MiB; AS 32GiB. |
 | Q07 FAIR_INPUT | APPROVED_OBLIGATIONS_PENDING_SCORED_ARM | Обязательства утверждены; scored arm не авторизован. |
 | Q08 RISK_AND_LICENSE | PASS | Core MIT на `9ae9e32`; Enterprise не включены. |
 | Q09 MODEL_NOVELTY | UNKNOWN | Upstream fix нет; training exposure недоказуема. |
-| Q10 INDEPENDENT_CHECK | HISTORICAL_PASS_CURRENT_PENDING | Независимый acceptance v5 не выполнялся. |
+| Q10 INDEPENDENT_CHECK | HISTORICAL_PASS_CURRENT_PENDING | Независимый acceptance v6 запускается отдельным reviewer. |
 
 ## H01–H08
 
@@ -47,7 +51,7 @@ v4 remediation — в `FINAL_V4_REMEDIATION_RU.md` (historical).
 | H02 INDEPENDENT_OBLIGATIONS | PASS | Четыре семейства; обязательства утверждены. |
 | H03 NO_TRIVIAL_REVERT_OR_COPY | FAIL | Публичный рецепт. |
 | H04 NONTRIVIAL_REASONING | FAIL | Решения = параметры существующего primitive. |
-| H05 DISCRIMINATIVE_ORACLE_POSSIBLE | PASS_INDEPENDENT_V5 | Process-separated app host; command-scoped relay; admin-only supervisor. |
+| H05 DISCRIMINATIVE_ORACLE_POSSIBLE | PASS_INDEPENDENT_V6 | Process-separated app; command-scoped relay; per-obligation Core wrapper. |
 | H06 FAIR_NONLEAKING_TASK | APPROVED_OBLIGATIONS_PENDING_SCORED_ARM | Обязательства утверждены; scored arm withheld. |
 | H07 COST_AND_RUNNABILITY | PARTIAL_PASS | Focused runtime PASS; full Docker 20 GiB `NOT_MET`. |
 | H08 INDEPENDENT_CHALLENGE | FAIL | Задача medium/механическая, не hard. |
@@ -58,22 +62,25 @@ v4 remediation — в `FINAL_V4_REMEDIATION_RU.md` (historical).
 |---|---|
 | Source re-pin | PASS |
 | License scope (core MIT) | PASS |
-| Fixture refs / patches | PASS, Git diff config pinned |
+| Exact source package subtrees | PASS: payment `2db3618a…`, core-flows `10ebed8f…` |
+| Full monorepo tree rebuild | NOT_RUN; exact — два package subtrees |
+| Arbitrary candidate path | PASS: Git snapshot → `build_candidate.py` → isolated build → verdict |
 | Harness tests | **PASS 34/34** |
-| Payment suite | 65 PASS / 1 FAIL (upstream test/source contradiction; 66/66 не заявляется) |
+| Payment suite | 65 PASS / 1 FAIL (upstream contradiction; 66/66 не заявляется) |
 | Workflow suite | 35 PASS / 0 FAIL / 4 upstream skip |
-| Runtime | published `@medusajs/*@2.23.0` release reconstruction (exact tree rebuild NOT_RUN) |
 | Baseline | `BASELINE_NEGATIVE_CONFIRMED`, child_rc=0, COMPLETED |
 | Positive | `CANDIDATE_PASS`, child_rc=0, COMPLETED |
 | Mutants | `MUTANT_REJECTED` (db-only, no-recovery), child_rc=0, COMPLETED |
-| Execution gate | v5, **13/13** PASS |
+| Core 0.8.0 wrapper | per-obligation JSON; positive 5/5 PASS |
+| Evaluator tamper | ERROR (manifest mismatch) |
+| Build tamper | ERROR (manifest mismatch) |
+| Combined forgery | `FABRICATION_REJECTED` (out-of-band/DB-only) |
+| Execution gate | **13/13** PASS |
 | Protocol controls | **20/20** PASS |
 | Isolation controls | **21/21** PASS |
 | Symlink escape | **8/8** PASS |
-| Combined forgery | **FABRICATION_REJECTED** (out-of-band/DB-only) |
-| Candidate process probe | no observer socket/state/capabilities; only relay/control |
-| OOM | `prlimit --as` 16GiB → OOM; 32GiB clean; cgroup peak 356.6 MiB |
-| Host identity | `NOT_IMPLEMENTED`: same host UID 1000; uidmap/dedicated user required |
+| Candidate process probe | no observer socket/state/capabilities |
+| Host identity | **BLOCKED_EXTERNAL**: same host UID 1000; uidmap/dedicated user required |
 | In-band emulation | residual documented; `UNTRUSTED_MODEL_EXECUTION_READY=false` |
 | Full Docker 20 GiB | `NOT_MET` |
 | READY_FOR_AB / MAIN_AB_AUTHORIZED | false / false |
@@ -85,7 +92,7 @@ v4 remediation — в `FINAL_V4_REMEDIATION_RU.md` (historical).
 2. **In-band emulation:** candidate, выполняющий команды supervisor’а, может
    эмулировать ожидаемое поведение для этих команд; для различения нужен
    более глубокий module sandbox.
-3. **Exact monorepo tree:** published 2.23.0 release; exact-tree rebuild `NOT_RUN`.
+3. **Exact full monorepo tree:** не пересобирался; exact — два package subtrees.
 4. Full Docker/20 GiB `NOT_MET`.
 5. Historical evaluator research disclosed; history rewrite не выполнялся.
 6. Scored arm / main A/B / coding models не запускались.
@@ -94,9 +101,8 @@ v4 remediation — в `FINAL_V4_REMEDIATION_RU.md` (historical).
 ## Решения владельца
 
 1. Сохранять `READY_FOR_AB=false`, `MAIN_AB_AUTHORIZED=false`.
-2. Установить `uidmap`, создать `sdvg-candidate`, запустить v5 с
+2. Установить `uidmap`, создать `sdvg-candidate`, запустить v5/v6 с
    `ORACLE_CANDIDATE_WRAPPER` и подтвердить host identity.
 3. Не запускать untrusted model candidates до закрытия host identity и
    in-band residual.
-4. При необходимости exact-tree прогона — пересобрать monorepo `ab48769a`
-   отдельно; v3 exact-tree evidence сохранён.
+4. При необходимости exact full-tree прогона — пересобрать monorepo `ab48769a`.

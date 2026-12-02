@@ -1,9 +1,8 @@
 {
-  "schema": "sdvg-medusa-isolation-evidence/5",
-  "generated_utc": "2026-12-02T00:15:00Z",
+  "schema": "sdvg-medusa-isolation-evidence/6",
+  "generated_utc": "2026-12-02T08:10:00Z",
   "process_separation": {
     "implemented": true,
-    "architecture": "trusted supervisor + observer in separate processes; candidate Medusa app in a separate bwrap process; narrow command socket + command_id-scoped provider relay",
     "candidate_process_probe": {
       "ok": true,
       "observer_socket_present": false,
@@ -15,228 +14,47 @@
       "provider_relay_present": true,
       "app_control_present": true
     },
-    "candidate_has_observer_socket": false,
-    "candidate_has_admin_capability": false,
-    "candidate_has_provider_capability": false,
-    "candidate_has_evaluator_credentials": false,
-    "relay": "provider operations require the supervisor-issued command_id; out-of-band/wrong-scenario/wrong-command/admin ops are rejected"
+    "process_separation": {
+      "app_process": "separate bwrap process",
+      "app_has_observer_socket": false,
+      "app_has_admin_capability": false,
+      "app_has_provider_capability": false,
+      "app_has_db_role": "least-privilege owner of ephemeral app DB",
+      "evaluator_db_role": "separate SELECT-only role",
+      "relay": "command_id-scoped provider operations"
+    }
+  },
+  "host_identity": {
+    "status": "BLOCKED_EXTERNAL",
+    "verified": false,
+    "current": "same host uid 1000; user namespace uid 65534 maps to 1000; bwrap inside=65534 host=1000",
+    "available": "unprivileged user namespaces enabled; /etc/subuid and /etc/subgid dav:100000:65536",
+    "missing": "setuid newuidmap/newgidmap (uidmap package) or root/CAP_SETUID; passwordless sudo not available",
+    "exact_owner_commands": [
+      "sudo apt-get update && sudo apt-get install -y uidmap",
+      "ls -l /usr/bin/newuidmap /usr/bin/newgidmap",
+      "grep \"^dav:\" /etc/subuid /etc/subgid",
+      "sudo useradd -m -s /bin/bash sdvg-candidate",
+      "sudo install -d -o sdvg-candidate -g sdvg-candidate /work",
+      "ORACLE_CANDIDATE_WRAPPER='[\"sudo\",\"-u\",\"sdvg-candidate\",\"--\"]' python3 run_independent_v5.py --mode candidate --candidate-package <pkg> --out <out>"
+    ],
+    "note": "The supervisor accepts --candidate-wrapper / ORACLE_CANDIDATE_WRAPPER; it was not executed because the host lacks the required privilege."
   },
   "isolation_controls": {
     "result": "PASS",
     "passed": 21,
-    "total": 21,
-    "controls": [
-      {
-        "id": "BUILD_UID_NAMESPACE",
-        "probe": "build runs as inner uid 65534",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "65534",
-        "result": "PASS"
-      },
-      {
-        "id": "BUILD_HOST_PRIVATE_ABSENT",
-        "probe": "host private evaluator is not mounted in build",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      },
-      {
-        "id": "BUILD_EVALUATOR_ABSENT",
-        "probe": "evaluator tree is not mounted in build",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      },
-      {
-        "id": "BUILD_ONLY_WORK_WRITABLE",
-        "probe": "build can write only /work",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "/bin/sh: 1: cannot create /usr/probe: Read-only file system\n/bin/sh: 1: cannot create /tmp/opencode/probe: Directory nonexistent",
-        "result": "PASS"
-      },
-      {
-        "id": "BUILD_NETWORK_BLOCKED",
-        "probe": "build has no external or host TCP",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "/bin/sh: 1: cannot create /dev/tcp/1.1.1.1/443: Directory nonexistent\n/bin/sh: 1: cannot create /dev/tcp/127.0.0.1/5432: Directory nonexistent",
-        "result": "PASS"
-      },
-      {
-        "id": "BUILD_CAPABILITIES_DROPPED",
-        "probe": "build has no effective capabilities",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      },
-      {
-        "id": "BUILD_HOST_HOME_ABSENT",
-        "probe": "host home/private workspace is not mounted in build",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_UID_NAMESPACE",
-        "probe": "runtime runs as inner uid 65534",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "65534",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_PRIVATE_ABSENT",
-        "probe": "host private evaluator/observer state are not mounted",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_CANDIDATE_READONLY",
-        "probe": "candidate mount is read-only",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "/bin/sh: 1: cannot create /candidate/forged: Read-only file system",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_EVALUATOR_READONLY",
-        "probe": "evaluator mount is read-only",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "/bin/sh: 1: cannot create /evaluator/forged: Read-only file system",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_WORK_WRITABLE",
-        "probe": "only /work is writable",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_NETWORK_BLOCKED",
-        "probe": "runtime has no external or host TCP",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "/bin/sh: 1: cannot create /dev/tcp/1.1.1.1/443: Directory nonexistent\n/bin/sh: 1: cannot create /dev/tcp/127.0.0.1/5432: Directory nonexistent",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_PROC_ISOLATED",
-        "probe": "host supervisor pid is invisible in pid namespace",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_LIMITS",
-        "probe": "nproc/nofile limits are inherited",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_CGROUP_ENFORCED",
-        "probe": "systemd user scope applies MemoryMax/TasksMax/CPUQuota to candidate execution",
-        "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/oracle-iso-1382369-1796160372.scope",
-        "memory_max": "2147483648",
-        "pids_max": "256",
-        "expected": "2147483648 / 256",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_CAPABILITIES_DROPPED",
-        "probe": "runtime has no effective capabilities",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_SOCKET_ONLY",
-        "probe": "only the observer socket is exposed, no state database",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_NO_TRUSTED_SUPERVISOR_BINARY",
-        "probe": "trusted supervisor source is not mounted",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_HOST_HOME_ABSENT",
-        "probe": "host home/private workspace is not mounted in runtime",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      },
-      {
-        "id": "RUNTIME_OBSERVER_STATE_UNREADABLE",
-        "probe": "observer state DB is not reachable from the candidate",
-        "rc": 0,
-        "expected_rc": 0,
-        "observed": "",
-        "result": "PASS"
-      }
-    ]
+    "total": 21
   },
   "symlink_escape_controls": {
     "result": "PASS",
     "passed": 8,
     "total": 8
   },
-  "build_escape": {
-    "result": "REJECTED",
-    "observed": "ENOENT",
-    "host_marker_present": false
-  },
   "resource_limits": {
     "cgroup_memory_max": "12G",
-    "cgroup_tasks_max": 512,
-    "cgroup_cpu_quota": "200%",
-    "prlimit_nproc": 4096,
-    "prlimit_nofile": 4096,
     "as_limit_gib": 32,
     "node_heap_mb": 4096,
-    "measured_peak_cgroup_memory_mib": 356.6,
-    "measured_elapsed_seconds": 24.517,
-    "oom_at_16gib_as": "INFRASTRUCTURE_FAILURE"
-  },
-  "host_identity": {
-    "status": "BLOCKED_EXTERNAL",
-    "verified": false,
-    "current": "same host uid 1000; bwrap user namespace uid 65534 is not a separate host identity",
-    "available": "unprivileged user namespaces enabled; /etc/subuid has dav:100000:65536",
-    "missing": [
-      "setuid newuidmap/newgidmap (uidmap package) or root/CAP_SETUID",
-      "passwordless/elevated sudo to create a dedicated user"
-    ],
-    "exact_owner_commands": [
-      "sudo apt-get install -y uidmap",
-      "ls -l /usr/bin/newuidmap /usr/bin/newgidmap",
-      "grep \"^dav:\" /etc/subuid /etc/subgid",
-      "sudo useradd -m -s /bin/bash sdvg-candidate",
-      "sudo install -d -o sdvg-candidate -g sdvg-candidate /work",
-      "ORACLE_CANDIDATE_WRAPPER='[\"sudo\",\"-u\",\"sdvg-candidate\",\"--\"]' python3 run_independent_v5.py --mode candidate --variant positive --out ..."
-    ],
-    "note": "The v5 supervisor accepts --candidate-wrapper / ORACLE_CANDIDATE_WRAPPER for a dedicated-user or setpriv wrapper; it was not executed because the host lacks the required privilege."
+    "peak_cgroup_memory_mib": 382.1
   },
   "flags": {
     "READY_FOR_AB": false,

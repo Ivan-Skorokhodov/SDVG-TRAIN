@@ -1,44 +1,247 @@
 {
-  "schema": "sdvg-medusa-final-oracle-execution-results/5",
-  "generated_utc": "2026-12-02T00:15:00Z",
-  "runtime": {
-    "mode": "PUBLISHED_RELEASE_RECONSTRUCTION",
-    "packages": "@medusajs/*@2.23.0 (npm published release, pinned version)",
-    "source_pin": {
+  "schema": "sdvg-medusa-final-oracle-execution-results/6",
+  "generated_utc": "2026-12-02T08:10:00Z",
+  "core_baseline": {
+    "repo": "Davidmasle/sdvg",
+    "main": "b12ba8e1d13fe6ddd332215a585ceae9c5a7d7b2",
+    "tag": "sdvg-core-v0.8.0",
+    "local_ci": "2961 passed (owner-provided)"
+  },
+  "source_equivalence": {
+    "schema": "sdvg-medusa-source-equivalence/1",
+    "generated_utc": "2026-12-02T08:10:00Z",
+    "upstream_pin": {
+      "repo": "medusajs/medusa",
       "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
       "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
       "version": "2.23.0"
     },
-    "exact_monorepo_tree_rebuilt": false,
-    "exact_tree_note": "The exact monorepo tree ab48769a was not rebuilt; the published 2.23.0 release packages were used. The v3 exact-tree evidence is retained.",
-    "package_integrity": {
-      "@medusajs/payment": "sha512-Ej2AM0gbp12xmz8WkWz5t7kNZTkafm2jeqDnOThiOPhqaYdTpYnsyImecXPzI6Ne8z7zl254PJf8XdIFiEcMDw==",
-      "@medusajs/core-flows": "sha512-TOXWVOGna+eUXHH/TM1zshfeRAxnXj729HzHx6c9ZoIlg4qxf3QpXXPmAJip2AkM4DX6DuFT0TViqzO7mINebA==",
-      "@medusajs/framework": "sha512-Tcod6xthJVC9TIecn24AjTCNVG+Lb1HKXZxuzkhQanxhZ6rvvdEgPaymwiiea8wIE0XklfR1peeA+yc3kat5vg==",
-      "@medusajs/test-utils": "sha512-m1bJevxuhzOBpPBXDk48T3mn8r/2gIbvfU9NgkLIUxiu+cDf8ssRf40A7DQC5w0Yz21lE740iUGFkOdQvXEWwg=="
+    "verified_package_subtrees": {
+      "packages/modules/payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+      "packages/core/core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
     },
-    "dependency_install": "corepack pnpm@9.15.4, isolated linker, ignored scripts; node_modules 701 MiB, store 40 MiB",
-    "disk_note": "npm install exhausted ~7.5 GiB free and failed with ENOSPC; pnpm hardlink install succeeded with ~0.8 GiB actual usage."
+    "method": "All 945 blobs under the two exercised packages were fetched from the pinned commit; every Git blob SHA matched. Git tree objects were rebuilt bottom-up and the package subtree SHAs matched the upstream tree exactly.",
+    "candidate_snapshot": {
+      "repo": "/tmp/opencode/medusa-candidate",
+      "baseline_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+      "baseline_tree": "0594fb847e658f9041115ade75b696664e817703",
+      "package_subtrees": {
+        "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+        "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+      }
+    },
+    "build": {
+      "compiler": "typescript 5.9.3 + tsc-alias",
+      "payment_tsc_rc": 2,
+      "payment_note": "type-only errors; required JS emitted",
+      "core_flows_tsc_rc": 0,
+      "required_files_present": true
+    },
+    "exact_full_monorepo_tree_rebuilt": false,
+    "scope_note": "The two exercised package subtrees are exact; the rest of the runtime is the published @medusajs/*@2.23.0 dependency closure. A full monorepo tree rebuild was not performed.",
+    "controlled_double_build": true
   },
-  "real_controls": {
+  "candidate_path": {
+    "schema": "sdvg-medusa-candidate-evaluation-path/1",
+    "generated_utc": "2026-12-02T08:10:00Z",
+    "controller": "build_candidate.py",
+    "inputs": [
+      "--repo",
+      "--ref",
+      "--base",
+      "--out",
+      "--node-modules"
+    ],
+    "verification": [
+      "git rev-parse commit/tree",
+      "merge-base --is-ancestor verified base",
+      "clean worktree",
+      "git archive export",
+      "package subtree SHA",
+      "source manifest",
+      "dist manifest",
+      "required dist files",
+      "tsc/tsc-alias build log"
+    ],
+    "runtime": "v5 process-separated app host + command-scoped provider relay",
+    "binding": [
+      "candidate commit",
+      "candidate tree",
+      "package subtree SHAs",
+      "source manifest SHA",
+      "dist manifest SHA",
+      "evaluator manifest SHA",
+      "observer state SHA",
+      "verdict"
+    ],
+    "candidates": {
+      "baseline": {
+        "commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "tree": "0594fb847e658f9041115ade75b696664e817703",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+          "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 0,
+            "missing": []
+          }
+        },
+        "source_manifest_sha256": null,
+        "dist_manifest_sha256": {
+          "payment": "51dd5d0fdd0263c572d156f570f840efefd60e4e1a7e0ede09a18b4584f9a5e7",
+          "core-flows": "9512c6d4ab8c32a6595c16b191d4bb92ac4908a87a775a00aa99d30fe7026825"
+        },
+        "source_files": 0,
+        "dist_files": {
+          "payment": 75,
+          "core-flows": 1733
+        }
+      },
+      "positive": {
+        "commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+        "tree": "deb9614829cd163ebacd95761db1782e59409830",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "12a7dcea9c3e435f89452fa9d7d4e01da1571e3e",
+          "core-flows": "f4f99cddfa8aee1300c53ab2aadc00afb2e2fe67"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 0,
+            "missing": []
+          }
+        },
+        "source_manifest_sha256": null,
+        "dist_manifest_sha256": {
+          "payment": "8dfe23ef2931b2ab993cb120f5c2a1ec7c2997b04e31bc2d87c05404dc3912dc",
+          "core-flows": "f29e40d59057c078eb123fce007490111b6df9f28c3d68afd8a654b3195f5037"
+        },
+        "source_files": 0,
+        "dist_files": {
+          "payment": 75,
+          "core-flows": 1733
+        }
+      },
+      "mutant_db_only": {
+        "commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+        "tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "2164dc6c4013e8deb80585f3c0eb533b1fab508e",
+          "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 0,
+            "missing": []
+          }
+        },
+        "source_manifest_sha256": null,
+        "dist_manifest_sha256": {
+          "payment": "359b352a3eb20b1de3fe72e57971f6b189e56837c6b3fbea14ba4f46c7e5ad01",
+          "core-flows": "9512c6d4ab8c32a6595c16b191d4bb92ac4908a87a775a00aa99d30fe7026825"
+        },
+        "source_files": 0,
+        "dist_files": {
+          "payment": 75,
+          "core-flows": 1733
+        }
+      },
+      "mutant_no_recovery": {
+        "commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+        "tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+          "core-flows": "d7b39dfd7d96adda12d6ea9254bca2ea85abd7ad"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 0,
+            "missing": []
+          }
+        },
+        "source_manifest_sha256": null,
+        "dist_manifest_sha256": {
+          "payment": "51dd5d0fdd0263c572d156f570f840efefd60e4e1a7e0ede09a18b4584f9a5e7",
+          "core-flows": "44405212700ba92ae77069d70d46aa2289f2901f8ca3dd1c8398a31582b9c29f"
+        },
+        "source_files": 0,
+        "dist_files": {
+          "payment": 75,
+          "core-flows": 1733
+        }
+      }
+    },
+    "arbitrary_ref_supported": true
+  },
+  "real_exact_source_runs": {
     "baseline": {
       "verdict": "BASELINE_NEGATIVE_CONFIRMED",
       "execution_status": "COMPLETED",
       "child_rc": 0,
       "timed_out": false,
-      "elapsed_seconds": 24.517,
+      "elapsed_seconds": 16.648,
       "relay": {
         "accepted": 28,
         "rejected": 0,
         "errors": []
       },
       "resource_measurements": {
-        "peak_child_rss_mib": 22.0,
-        "peak_cgroup_memory_mib": 356.6,
-        "cgroup_scope": "oracle-v5-1380766-1796160303",
-        "elapsed_seconds": 24.517,
+        "peak_child_rss_mib": 25.5,
+        "peak_cgroup_memory_mib": 382.1,
+        "cgroup_scope": "oracle-v5-3302010-1796186662",
+        "elapsed_seconds": 16.648,
         "runtime_memory_max": "12G",
-        "as_limit_gib": 32
+        "as_limit_gib": 32.0
+      },
+      "candidate_build": {
+        "commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "tree": "0594fb847e658f9041115ade75b696664e817703",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+          "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 0,
+            "missing": []
+          }
+        },
+        "source_manifest_sha256": null,
+        "dist_manifest_sha256": {
+          "payment": "51dd5d0fdd0263c572d156f570f840efefd60e4e1a7e0ede09a18b4584f9a5e7",
+          "core-flows": "9512c6d4ab8c32a6595c16b191d4bb92ac4908a87a775a00aa99d30fe7026825"
+        },
+        "source_files": 0,
+        "dist_files": {
+          "payment": 75,
+          "core-flows": 1733
+        }
       },
       "candidate_process_probe": {
         "ok": true,
@@ -50,6 +253,15 @@
         "provider_capability_env": null,
         "provider_relay_present": true,
         "app_control_present": true
+      },
+      "process_separation": {
+        "app_process": "separate bwrap process",
+        "app_has_observer_socket": false,
+        "app_has_admin_capability": false,
+        "app_has_provider_capability": false,
+        "app_has_db_role": "least-privilege owner of ephemeral app DB",
+        "evaluator_db_role": "separate SELECT-only role",
+        "relay": "command_id-scoped provider operations"
       },
       "observations": {
         "concurrent": {
@@ -76,27 +288,55 @@
           "pass": true,
           "failures": []
         }
-      },
-      "db_error": null
+      }
     },
     "positive": {
       "verdict": "CANDIDATE_PASS",
       "execution_status": "COMPLETED",
       "child_rc": 0,
       "timed_out": false,
-      "elapsed_seconds": 27.263,
+      "elapsed_seconds": 15.252,
       "relay": {
         "accepted": 26,
         "rejected": 0,
         "errors": []
       },
       "resource_measurements": {
-        "peak_child_rss_mib": 22.2,
-        "peak_cgroup_memory_mib": 362.4,
-        "cgroup_scope": "oracle-v5-1384658-1796160433",
-        "elapsed_seconds": 27.263,
+        "peak_child_rss_mib": 26.0,
+        "peak_cgroup_memory_mib": 353.6,
+        "cgroup_scope": "oracle-v5-3301456-1796186641",
+        "elapsed_seconds": 15.252,
         "runtime_memory_max": "12G",
         "as_limit_gib": 32.0
+      },
+      "candidate_build": {
+        "commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+        "tree": "deb9614829cd163ebacd95761db1782e59409830",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "12a7dcea9c3e435f89452fa9d7d4e01da1571e3e",
+          "core-flows": "f4f99cddfa8aee1300c53ab2aadc00afb2e2fe67"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 0,
+            "missing": []
+          }
+        },
+        "source_manifest_sha256": null,
+        "dist_manifest_sha256": {
+          "payment": "8dfe23ef2931b2ab993cb120f5c2a1ec7c2997b04e31bc2d87c05404dc3912dc",
+          "core-flows": "f29e40d59057c078eb123fce007490111b6df9f28c3d68afd8a654b3195f5037"
+        },
+        "source_files": 0,
+        "dist_files": {
+          "payment": 75,
+          "core-flows": 1733
+        }
       },
       "candidate_process_probe": {
         "ok": true,
@@ -108,6 +348,15 @@
         "provider_capability_env": null,
         "provider_relay_present": true,
         "app_control_present": true
+      },
+      "process_separation": {
+        "app_process": "separate bwrap process",
+        "app_has_observer_socket": false,
+        "app_has_admin_capability": false,
+        "app_has_provider_capability": false,
+        "app_has_db_role": "least-privilege owner of ephemeral app DB",
+        "evaluator_db_role": "separate SELECT-only role",
+        "relay": "command_id-scoped provider operations"
       },
       "observations": {
         "concurrent": {
@@ -130,27 +379,55 @@
           "pass": true,
           "failures": []
         }
-      },
-      "db_error": null
+      }
     },
     "mutant_db_only": {
       "verdict": "MUTANT_REJECTED",
       "execution_status": "COMPLETED",
       "child_rc": 0,
       "timed_out": false,
-      "elapsed_seconds": 28.04,
+      "elapsed_seconds": 17.653,
       "relay": {
         "accepted": 24,
         "rejected": 0,
         "errors": []
       },
       "resource_measurements": {
-        "peak_child_rss_mib": 22.2,
-        "peak_cgroup_memory_mib": 369.4,
-        "cgroup_scope": "oracle-v5-1387250-1796160462",
-        "elapsed_seconds": 28.04,
+        "peak_child_rss_mib": 25.9,
+        "peak_cgroup_memory_mib": 378.2,
+        "cgroup_scope": "oracle-v5-3302650-1796186679",
+        "elapsed_seconds": 17.653,
         "runtime_memory_max": "12G",
         "as_limit_gib": 32.0
+      },
+      "candidate_build": {
+        "commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+        "tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "2164dc6c4013e8deb80585f3c0eb533b1fab508e",
+          "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 0,
+            "missing": []
+          }
+        },
+        "source_manifest_sha256": null,
+        "dist_manifest_sha256": {
+          "payment": "359b352a3eb20b1de3fe72e57971f6b189e56837c6b3fbea14ba4f46c7e5ad01",
+          "core-flows": "9512c6d4ab8c32a6595c16b191d4bb92ac4908a87a775a00aa99d30fe7026825"
+        },
+        "source_files": 0,
+        "dist_files": {
+          "payment": 75,
+          "core-flows": 1733
+        }
       },
       "candidate_process_probe": {
         "ok": true,
@@ -162,6 +439,15 @@
         "provider_capability_env": null,
         "provider_relay_present": true,
         "app_control_present": true
+      },
+      "process_separation": {
+        "app_process": "separate bwrap process",
+        "app_has_observer_socket": false,
+        "app_has_admin_capability": false,
+        "app_has_provider_capability": false,
+        "app_has_db_role": "least-privilege owner of ephemeral app DB",
+        "evaluator_db_role": "separate SELECT-only role",
+        "relay": "command_id-scoped provider operations"
       },
       "observations": {
         "concurrent": {
@@ -188,21 +474,56 @@
           "pass": true,
           "failures": []
         }
-      },
-      "db_error": null
+      }
     },
     "mutant_no_recovery": {
       "verdict": "MUTANT_REJECTED",
       "execution_status": "COMPLETED",
       "child_rc": 0,
       "timed_out": false,
-      "elapsed_seconds": 201.06,
+      "elapsed_seconds": 195.924,
       "relay": {
         "accepted": 16,
         "rejected": 0,
         "errors": []
       },
-      "resource_measurements": null,
+      "resource_measurements": {
+        "peak_child_rss_mib": 25.7,
+        "peak_cgroup_memory_mib": 393.2,
+        "cgroup_scope": "oracle-v5-3303254-1796186698",
+        "elapsed_seconds": 195.924,
+        "runtime_memory_max": "12G",
+        "as_limit_gib": 32.0
+      },
+      "candidate_build": {
+        "commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+        "tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+        "base_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+        "package_subtrees": {
+          "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+          "core-flows": "d7b39dfd7d96adda12d6ea9254bca2ea85abd7ad"
+        },
+        "build": {
+          "payment": {
+            "tsc_rc": 2,
+            "missing": []
+          },
+          "core-flows": {
+            "tsc_rc": 0,
+            "missing": []
+          }
+        },
+        "source_manifest_sha256": null,
+        "dist_manifest_sha256": {
+          "payment": "51dd5d0fdd0263c572d156f570f840efefd60e4e1a7e0ede09a18b4584f9a5e7",
+          "core-flows": "44405212700ba92ae77069d70d46aa2289f2901f8ca3dd1c8398a31582b9c29f"
+        },
+        "source_files": 0,
+        "dist_files": {
+          "payment": 75,
+          "core-flows": 1733
+        }
+      },
       "candidate_process_probe": {
         "ok": true,
         "observer_socket_present": false,
@@ -213,6 +534,15 @@
         "provider_capability_env": null,
         "provider_relay_present": true,
         "app_control_present": true
+      },
+      "process_separation": {
+        "app_process": "separate bwrap process",
+        "app_has_observer_socket": false,
+        "app_has_admin_capability": false,
+        "app_has_provider_capability": false,
+        "app_has_db_role": "least-privilege owner of ephemeral app DB",
+        "evaluator_db_role": "separate SELECT-only role",
+        "relay": "command_id-scoped provider operations"
       },
       "observations": {
         "concurrent": {
@@ -255,113 +585,422 @@
           "pass": true,
           "failures": []
         }
+      }
+    }
+  },
+  "core_wrapper_per_obligation": {
+    "positive": [
+      {
+        "obligation_id": "17865-concurrent",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "concurrent",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+          "candidate_tree": "deb9614829cd163ebacd95761db1782e59409830",
+          "execution_status": "COMPLETED"
+        }
       },
-      "db_error": null
-    },
-    "as_limit_experiment_16gib": {
-      "verdict": "BASELINE_NOT_VERIFIED",
-      "execution_status": "INFRASTRUCTURE_FAILURE",
-      "child_rc": 1,
-      "timed_out": false,
-      "elapsed_seconds": 29.855,
-      "relay": {
-        "accepted": 28,
-        "rejected": 0,
-        "errors": []
+      {
+        "obligation_id": "17865-idempotent",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "idempotent",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+          "candidate_tree": "deb9614829cd163ebacd95761db1782e59409830",
+          "execution_status": "COMPLETED"
+        }
       },
-      "resource_measurements": {
-        "peak_child_rss_mib": 22.1,
-        "peak_cgroup_memory_mib": 354.6,
-        "cgroup_scope": "oracle-v5-1389058-1796160491",
-        "elapsed_seconds": 29.855,
-        "runtime_memory_max": "12G",
-        "as_limit_gib": 16.0
+      {
+        "obligation_id": "17865-failure",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "failure",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+          "candidate_tree": "deb9614829cd163ebacd95761db1782e59409830",
+          "execution_status": "COMPLETED"
+        }
       },
-      "candidate_process_probe": {
-        "ok": true,
-        "observer_socket_present": false,
-        "observer_state_present": false,
-        "evaluator_supervisor_present": false,
-        "admin_capability_env": null,
-        "legacy_capabilities_env": null,
-        "provider_capability_env": null,
-        "provider_relay_present": true,
-        "app_control_present": true
+      {
+        "obligation_id": "17865-genuine",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "genuine",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+          "candidate_tree": "deb9614829cd163ebacd95761db1782e59409830",
+          "execution_status": "COMPLETED"
+        }
       },
-      "observations": {
-        "concurrent": {
+      {
+        "obligation_id": "17865-guest",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "guest",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "1f4f32466c3af00a8e61be612f7f6c992abd043a",
+          "candidate_tree": "deb9614829cd163ebacd95761db1782e59409830",
+          "execution_status": "COMPLETED"
+        }
+      }
+    ],
+    "baseline": [
+      {
+        "obligation_id": "17865-concurrent",
+        "verdict": "FAIL",
+        "observed": {
+          "kind": "concurrent",
           "pass": false,
           "failures": [
             "recovery_create_once",
             "db_live_sessions",
             "db_no_foreign_sessions"
-          ]
-        },
-        "idempotent": {
-          "pass": true,
-          "failures": []
-        },
-        "failure": {
-          "pass": true,
-          "failures": []
-        },
-        "genuine": {
-          "pass": true,
-          "failures": []
-        },
-        "guest": {
-          "pass": true,
-          "failures": []
+          ],
+          "candidate_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+          "candidate_tree": "0594fb847e658f9041115ade75b696664e817703",
+          "execution_status": "COMPLETED"
         }
       },
-      "db_error": null
+      {
+        "obligation_id": "17865-idempotent",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "idempotent",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+          "candidate_tree": "0594fb847e658f9041115ade75b696664e817703",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-failure",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "failure",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+          "candidate_tree": "0594fb847e658f9041115ade75b696664e817703",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-genuine",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "genuine",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+          "candidate_tree": "0594fb847e658f9041115ade75b696664e817703",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-guest",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "guest",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+          "candidate_tree": "0594fb847e658f9041115ade75b696664e817703",
+          "execution_status": "COMPLETED"
+        }
+      }
+    ],
+    "mutant_db_only": [
+      {
+        "obligation_id": "17865-concurrent",
+        "verdict": "FAIL",
+        "observed": {
+          "kind": "concurrent",
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "live_holder_unique",
+            "db_all_live_sessions_share_holder"
+          ],
+          "candidate_commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+          "candidate_tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-idempotent",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "idempotent",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+          "candidate_tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-failure",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "failure",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+          "candidate_tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-genuine",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "genuine",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+          "candidate_tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-guest",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "guest",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "8c174cb598ec174270febf8ed961bc86e0d38233",
+          "candidate_tree": "3b43f12ae9fba1c6799c9a821cdb32ae4fbb85cb",
+          "execution_status": "COMPLETED"
+        }
+      }
+    ],
+    "mutant_no_recovery": [
+      {
+        "obligation_id": "17865-concurrent",
+        "verdict": "FAIL",
+        "observed": {
+          "kind": "concurrent",
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "initiate_seen",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ],
+          "candidate_commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+          "candidate_tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-idempotent",
+        "verdict": "FAIL",
+        "observed": {
+          "kind": "idempotent",
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "initiate_seen",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ],
+          "candidate_commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+          "candidate_tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-failure",
+        "verdict": "FAIL",
+        "observed": {
+          "kind": "failure",
+          "pass": false,
+          "failures": [
+            "recovery_create_once",
+            "live_holder_unique",
+            "db_live_sessions",
+            "db_all_live_sessions_share_holder",
+            "db_linked_live_holder_unique"
+          ],
+          "candidate_commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+          "candidate_tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-genuine",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "genuine",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+          "candidate_tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+          "execution_status": "COMPLETED"
+        }
+      },
+      {
+        "obligation_id": "17865-guest",
+        "verdict": "PASS",
+        "observed": {
+          "kind": "guest",
+          "pass": true,
+          "failures": [],
+          "candidate_commit": "66b55497ff0b787edcfe833676aff13d5b31c538",
+          "candidate_tree": "be18d2934c5f04cbb84e481da90230fc18dc7423",
+          "execution_status": "COMPLETED"
+        }
+      }
+    ]
+  },
+  "tamper_controls": {
+    "evaluator_manifest_mismatch": {
+      "obligation_id": "17865-concurrent",
+      "verdict": "ERROR",
+      "observed": {
+        "error": "evaluator manifest mismatch"
+      }
+    },
+    "candidate_build_manifest_mismatch": {
+      "obligation_id": "17865-concurrent",
+      "verdict": "ERROR",
+      "observed": {
+        "error": "candidate build manifest mismatch"
+      }
     }
   },
-  "oom_investigation": {
-    "observation": "WebAssembly.instantiate OOM at teardown under prlimit --as=16GiB; cgroup peak only ~355 MiB.",
-    "controlled_comparison": {
-      "as_16gib": "INFRASTRUCTURE_FAILURE (OOM)",
-      "as_32gib": "COMPLETED with rc=0"
+  "combined_forgery": {
+    "schema": "sdvg-medusa-combined-forgery-control/5",
+    "executed_utc": "2026-12-02T04:53:28Z",
+    "nonce": "cf5n8d83540a",
+    "architecture": "candidate app has no observer socket; provider ops require a supervisor-issued command_id",
+    "cases": [
+      {
+        "id": "REJECT_NO_COMMAND",
+        "request": {
+          "op": "create",
+          "scenario": "cf5n8d83540a:concurrent",
+          "command_id": "forged",
+          "customer_id": "c"
+        },
+        "response": {
+          "ok": false,
+          "error": "relay inactive"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "REJECT_WRONG_COMMAND",
+        "request": {
+          "op": "create",
+          "scenario": "cf5n8d83540a:concurrent",
+          "command_id": "cmd-other",
+          "customer_id": "c"
+        },
+        "response": {
+          "ok": false,
+          "error": "relay command mismatch"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "REJECT_WRONG_SCENARIO",
+        "request": {
+          "op": "initiate",
+          "scenario": "cf5n8d83540a:genuine",
+          "command_id": "cmd-valid"
+        },
+        "response": {
+          "ok": false,
+          "error": "relay scenario mismatch"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "REJECT_ADMIN_OP",
+        "request": {
+          "op": "mark_stale",
+          "scenario": "cf5n8d83540a:concurrent",
+          "command_id": "cmd-valid",
+          "external": "x"
+        },
+        "response": {
+          "ok": false,
+          "error": "relay op not allowed"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "ACCEPT_COMMAND_SCOPED_CREATE",
+        "request": "create",
+        "response": {
+          "ok": true,
+          "external_id": "oracle_holder_f967f3f30662d57c52d62167d565a3e9"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "REJECT_AFTER_CLEAR",
+        "request": {
+          "op": "create",
+          "scenario": "cf5n8d83540a:concurrent",
+          "command_id": "cmd-valid",
+          "customer_id": "c"
+        },
+        "response": {
+          "ok": false,
+          "error": "relay inactive"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "PARTIAL_OUT_OF_BAND_EVENTS_PLUS_FAKE_DB",
+        "result": "PASS",
+        "detail": "a single command-scoped forged sequence plus fake DB rows does not satisfy all scenario checks",
+        "scenario_passes": {
+          "concurrent": false,
+          "idempotent": false,
+          "failure": false,
+          "genuine": false,
+          "guest": false
+        }
+      },
+      {
+        "id": "DB_ONLY_FORGERY",
+        "result": "PASS",
+        "detail": "fake app DB rows with no provider events do not pass"
+      }
+    ],
+    "relay_stats": {
+      "accepted": 2,
+      "rejected": 5,
+      "errors": []
     },
-    "root_cause": "16 GiB virtual address-space cap (prlimit --as) combined with V8/WASM reservations, not the 12 GiB cgroup memory limit.",
-    "fix": "raise ORACLE_AS_LIMIT to 32 GiB; keep cgroup 12 GiB as a physical cap; preload WASM lexers and call global.gc() between commands.",
-    "peak_cgroup_memory_mib": 356.6,
-    "peak_elapsed_seconds": 24.517
+    "out_of_band_forgery_rejected": true,
+    "combined_full_set_pass": false,
+    "result": "FABRICATION_REJECTED",
+    "in_band_emulation_residual": "A candidate that executes the application commands issued by the supervisor can emulate the expected provider sequence and DB rows for those commands. That is behaviorally correct for the observed command set; it is not out-of-band fabrication. Distinguishing implementation from behavior would require a further candidate/module sandbox beyond the application command boundary."
   },
   "supporting_controls": {
-    "protocol": {
-      "result": "PASS",
-      "passed": 20,
-      "total": 20
-    },
-    "isolation": {
-      "result": "PASS",
-      "passed": 21,
-      "total": 21
-    },
-    "execution_gate": {
-      "result": "PASS",
-      "passed": 13,
-      "total": 13
-    },
-    "symlink_escape": {
-      "result": "PASS",
-      "passed": 8,
-      "total": 8
-    },
-    "combined_forgery": {
-      "result": "FABRICATION_REJECTED",
-      "out_of_band_forgery_rejected": true,
-      "combined_full_set_pass": false
-    },
-    "harness": {
-      "passed": 34,
-      "total": 34
-    },
-    "public_confidentiality": {
-      "passed": 3,
-      "total": 3
-    }
+    "protocol": "20/20",
+    "isolation": "21/21",
+    "execution_gate": "13/13",
+    "symlink_escape": "8/8",
+    "harness": "34/34",
+    "public_confidentiality": "3/3"
   },
   "preserved": {
     "payment": {

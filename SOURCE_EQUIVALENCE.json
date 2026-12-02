@@ -1,0 +1,34 @@
+{
+  "schema": "sdvg-medusa-source-equivalence/1",
+  "generated_utc": "2026-12-02T08:10:00Z",
+  "upstream_pin": {
+    "repo": "medusajs/medusa",
+    "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
+    "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
+    "version": "2.23.0"
+  },
+  "verified_package_subtrees": {
+    "packages/modules/payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+    "packages/core/core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+  },
+  "method": "All 945 blobs under the two exercised packages were fetched from the pinned commit; every Git blob SHA matched. Git tree objects were rebuilt bottom-up and the package subtree SHAs matched the upstream tree exactly.",
+  "candidate_snapshot": {
+    "repo": "/tmp/opencode/medusa-candidate",
+    "baseline_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
+    "baseline_tree": "0594fb847e658f9041115ade75b696664e817703",
+    "package_subtrees": {
+      "payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
+      "core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
+    }
+  },
+  "build": {
+    "compiler": "typescript 5.9.3 + tsc-alias",
+    "payment_tsc_rc": 2,
+    "payment_note": "type-only errors; required JS emitted",
+    "core_flows_tsc_rc": 0,
+    "required_files_present": true
+  },
+  "exact_full_monorepo_tree_rebuilt": false,
+  "scope_note": "The two exercised package subtrees are exact; the rest of the runtime is the published @medusajs/*@2.23.0 dependency closure. A full monorepo tree rebuild was not performed.",
+  "controlled_double_build": true
+}
