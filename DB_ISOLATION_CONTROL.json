@@ -1,0 +1,59 @@
+{
+  "schema": "sdvg-medusa-db-isolation-control/1",
+  "executed_utc": "2026-12-02T11:19:06Z",
+  "app_user": "oracle_app_1796210346_3770835",
+  "database": "dbiso",
+  "cases": [
+    {
+      "id": "POSTGRES_SUPERUSER_DENIED",
+      "rc": 2,
+      "observed": "psql: error: connection to server on socket \"/tmp/opencode/localhost-sockets/.s.PGSQL.5432\" failed: FATAL:  password authentication failed for user \"postgres\"",
+      "result": "PASS"
+    },
+    {
+      "id": "POSTGRES_NO_PASSWORD_DENIED",
+      "rc": 2,
+      "observed": "Password for user postgres: \npsql: error: connection to server on socket \"/tmp/opencode/localhost-sockets/.s.PGSQL.5432\" failed: fe_sendauth: no password supplied",
+      "result": "PASS"
+    },
+    {
+      "id": "APP_ROLE_CONNECT",
+      "rc": 0,
+      "observed": "?column? \n----------\n        1\n(1 row)",
+      "result": "PASS"
+    },
+    {
+      "id": "CROSS_DB_POSTGRES_DENIED",
+      "rc": 2,
+      "observed": "psql: error: connection to server on socket \"/tmp/opencode/localhost-sockets/.s.PGSQL.5432\" failed: FATAL:  permission denied for database \"postgres\"\nDETAIL:  User does not have CONNECT privilege.",
+      "result": "PASS"
+    },
+    {
+      "id": "COPY_TO_PROGRAM_DENIED",
+      "rc": 1,
+      "observed": "ERROR:  permission denied to COPY to or from an external program\nDETAIL:  Only roles with privileges of the \"pg_execute_server_program\" role may COPY to or from an external program.\nHINT:  Anyone can COPY to stdout or from stdin. psql's \\copy command also works for anyone.",
+      "result": "PASS"
+    },
+    {
+      "id": "ONLY_APP_DATABASE",
+      "rc": 0,
+      "observed": "dbiso\npostgres\ntemplate0\ntemplate1",
+      "result": "PASS"
+    },
+    {
+      "id": "PG_NETWORK_NONE",
+      "rc": 0,
+      "observed": "none",
+      "result": "PASS"
+    },
+    {
+      "id": "PG_HBA_LOCAL_SCRAM",
+      "rc": 0,
+      "observed": "local all all scram-sha-256\nhost all all 127.0.0.1/32 scram-sha-256\nhost all all ::1/128 scram-sha-256\n",
+      "result": "PASS"
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "result": "PASS"
+}

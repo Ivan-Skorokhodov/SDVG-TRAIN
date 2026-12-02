@@ -1,61 +1,73 @@
 {
-  "schema": "sdvg-medusa-blocking-findings-closure/7",
-  "generated_utc": "2026-12-02T10:40:00Z",
-  "reviewed_head_v6_1": "6d076f7c3c968b074577550e382a831b9482768d",
+  "schema": "sdvg-medusa-blocking-findings-closure/8",
+  "generated_utc": "2026-12-02T11:20:00Z",
+  "reviewed_head_v7": "f7cd2f9f2150d163e645abfd0cb21a45a48abc89",
   "findings": {
     "BLK-ORACLE-FAILOPEN": {
-      "status": "CLOSED_EXACT_SOURCE_REAL_EXECUTION",
-      "closure": true,
-      "evidence": [
-        "exact-source baseline/positive/mutants child_rc=0, COMPLETED",
-        "execution gate 13/13",
-        "AS 16GiB OOM; 32GiB clean"
-      ]
+      "status": "CLOSED",
+      "closure": true
     },
     "BLK-ISO-COPYTREE-SYMLINK": {
-      "status": "CLOSED_RUNTIME_AND_BUILD_PATH",
+      "status": "CLOSED_RUNTIME_BUILD_AND_DIRECT_PACKAGE",
       "closure": true,
       "evidence": [
-        "symlink escape 8/8",
-        "build escape 5/5",
-        "source audit rejects dist symlink; no host file in packages",
-        "candidate absolute outDir ignored; no writes outside --out",
-        "trusted baseline package.json"
+        "symlink 8/8",
+        "build 6/6",
+        "direct package 1/1"
       ]
     },
     "BLK-OBSERVER-CANDIDATE-TRUST": {
       "status": "PROCESS_SEPARATION_IMPLEMENTED_HOST_IDENTITY_BLOCKED",
       "closure": "PARTIAL",
-      "evidence": [
-        "candidate probe: no observer socket/state/capabilities",
-        "narrow /app mount: no supervisor/observer/wrapper; real-mount control 9/9",
-        "combined forgery FABRICATION_REJECTED (out-of-band/DB-only)",
-        "evaluator/build tamper -> ERROR"
-      ],
       "remaining": [
-        "HOST_IDENTITY_ISOLATION_VERIFIED=false (BLOCKED_EXTERNAL)",
+        "host identity BLOCKED_EXTERNAL",
         "in-band emulation residual"
       ]
     },
     "REVIEWER_F1_BUILD_HOST_READ_WRITE": {
       "status": "CLOSED",
-      "closure": true,
-      "evidence": [
-        "build inside bwrap",
-        "source audit",
-        "controller tsconfig",
-        "safe_export dist copy",
-        "build escape 5/5"
-      ]
+      "closure": true
     },
     "REVIEWER_F2_EVALUATOR_SOURCE_IN_MOUNT": {
       "status": "CLOSED",
+      "closure": true
+    },
+    "REVIEWER_F3_DB_SUPERUSER_TRUST_ESCAPE": {
+      "status": "CLOSED",
       "closure": true,
       "evidence": [
-        "narrow /app runtime",
-        "real v5 mount control 9/9",
-        "probe checks actual paths"
+        "per-run PG --network none",
+        "scram",
+        "app-role-only",
+        "DB control 8/8",
+        "postgres denied",
+        "cross-DB denied",
+        "COPY TO PROGRAM denied"
       ]
+    },
+    "R1_DIRECT_PACKAGE_COPY": {
+      "status": "CLOSED",
+      "closure": true
+    },
+    "R2_FSMONITOR": {
+      "status": "CLOSED",
+      "closure": true
+    },
+    "R3_PACKAGE_JSON_ANCHOR": {
+      "status": "CLOSED",
+      "closure": true
+    },
+    "R4_TSC_RC2": {
+      "status": "DOCUMENTED",
+      "closure": true
+    },
+    "R5_EVIDENCE_SHA": {
+      "status": "CLOSED",
+      "closure": true
+    },
+    "R6_PROBE_PATHS": {
+      "status": "CLOSED",
+      "closure": true
     },
     "ARBITRARY_CANDIDATE_PATH": {
       "status": "IMPLEMENTED_AND_VERIFIED",

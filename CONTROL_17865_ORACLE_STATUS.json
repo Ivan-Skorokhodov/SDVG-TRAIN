@@ -1,6 +1,6 @@
 {
   "schema": "sdvg-medusa-control-oracle-status/3",
-  "generated_utc": "2026-12-02T10:45:00Z",
+  "generated_utc": "2026-12-02T11:30:00Z",
   "source": {
     "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
     "tree": "ab48769a7bf6ada3e29d21a51abf6b535d61e10e",
@@ -50,6 +50,7 @@
       "CORE_0.8.0_CONTRACT_IMPLEMENTED": true,
       "EVALUATOR_TAMPER_REJECTED": true,
       "BUILD_ESCAPE_REJECTED": true,
+      "DB_ISOLATION_VERIFIED": true,
       "REAL_BASELINE_VERIFIED": true,
       "REAL_POSITIVE_VERIFIED": true,
       "REAL_MUTANTS_REJECTED": true,
@@ -514,6 +515,52 @@
     "public_confidentiality": "3/3 PASS"
   },
   "v7_real_runs": {
+    "baseline": {
+      "verdict": "BASELINE_NEGATIVE_CONFIRMED",
+      "child_rc": 0,
+      "execution": "COMPLETED"
+    },
+    "positive": {
+      "verdict": "CANDIDATE_PASS",
+      "child_rc": 0,
+      "execution": "COMPLETED"
+    },
+    "mutant-db-only": {
+      "verdict": "MUTANT_REJECTED",
+      "child_rc": 0,
+      "execution": "COMPLETED"
+    },
+    "mutant-no-recovery": {
+      "verdict": "MUTANT_REJECTED",
+      "child_rc": 0,
+      "execution": "COMPLETED"
+    }
+  },
+  "evaluator_v8": {
+    "protocol": "v8",
+    "candidate_path": "git snapshot -> bwrap build -> per-run PG -> v5 app",
+    "db_model": "per-run PostgreSQL, network none, scram, app role only",
+    "build_sandbox": "bwrap, source audit, controller tsconfig, safe_export, fsmonitor off",
+    "app_mount": "narrow /app, no supervisor/observer/wrapper",
+    "exact_source_blobs": 941,
+    "host_identity_isolation": false
+  },
+  "v8_controls": {
+    "protocol": "20/20 PASS",
+    "isolation": "21/21 PASS",
+    "execution_gate": "13/13 PASS",
+    "symlink_escape": "8/8 PASS",
+    "build_escape": "6/6 PASS",
+    "direct_package": "1/1 PASS",
+    "v5_mount": "9/9 PASS",
+    "db_isolation": "8/8 PASS",
+    "combined_forgery": "FABRICATION_REJECTED",
+    "evaluator_tamper": "ERROR",
+    "build_tamper": "ERROR",
+    "harness": "34/34 PASS",
+    "public_confidentiality": "3/3 PASS"
+  },
+  "v8_real_runs": {
     "baseline": {
       "verdict": "BASELINE_NEGATIVE_CONFIRMED",
       "child_rc": 0,

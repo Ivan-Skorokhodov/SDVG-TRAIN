@@ -114,3 +114,15 @@ Wrapper обязан эмитить отдельное наблюдение на
 - Candidate mount: `/app` contains only app host/config/provider/jest/preload and
   read-only node_modules; supervisor/observer/wrapper are not mounted.
 - Tamper evaluator/build manifest -> ERROR on all obligations.
+
+
+## 9. v8 digests and DB isolation
+
+- Evaluator manifest: `e4f95432ad5799ce364f66452ba49f72dec9ef4d4cfbd632b7914516c2c4ab0e`.
+- Output root: `after_dir/medusa-oracle`.
+- DB: per-run PostgreSQL container, `--network none`, scram-sha-256, app role
+  only; postgres/eval passwords supervisor-only; `COPY TO PROGRAM` denied.
+- DB isolation control from the exact app mount: 8/8 PASS.
+- Build: bwrap, source audit, controller tsconfig, safe_export, baseline
+  package.json, fsmonitor disabled; build escape 6/6, direct package 1/1.
+- Mount: narrow `/app`, no supervisor/observer/wrapper; real-mount 9/9.

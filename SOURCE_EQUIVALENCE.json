@@ -1,6 +1,6 @@
 {
   "schema": "sdvg-medusa-source-equivalence/1",
-  "generated_utc": "2026-12-02T10:40:00Z",
+  "generated_utc": "2026-12-02T11:20:00Z",
   "upstream_pin": {
     "repo": "medusajs/medusa",
     "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
@@ -11,7 +11,7 @@
     "packages/modules/payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
     "packages/core/core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
   },
-  "method": "941 blobs under the two exercised packages were fetched from the pinned commit; all 941 Git blob SHAs matched. Git tree objects were rebuilt bottom-up and the package subtree SHAs matched the upstream tree exactly.",
+  "method": "941/941 blobs matched; Git package subtrees matched upstream tree ab48769a exactly.",
   "candidate_snapshot": {
     "repo": "/tmp/opencode/medusa-candidate",
     "baseline_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
@@ -22,13 +22,13 @@
     }
   },
   "build": {
-    "compiler": "typescript 5.9.3 (controller tsconfig)",
     "inside_bwrap": true,
-    "source_read_only": true,
+    "source_audit": true,
+    "controller_tsconfig": true,
     "only_out_writable": true,
-    "candidate_tsconfig_ignored": true,
-    "required_files_present": true
+    "type_clean": false,
+    "type_note": "tsc rc=2 type-only errors; required dist emitted and runtime verified"
   },
   "exact_full_monorepo_tree_rebuilt": false,
-  "scope_note": "The two exercised package subtrees are exact; the rest of the runtime is the published @medusajs/*@2.23.0 dependency closure. Full monorepo rebuild NOT_RUN."
+  "scope_note": "Two exact package subtrees; rest is published @medusajs/*@2.23.0 closure. Full tree rebuild NOT_RUN."
 }

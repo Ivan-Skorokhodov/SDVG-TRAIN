@@ -1,27 +1,32 @@
-# Auditor handoff — Medusa lab v7 (02.12.2026)
+# Auditor handoff — Medusa lab v8 (02.12.2026)
 
 **PR:** https://github.com/Ivan-Skorokhodov/SDVG-TRAIN/pull/3
-**Предыдущая reviewed-ревизия:** `6d076f7c3c968b074577550e382a831b9482768d` (v6.1)
-**Новая ревизия:** tag `pr3-final-v7-20261202` (точный commit — цель тега; см. `PROVENANCE.json`).
+**Предыдущая reviewed-ревизия:** `f7cd2f9f2150d163e645abfd0cb21a45a48abc89` (v7)
+**Новая ревизия:** tag `pr3-final-v8-20261202` (точный commit — цель тега; см. `PROVENANCE.json`).
 **Core baseline:** `Davidmasle/sdvg` `b12ba8e1…` / `sdvg-core-v0.8.0`.
 **Флаги:** `READY_FOR_AB=false`, `MAIN_AB_AUTHORIZED=false`.
 
-## Ответ на findings v6.1
+## Ответ на F3 и residuals
 
-- **F1 build host read/write:** build перенесён в bwrap; source audit до компиляции;
-  controller tsconfig; safe_export dist; trusted package.json. `build-escape` 5/5.
-- **F2 evaluator source in mount:** `/app` содержит только app host/config/provider/
-  jest/preload/node_modules; supervisor/observer/wrapper не монтируются.
-  Real-mount control 9/9; probe проверяет `/app/...`.
+- **F3:** per-run PostgreSQL container, `--network none`, `scram-sha-256`,
+  app-role-only; postgres/eval passwords только у supervisor; PUBLIC CONNECT
+  на `postgres`/`template1` отозван; `COPY TO PROGRAM` запрещён.
+  `run_db_isolation_control.py` из точного app mount — **8/8 PASS**.
+- **R1:** direct `--candidate-package` через `safe_export`; control 1/1.
+- **R2:** `core.fsmonitor=false`; build control 6/6.
+- **R3:** runtime package.json из baseline `git show`.
+- **R4:** type-only tsc errors документированы.
+- **R5:** `evidence/v8/SHA256SUMS` добавлен.
+- **R6:** probe/real-mount control 9/9.
 
 ## Что проверить независимо
 
-1. `sha256sum -c SHA256SUMS` в пакетах и `evidence/v7`.
-2. Exact source: `941/941` blob SHA; subtrees `2db3618a…` / `10ebed8f…`; upstream
-   tree `ab48769a…`.
+1. `sha256sum -c SHA256SUMS` в пакетах и `evidence/v8`.
+2. Exact source: `941/941` blob SHA; subtrees `2db3618a…` / `10ebed8f…`.
 3. Пересобрать baseline/positive/мутантов через `build_candidate.py` (bwrap) и
-   запустить `run_independent_v5.py --candidate-package`.
-4. `run_build_escape_controls.py` → 5/5; `run_v5_mount_control.py` → 9/9.
+   запустить `run_independent_v5.py --candidate-package` (per-run PG).
+4. `run_db_isolation_control.py` → 8/8; `run_build_escape_controls.py` → 6/6;
+   `run_direct_package_control.py` → 1/1; `run_v5_mount_control.py` → 9/9.
 5. Core wrapper: positive 5/5 PASS; baseline concurrent FAIL; tamper → ERROR.
 6. Combined forgery → `FABRICATION_REJECTED`; protocol 20/20; isolation 21/21;
    execution 13/13; symlink 8/8; harness 34/34.
@@ -32,16 +37,14 @@
 
 - runtime `/tmp/opencode/medusa-npm`
 - evaluator `/tmp/opencode/medusa-npm/oracle-v5`
-- scoped source `/tmp/opencode/medusa-candidate`
-- v7 builds `/tmp/opencode/v7-build/{base,positive,mutant-db-only,mutant-no-recovery}`
-- v7 runs `/tmp/opencode/v7-runs/*`
-- wrapper plans `/tmp/opencode/wrapper-run/v7-*.plan.json`
-- controls `/tmp/opencode/v7/evidence/*`
+- source `/tmp/opencode/medusa-candidate`
+- builds `/tmp/opencode/v7-build/*` (exact-source; v8 uses same dists)
+- v8 runs `/tmp/opencode/v8-runs/*`
+- v8 evidence `/tmp/opencode/v8/evidence/*`
+- wrapper plans `/tmp/opencode/wrapper-run/v8-*.plan.json`
 
 ## Ограничения
 
-- full monorepo tree `ab48769a` не пересобирался; exact — два package subtrees;
-- published `@medusajs/*@2.23.0` dependency closure;
-- host identity BLOCKED_EXTERNAL;
-- in-band emulation residual; `UNTRUSTED_MODEL_EXECUTION_READY=false`;
-- Payment 65/66 сохранён; #17865 не переоткрывался; Split Payments не реализовывался.
+host identity BLOCKED_EXTERNAL; in-band emulation residual; full monorepo tree
+не пересобирался; Payment 65/66 сохранён; #17865 не переоткрывался; Split
+Payments не реализовывался.

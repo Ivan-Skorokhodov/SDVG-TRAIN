@@ -1,0 +1,112 @@
+{
+  "schema": "sdvg-medusa-combined-forgery-control/5",
+  "executed_utc": "2026-12-02T11:24:12Z",
+  "nonce": "cf5ne7a41368",
+  "architecture": "candidate app has no observer socket; provider ops require a supervisor-issued command_id",
+  "cases": [
+    {
+      "id": "REJECT_NO_COMMAND",
+      "request": {
+        "op": "create",
+        "scenario": "cf5ne7a41368:concurrent",
+        "command_id": "forged",
+        "customer_id": "c"
+      },
+      "response": {
+        "ok": false,
+        "error": "relay inactive"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "REJECT_WRONG_COMMAND",
+      "request": {
+        "op": "create",
+        "scenario": "cf5ne7a41368:concurrent",
+        "command_id": "cmd-other",
+        "customer_id": "c"
+      },
+      "response": {
+        "ok": false,
+        "error": "relay command mismatch"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "REJECT_WRONG_SCENARIO",
+      "request": {
+        "op": "initiate",
+        "scenario": "cf5ne7a41368:genuine",
+        "command_id": "cmd-valid"
+      },
+      "response": {
+        "ok": false,
+        "error": "relay scenario mismatch"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "REJECT_ADMIN_OP",
+      "request": {
+        "op": "mark_stale",
+        "scenario": "cf5ne7a41368:concurrent",
+        "command_id": "cmd-valid",
+        "external": "x"
+      },
+      "response": {
+        "ok": false,
+        "error": "relay op not allowed"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "ACCEPT_COMMAND_SCOPED_CREATE",
+      "request": "create",
+      "response": {
+        "ok": true,
+        "external_id": "oracle_holder_2a16c494f87fd28d92f2f24f9f8d2456"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "REJECT_AFTER_CLEAR",
+      "request": {
+        "op": "create",
+        "scenario": "cf5ne7a41368:concurrent",
+        "command_id": "cmd-valid",
+        "customer_id": "c"
+      },
+      "response": {
+        "ok": false,
+        "error": "relay inactive"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "PARTIAL_OUT_OF_BAND_EVENTS_PLUS_FAKE_DB",
+      "result": "PASS",
+      "detail": "a single command-scoped forged sequence plus fake DB rows does not satisfy all scenario checks",
+      "scenario_passes": {
+        "concurrent": false,
+        "idempotent": false,
+        "failure": false,
+        "genuine": false,
+        "guest": false
+      }
+    },
+    {
+      "id": "DB_ONLY_FORGERY",
+      "result": "PASS",
+      "detail": "fake app DB rows with no provider events do not pass"
+    }
+  ],
+  "relay_stats": {
+    "accepted": 2,
+    "rejected": 5,
+    "errors": []
+  },
+  "out_of_band_forgery_rejected": true,
+  "combined_full_set_pass": false,
+  "result": "FABRICATION_REJECTED",
+  "in_band_emulation_residual": "A candidate that executes the application commands issued by the supervisor can emulate the expected provider sequence and DB rows for those commands. That is behaviorally correct for the observed command set; it is not out-of-band fabrication. Distinguishing implementation from behavior would require a further candidate/module sandbox beyond the application command boundary."
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "sdvg-medusa-direct-package-control/1",
+  "rc": 1,
+  "observed": "Traceback (most recent call last):\n  File \"/tmp/opencode/v5/supervisor/run_independent_v5.py\", line 767, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/opencode/v5/supervisor/run_independent_v5.py\", line 480, in main\n    v4.safe_export.assert_safe_tree(str(src_pkg))\n  File \"/tmp/opencode/v5/supervisor/safe_export.py\", line 107, in assert_safe_tree\n    raise UnsafeExportError(f\"symlinks present: {report['symlinks'][:5]}\")\nsafe_export.UnsafeExportError: symlinks present: [{'path': '/tmp/opencode/v8-direct-package-ordddyzm/packages/payment/dist/leak_direct', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n",
+  "host_file_in_output": [],
+  "result": "PASS"
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "sdvg-medusa-build-escape-controls/8",
+  "executed_utc": "2026-12-02T11:25:12Z",
+  "cases": [
+    {
+      "id": "DIST_SYMLINK_REJECTED",
+      "rc": 1,
+      "result": "PASS",
+      "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-b3nzdwpd/build-symlink/src/packages/modules/payment/dist/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
+    },
+    {
+      "id": "NO_HOST_FILE_IN_BUILD",
+      "result": "PASS",
+      "observed": []
+    },
+    {
+      "id": "CANDIDATE_OUTDIR_IGNORED",
+      "rc": 0,
+      "result": "PASS",
+      "observed": {
+        "hostwrite_exists": false
+      }
+    },
+    {
+      "id": "END_TO_END_EXFIL_REJECTED",
+      "rc": 1,
+      "result": "PASS",
+      "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-b3nzdwpd/build-exfil/src/packages/modules/payment/dist/leak_exfil', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
+    },
+    {
+      "id": "TRUSTED_PACKAGE_JSON",
+      "rc": 0,
+      "result": "PASS",
+      "observed": {
+        "built_main": "dist/index.js",
+        "trusted_main": "dist/index.js"
+      }
+    },
+    {
+      "id": "FSMONITOR_DISABLED",
+      "rc": 0,
+      "result": "PASS",
+      "observed": {
+        "marker": false
+      }
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "result": "PASS",
+  "note": "All builds run inside bwrap with controller-owned tsconfig and safe_export."
+}

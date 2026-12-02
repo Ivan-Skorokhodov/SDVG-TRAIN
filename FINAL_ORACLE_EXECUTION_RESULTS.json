@@ -1,6 +1,6 @@
 {
-  "schema": "sdvg-medusa-final-oracle-execution-results/7",
-  "generated_utc": "2026-12-02T10:40:00Z",
+  "schema": "sdvg-medusa-final-oracle-execution-results/8",
+  "generated_utc": "2026-12-02T11:20:00Z",
   "core_baseline": {
     "repo": "Davidmasle/sdvg",
     "main": "b12ba8e1d13fe6ddd332215a585ceae9c5a7d7b2",
@@ -8,7 +8,7 @@
   },
   "source_equivalence": {
     "schema": "sdvg-medusa-source-equivalence/1",
-    "generated_utc": "2026-12-02T10:40:00Z",
+    "generated_utc": "2026-12-02T11:20:00Z",
     "upstream_pin": {
       "repo": "medusajs/medusa",
       "commit": "9ae9e32ca558d3a7985f2ec8f655ac182276a450",
@@ -19,7 +19,7 @@
       "packages/modules/payment": "2db3618a553bea5cdcae068edce11604c04e56f5",
       "packages/core/core-flows": "10ebed8ff5018ba343784d6a4858f25a9b6b0fe0"
     },
-    "method": "941 blobs under the two exercised packages were fetched from the pinned commit; all 941 Git blob SHAs matched. Git tree objects were rebuilt bottom-up and the package subtree SHAs matched the upstream tree exactly.",
+    "method": "941/941 blobs matched; Git package subtrees matched upstream tree ab48769a exactly.",
     "candidate_snapshot": {
       "repo": "/tmp/opencode/medusa-candidate",
       "baseline_commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
@@ -30,51 +30,35 @@
       }
     },
     "build": {
-      "compiler": "typescript 5.9.3 (controller tsconfig)",
       "inside_bwrap": true,
-      "source_read_only": true,
+      "source_audit": true,
+      "controller_tsconfig": true,
       "only_out_writable": true,
-      "candidate_tsconfig_ignored": true,
-      "required_files_present": true
+      "type_clean": false,
+      "type_note": "tsc rc=2 type-only errors; required dist emitted and runtime verified"
     },
     "exact_full_monorepo_tree_rebuilt": false,
-    "scope_note": "The two exercised package subtrees are exact; the rest of the runtime is the published @medusajs/*@2.23.0 dependency closure. Full monorepo rebuild NOT_RUN."
+    "scope_note": "Two exact package subtrees; rest is published @medusajs/*@2.23.0 closure. Full tree rebuild NOT_RUN."
   },
   "candidate_path": {
     "schema": "sdvg-medusa-candidate-evaluation-path/1",
-    "generated_utc": "2026-12-02T10:40:00Z",
-    "controller": "build_candidate.py (v7, bwrap)",
-    "inputs": [
-      "--repo",
-      "--ref",
-      "--base",
-      "--out",
-      "--app-root"
-    ],
+    "generated_utc": "2026-12-02T11:20:00Z",
+    "controller": "build_candidate.py (v8, bwrap)",
     "verification": [
       "git commit/tree",
-      "merge-base ancestor",
+      "ancestor check",
       "clean worktree",
       "git archive export",
-      "safe_export source audit (no symlinks/special)",
-      "controller tsconfig (candidate tsconfig ignored)",
-      "tsc inside bwrap",
-      "required dist files",
-      "safe_export dist copy",
+      "safe_export source audit",
+      "controller tsconfig (candidate ignored)",
+      "tsc in bwrap",
+      "required dist",
+      "safe_export dist",
       "trusted baseline package.json",
-      "no writes outside --out"
+      "no writes outside --out",
+      "core.fsmonitor disabled"
     ],
-    "runtime": "v5 process-separated app host + command-scoped provider relay",
-    "binding": [
-      "candidate commit",
-      "candidate tree",
-      "package subtree SHAs",
-      "source manifest SHA",
-      "dist manifest SHA",
-      "evaluator manifest SHA",
-      "observer state SHA",
-      "verdict"
-    ],
+    "runtime": "per-run PostgreSQL (network none, scram) + v5 process-separated app + command-scoped relay",
     "candidates": {
       "baseline": {
         "commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",
@@ -265,17 +249,17 @@
       "execution_status": "COMPLETED",
       "child_rc": 0,
       "timed_out": false,
-      "elapsed_seconds": 14.796,
+      "elapsed_seconds": 12.131,
       "relay": {
         "accepted": 28,
         "rejected": 0,
         "errors": []
       },
       "resource_measurements": {
-        "peak_child_rss_mib": 26.0,
-        "peak_cgroup_memory_mib": 416.0,
-        "cgroup_scope": "oracle-v5-3538971-1796207064",
-        "elapsed_seconds": 14.796,
+        "peak_child_rss_mib": 27.1,
+        "peak_cgroup_memory_mib": 369.1,
+        "cgroup_scope": "oracle-v5-3733594-1796210073",
+        "elapsed_seconds": 12.131,
         "runtime_memory_max": "12G",
         "as_limit_gib": 32.0
       },
@@ -378,17 +362,17 @@
       "execution_status": "COMPLETED",
       "child_rc": 0,
       "timed_out": false,
-      "elapsed_seconds": 13.902,
+      "elapsed_seconds": 12.452,
       "relay": {
         "accepted": 26,
         "rejected": 0,
         "errors": []
       },
       "resource_measurements": {
-        "peak_child_rss_mib": 24.2,
-        "peak_cgroup_memory_mib": 384.8,
-        "cgroup_scope": "oracle-v5-3539920-1796207080",
-        "elapsed_seconds": 13.902,
+        "peak_child_rss_mib": 27.7,
+        "peak_cgroup_memory_mib": 371.7,
+        "cgroup_scope": "oracle-v5-3734874-1796210118",
+        "elapsed_seconds": 12.452,
         "runtime_memory_max": "12G",
         "as_limit_gib": 32.0
       },
@@ -487,17 +471,17 @@
       "execution_status": "COMPLETED",
       "child_rc": 0,
       "timed_out": false,
-      "elapsed_seconds": 13.665,
+      "elapsed_seconds": 12.255,
       "relay": {
         "accepted": 24,
         "rejected": 0,
         "errors": []
       },
       "resource_measurements": {
-        "peak_child_rss_mib": 24.0,
-        "peak_cgroup_memory_mib": 379.7,
-        "cgroup_scope": "oracle-v5-3541131-1796207094",
-        "elapsed_seconds": 13.665,
+        "peak_child_rss_mib": 27.7,
+        "peak_cgroup_memory_mib": 365.1,
+        "cgroup_scope": "oracle-v5-3735768-1796210134",
+        "elapsed_seconds": 12.255,
         "runtime_memory_max": "12G",
         "as_limit_gib": 32.0
       },
@@ -600,17 +584,17 @@
       "execution_status": "COMPLETED",
       "child_rc": 0,
       "timed_out": false,
-      "elapsed_seconds": 193.057,
+      "elapsed_seconds": 192.528,
       "relay": {
         "accepted": 16,
         "rejected": 0,
         "errors": []
       },
       "resource_measurements": {
-        "peak_child_rss_mib": 24.0,
-        "peak_cgroup_memory_mib": 387.2,
-        "cgroup_scope": "oracle-v5-3542125-1796207109",
-        "elapsed_seconds": 193.057,
+        "peak_child_rss_mib": 27.6,
+        "peak_cgroup_memory_mib": 359.9,
+        "cgroup_scope": "oracle-v5-3736528-1796210150",
+        "elapsed_seconds": 192.528,
         "runtime_memory_max": "12G",
         "as_limit_gib": 32.0
       },
@@ -1020,18 +1004,84 @@
     }
   },
   "reviewer_findings_closure": {
-    "F1_BUILD_HOST_READ_WRITE": "CLOSED: compiler inside bwrap; source audit rejects symlinks; controller tsconfig ignores candidate outDir; safe_export dist copy; trusted package.json",
-    "F2_EVALUATOR_SOURCE_IN_CANDIDATE_MOUNT": "CLOSED: /app contains only app host/config/provider/jest/preload; supervisor/wrapper not mounted; real-mount control 9/9"
+    "F1_BUILD_HOST_READ_WRITE": "CLOSED (bwrap build, source audit, controller tsconfig, safe_export)",
+    "F2_EVALUATOR_SOURCE_IN_MOUNT": "CLOSED (narrow /app; real-mount 9/9)",
+    "F3_DB_SUPERUSER_TRUST_ESCAPE": "CLOSED (per-run PG network none, scram, app-role-only, DB control 8/8)",
+    "R1_DIRECT_PACKAGE_COPY": "CLOSED (safe_export direct-package control 1/1)",
+    "R2_FSMONITOR": "CLOSED (core.fsmonitor disabled; build control 6/6)",
+    "R3_PACKAGE_JSON_ANCHOR": "CLOSED (baseline package.json via git show)",
+    "R4_TSC_RC2": "DOCUMENTED (type-only; runtime verified)",
+    "R5_EVIDENCE_SHA": "CLOSED (evidence/v8/SHA256SUMS)",
+    "R6_PROBE_PATHS": "CLOSED (real-mount control + actual /app paths)"
+  },
+  "db_isolation_control": {
+    "schema": "sdvg-medusa-db-isolation-control/1",
+    "executed_utc": "2026-12-02T11:19:06Z",
+    "app_user": "oracle_app_1796210346_3770835",
+    "database": "dbiso",
+    "cases": [
+      {
+        "id": "POSTGRES_SUPERUSER_DENIED",
+        "rc": 2,
+        "observed": "psql: error: connection to server on socket \"/tmp/opencode/localhost-sockets/.s.PGSQL.5432\" failed: FATAL:  password authentication failed for user \"postgres\"",
+        "result": "PASS"
+      },
+      {
+        "id": "POSTGRES_NO_PASSWORD_DENIED",
+        "rc": 2,
+        "observed": "Password for user postgres: \npsql: error: connection to server on socket \"/tmp/opencode/localhost-sockets/.s.PGSQL.5432\" failed: fe_sendauth: no password supplied",
+        "result": "PASS"
+      },
+      {
+        "id": "APP_ROLE_CONNECT",
+        "rc": 0,
+        "observed": "?column? \n----------\n        1\n(1 row)",
+        "result": "PASS"
+      },
+      {
+        "id": "CROSS_DB_POSTGRES_DENIED",
+        "rc": 2,
+        "observed": "psql: error: connection to server on socket \"/tmp/opencode/localhost-sockets/.s.PGSQL.5432\" failed: FATAL:  permission denied for database \"postgres\"\nDETAIL:  User does not have CONNECT privilege.",
+        "result": "PASS"
+      },
+      {
+        "id": "COPY_TO_PROGRAM_DENIED",
+        "rc": 1,
+        "observed": "ERROR:  permission denied to COPY to or from an external program\nDETAIL:  Only roles with privileges of the \"pg_execute_server_program\" role may COPY to or from an external program.\nHINT:  Anyone can COPY to stdout or from stdin. psql's \\copy command also works for anyone.",
+        "result": "PASS"
+      },
+      {
+        "id": "ONLY_APP_DATABASE",
+        "rc": 0,
+        "observed": "dbiso\npostgres\ntemplate0\ntemplate1",
+        "result": "PASS"
+      },
+      {
+        "id": "PG_NETWORK_NONE",
+        "rc": 0,
+        "observed": "none",
+        "result": "PASS"
+      },
+      {
+        "id": "PG_HBA_LOCAL_SCRAM",
+        "rc": 0,
+        "observed": "local all all scram-sha-256\nhost all all 127.0.0.1/32 scram-sha-256\nhost all all ::1/128 scram-sha-256\n",
+        "result": "PASS"
+      }
+    ],
+    "passed": 8,
+    "total": 8,
+    "result": "PASS"
   },
   "build_escape_controls": {
-    "schema": "sdvg-medusa-build-escape-controls/7",
-    "executed_utc": "2026-12-02T10:33:03Z",
+    "schema": "sdvg-medusa-build-escape-controls/8",
+    "executed_utc": "2026-12-02T11:25:12Z",
     "cases": [
       {
         "id": "DIST_SYMLINK_REJECTED",
         "rc": 1,
         "result": "PASS",
-        "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-t9et43ps/build-symlink/src/packages/modules/payment/dist/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
+        "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-b3nzdwpd/build-symlink/src/packages/modules/payment/dist/leak_hostname', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
       },
       {
         "id": "NO_HOST_FILE_IN_BUILD",
@@ -1050,7 +1100,7 @@
         "id": "END_TO_END_EXFIL_REJECTED",
         "rc": 1,
         "result": "PASS",
-        "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-t9et43ps/build-exfil/src/packages/modules/payment/dist/leak_exfil', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
+        "observed": "candidate source rejected: symlinks present: [{'path': '/tmp/opencode/v7-build-controls-b3nzdwpd/build-exfil/src/packages/modules/payment/dist/leak_exfil', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n"
       },
       {
         "id": "TRUSTED_PACKAGE_JSON",
@@ -1060,17 +1110,32 @@
           "built_main": "dist/index.js",
           "trusted_main": "dist/index.js"
         }
+      },
+      {
+        "id": "FSMONITOR_DISABLED",
+        "rc": 0,
+        "result": "PASS",
+        "observed": {
+          "marker": false
+        }
       }
     ],
-    "passed": 5,
-    "total": 5,
+    "passed": 6,
+    "total": 6,
     "result": "PASS",
     "note": "All builds run inside bwrap with controller-owned tsconfig and safe_export."
   },
+  "direct_package_control": {
+    "schema": "sdvg-medusa-direct-package-control/1",
+    "rc": 1,
+    "observed": "Traceback (most recent call last):\n  File \"/tmp/opencode/v5/supervisor/run_independent_v5.py\", line 767, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/opencode/v5/supervisor/run_independent_v5.py\", line 480, in main\n    v4.safe_export.assert_safe_tree(str(src_pkg))\n  File \"/tmp/opencode/v5/supervisor/safe_export.py\", line 107, in assert_safe_tree\n    raise UnsafeExportError(f\"symlinks present: {report['symlinks'][:5]}\")\nsafe_export.UnsafeExportError: symlinks present: [{'path': '/tmp/opencode/v8-direct-package-ordddyzm/packages/payment/dist/leak_direct', 'target': '/etc/hostname', 'resolved': '/etc/hostname'}]\n",
+    "host_file_in_output": [],
+    "result": "PASS"
+  },
   "v5_mount_control": {
     "schema": "sdvg-medusa-v5-mount-control/1",
-    "executed_utc": "2026-12-02T10:33:03Z",
-    "app_runtime": "/tmp/opencode/v5-mount-control-wq2hx3ou/run/app-runtime",
+    "executed_utc": "2026-12-02T11:19:35Z",
+    "app_runtime": "/tmp/opencode/v5-mount-control-32szij6t/run/app-runtime",
     "mount_model": "exact prepare_app_runtime + app_mount_args from run_independent_v5.py",
     "cases": [
       {
@@ -1134,15 +1199,15 @@
   },
   "combined_forgery": {
     "schema": "sdvg-medusa-combined-forgery-control/5",
-    "executed_utc": "2026-12-02T10:32:43Z",
-    "nonce": "cf5n12ee2a93",
+    "executed_utc": "2026-12-02T11:24:12Z",
+    "nonce": "cf5ne7a41368",
     "architecture": "candidate app has no observer socket; provider ops require a supervisor-issued command_id",
     "cases": [
       {
         "id": "REJECT_NO_COMMAND",
         "request": {
           "op": "create",
-          "scenario": "cf5n12ee2a93:concurrent",
+          "scenario": "cf5ne7a41368:concurrent",
           "command_id": "forged",
           "customer_id": "c"
         },
@@ -1156,7 +1221,7 @@
         "id": "REJECT_WRONG_COMMAND",
         "request": {
           "op": "create",
-          "scenario": "cf5n12ee2a93:concurrent",
+          "scenario": "cf5ne7a41368:concurrent",
           "command_id": "cmd-other",
           "customer_id": "c"
         },
@@ -1170,7 +1235,7 @@
         "id": "REJECT_WRONG_SCENARIO",
         "request": {
           "op": "initiate",
-          "scenario": "cf5n12ee2a93:genuine",
+          "scenario": "cf5ne7a41368:genuine",
           "command_id": "cmd-valid"
         },
         "response": {
@@ -1183,7 +1248,7 @@
         "id": "REJECT_ADMIN_OP",
         "request": {
           "op": "mark_stale",
-          "scenario": "cf5n12ee2a93:concurrent",
+          "scenario": "cf5ne7a41368:concurrent",
           "command_id": "cmd-valid",
           "external": "x"
         },
@@ -1198,7 +1263,7 @@
         "request": "create",
         "response": {
           "ok": true,
-          "external_id": "oracle_holder_261e70be897dfa298f1ba90e44e77e8a"
+          "external_id": "oracle_holder_2a16c494f87fd28d92f2f24f9f8d2456"
         },
         "result": "PASS"
       },
@@ -1206,7 +1271,7 @@
         "id": "REJECT_AFTER_CLEAR",
         "request": {
           "op": "create",
-          "scenario": "cf5n12ee2a93:concurrent",
+          "scenario": "cf5ne7a41368:concurrent",
           "command_id": "cmd-valid",
           "customer_id": "c"
         },
@@ -1265,7 +1330,7 @@
       "skipped": 4
     }
   },
-  "evaluator_manifest_sha256": "6eb94a1a2f3dd62b09b59dec0c343027d3f3769bd2398a8758dfe150a99cfa49",
+  "evaluator_manifest_sha256": "e4f95432ad5799ce364f66452ba49f72dec9ef4d4cfbd632b7914516c2c4ab0e",
   "flags": {
     "READY_FOR_AB": false,
     "MAIN_AB_AUTHORIZED": false,

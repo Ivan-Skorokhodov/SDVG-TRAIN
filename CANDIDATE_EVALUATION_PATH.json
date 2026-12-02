@@ -1,38 +1,22 @@
 {
   "schema": "sdvg-medusa-candidate-evaluation-path/1",
-  "generated_utc": "2026-12-02T10:40:00Z",
-  "controller": "build_candidate.py (v7, bwrap)",
-  "inputs": [
-    "--repo",
-    "--ref",
-    "--base",
-    "--out",
-    "--app-root"
-  ],
+  "generated_utc": "2026-12-02T11:20:00Z",
+  "controller": "build_candidate.py (v8, bwrap)",
   "verification": [
     "git commit/tree",
-    "merge-base ancestor",
+    "ancestor check",
     "clean worktree",
     "git archive export",
-    "safe_export source audit (no symlinks/special)",
-    "controller tsconfig (candidate tsconfig ignored)",
-    "tsc inside bwrap",
-    "required dist files",
-    "safe_export dist copy",
+    "safe_export source audit",
+    "controller tsconfig (candidate ignored)",
+    "tsc in bwrap",
+    "required dist",
+    "safe_export dist",
     "trusted baseline package.json",
-    "no writes outside --out"
+    "no writes outside --out",
+    "core.fsmonitor disabled"
   ],
-  "runtime": "v5 process-separated app host + command-scoped provider relay",
-  "binding": [
-    "candidate commit",
-    "candidate tree",
-    "package subtree SHAs",
-    "source manifest SHA",
-    "dist manifest SHA",
-    "evaluator manifest SHA",
-    "observer state SHA",
-    "verdict"
-  ],
+  "runtime": "per-run PostgreSQL (network none, scram) + v5 process-separated app + command-scoped relay",
   "candidates": {
     "baseline": {
       "commit": "8601d1c24681a8df29c8c5cb3abbc38f45946190",

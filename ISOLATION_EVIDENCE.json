@@ -1,6 +1,6 @@
 {
-  "schema": "sdvg-medusa-isolation-evidence/7",
-  "generated_utc": "2026-12-02T10:40:00Z",
+  "schema": "sdvg-medusa-isolation-evidence/8",
+  "generated_utc": "2026-12-02T11:20:00Z",
   "process_separation": {
     "implemented": true,
     "candidate_process_probe": {
@@ -49,26 +49,36 @@
     "node_modules_read_only": true,
     "only_out_writable": true,
     "controller_tsconfig": true,
-    "candidate_tsconfig_ignored": true
+    "candidate_tsconfig_ignored": true,
+    "fsmonitor_disabled": true
+  },
+  "postgres": {
+    "model": "per-run container",
+    "network": "none",
+    "auth": "scram-sha-256",
+    "app_role": "least-privilege owner of ephemeral DB",
+    "eval_role": "SELECT-only, password supervisor-only",
+    "postgres_superuser_password": "random per run, supervisor-only",
+    "public_connect_postgres_revoked": true,
+    "copy_to_program": "denied",
+    "db_control": "8/8 PASS"
   },
   "host_identity": {
     "status": "BLOCKED_EXTERNAL",
     "verified": false,
     "current": "same host uid 1000; user namespace uid 65534 maps to 1000",
-    "available": "unprivileged user namespaces; /etc/subuid,/etc/subgid dav:100000:65536",
-    "missing": "setuid newuidmap/newgidmap (uidmap) or root/CAP_SETUID; passwordless sudo absent",
+    "missing": "setuid newuidmap/newgidmap or dedicated user; passwordless sudo absent",
     "exact_owner_commands": [
       "sudo apt-get update && sudo apt-get install -y uidmap",
-      "ls -l /usr/bin/newuidmap /usr/bin/newgidmap",
-      "grep \"^dav:\" /etc/subuid /etc/subgid",
       "sudo useradd -m -s /bin/bash sdvg-candidate",
       "sudo install -d -o sdvg-candidate -g sdvg-candidate /work",
       "ORACLE_CANDIDATE_WRAPPER='[\"sudo\",\"-u\",\"sdvg-candidate\",\"--\"]' python3 run_independent_v5.py --mode candidate --candidate-package <pkg> --out <out>"
-    ],
-    "note": "The supervisor supports --candidate-wrapper; not executed without privilege."
+    ]
   },
   "controls": {
-    "build_escape": "5/5 PASS",
+    "db_isolation": "8/8 PASS",
+    "build_escape": "6/6 PASS",
+    "direct_package": "1/1 PASS",
     "v5_mount": "9/9 PASS",
     "isolation": "21/21 PASS",
     "symlink_escape": "8/8 PASS"
@@ -77,7 +87,7 @@
     "cgroup_memory_max": "12G",
     "as_limit_gib": 32,
     "node_heap_mb": 4096,
-    "peak_cgroup_memory_mib": 416.0
+    "peak_cgroup_memory_mib": 369.1
   },
   "flags": {
     "READY_FOR_AB": false,

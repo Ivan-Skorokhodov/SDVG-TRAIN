@@ -1,3 +1,5 @@
+> **Исторический документ v7.** Актуальная remediation — `FINAL_V8_REMEDIATION_RU.md`; readiness — `FINAL_READINESS_MATRIX.json` / `READINESS_MATRIX_RU.md`.
+
 # Oracle #17865 — hardening v7
 
 Дата: 02.12.2026. Предыдущая v6.1: `6d076f7…`. Новая: tag `pr3-final-v7-20261202`.

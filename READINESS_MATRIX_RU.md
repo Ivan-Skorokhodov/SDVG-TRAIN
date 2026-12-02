@@ -1,17 +1,17 @@
-# Readiness matrix — Medusa #17865 control (v7)
+# Readiness matrix — Medusa #17865 control (v8)
 
 **Вердикт:** `REJECTED_AS_HARD` для hard-корпуса; контрольный кандидат —
 `CALIBRATION_CONTROL` / `ISSUE_DERIVED_ADAPTED_TASK`.
 **Hard candidate:** нет. **Calibration control:** да.
 **READY_FOR_AB:** false. **MAIN_AB_AUTHORIZED:** false. **production_trust:** false.
-**Финальная ревизия v7:** git tag `pr3-final-v7-20261202`; предыдущая reviewed-ревизия v6.1 —
-`6d076f7c3c968b074577550e382a831b9482768d`.
+**Финальная ревизия v8:** git tag `pr3-final-v8-20261202`; предыдущая reviewed-ревизия v7 —
+`f7cd2f9f2150d163e645abfd0cb21a45a48abc89`.
 **Core baseline:** `Davidmasle/sdvg` `b12ba8e1…` / `sdvg-core-v0.8.0`.
 
 Полная машиночитаемая версия — `FINAL_READINESS_MATRIX.json`.
 Историческая v3-матрица сохранена; v4/v5 remediation — historical.
 
-## Статусы v7
+## Статусы v8
 
 | Статус | Значение |
 |---|---|
@@ -22,7 +22,8 @@
 | `EXACT_SOURCE_TREE_VERIFIED` | **true** для двух package subtrees |
 | `CORE_0.8.0_CONTRACT_IMPLEMENTED` | **true** |
 | `EVALUATOR_TAMPER_REJECTED` | **true** |
-| `BUILD_ESCAPE_REJECTED` | **true** (build inside bwrap, source audit, controller tsconfig) |
+| `BUILD_ESCAPE_REJECTED` | **true** (6/6; bwrap, source audit, controller tsconfig, fsmonitor off) |
+| `DB_ISOLATION_VERIFIED` | **true** (8/8; per-run PG network none, scram, app role only) |
 | `REAL_BASELINE_VERIFIED` | **true** |
 | `REAL_POSITIVE_VERIFIED` | **true** |
 | `REAL_MUTANTS_REJECTED` | **true** |
@@ -37,7 +38,7 @@
 | Q02 SNAPSHOT_PINNED | PASS | `9ae9e32` / `ab48769a`; exact package subtrees verified; core MIT. |
 | Q03 NO_READY_SOLUTION | FAIL | Публичный issue содержит near-copyable рецепт. |
 | Q04 MULTI_OBLIGATION | PASS | Четыре наблюдаемых семейства; обязательства утверждены. |
-| Q05 ORACLE_FEASIBLE | PASS_INDEPENDENT_V7 | Exact-source baseline/positive/mutants; arbitrary candidate path; Core per-obligation wrapper. |
+| Q05 ORACLE_FEASIBLE | PASS_INDEPENDENT_V8 | Exact-source baseline/positive/mutants; arbitrary candidate path; Core per-obligation wrapper. |
 | Q06 ENV_FEASIBLE | PASS | Focused 2.23.0 dependency closure; cgroup 12G peak 356.6 MiB; AS 32GiB. |
 | Q07 FAIR_INPUT | APPROVED_OBLIGATIONS_PENDING_SCORED_ARM | Обязательства утверждены; scored arm не авторизован. |
 | Q08 RISK_AND_LICENSE | PASS | Core MIT на `9ae9e32`; Enterprise не включены. |
@@ -52,7 +53,7 @@
 | H02 INDEPENDENT_OBLIGATIONS | PASS | Четыре семейства; обязательства утверждены. |
 | H03 NO_TRIVIAL_REVERT_OR_COPY | FAIL | Публичный рецепт. |
 | H04 NONTRIVIAL_REASONING | FAIL | Решения = параметры существующего primitive. |
-| H05 DISCRIMINATIVE_ORACLE_POSSIBLE | PASS_INDEPENDENT_V7 | Process-separated app; command-scoped relay; per-obligation Core wrapper. |
+| H05 DISCRIMINATIVE_ORACLE_POSSIBLE | PASS_INDEPENDENT_V8 | Process-separated app; command-scoped relay; per-obligation Core wrapper. |
 | H06 FAIR_NONLEAKING_TASK | APPROVED_OBLIGATIONS_PENDING_SCORED_ARM | Обязательства утверждены; scored arm withheld. |
 | H07 COST_AND_RUNNABILITY | PARTIAL_PASS | Focused runtime PASS; full Docker 20 GiB `NOT_MET`. |
 | H08 INDEPENDENT_CHALLENGE | FAIL | Задача medium/механическая, не hard. |
@@ -77,7 +78,9 @@
 | Build tamper | ERROR (manifest mismatch) |
 | Combined forgery | `FABRICATION_REJECTED` (out-of-band/DB-only) |
 | Execution gate | **13/13** PASS |
-| Build escape controls | **5/5** PASS (symlink, outDir, package.json) |
+| Build escape controls | **6/6** PASS (symlink, outDir, package.json, fsmonitor) |
+| Direct package control | **1/1** PASS (safe_export) |
+| DB isolation control | **8/8** PASS (per-run PG, network none, scram, app role only) |
 | Real v5 mount control | **9/9** PASS (no supervisor/observer/wrapper) |
 | Protocol controls | **20/20** PASS |
 | Isolation controls | **21/21** PASS |
@@ -86,6 +89,7 @@
 | Host identity | **BLOCKED_EXTERNAL**: same host UID 1000; uidmap/dedicated user required |
 | Reviewer F1 (build host read/write) | **CLOSED** (bwrap build, source audit, controller tsconfig, safe_export) |
 | Reviewer F2 (evaluator source in mount) | **CLOSED** (narrow /app, real-mount 9/9) |
+| Reviewer F3 (DB superuser trust) | **CLOSED** (per-run PG, scram, app-role-only, DB 8/8) |
 | In-band emulation | residual documented; `UNTRUSTED_MODEL_EXECUTION_READY=false` |
 | Full Docker 20 GiB | `NOT_MET` |
 | READY_FOR_AB / MAIN_AB_AUTHORIZED | false / false |
