@@ -92,3 +92,13 @@ Wrapper обязан эмитить отдельное наблюдение на
 - tamper evaluator/build manifest → ERROR;
 - `HOST_IDENTITY_ISOLATION_VERIFIED=false` (BLOCKED_EXTERNAL);
 - `UNTRUSTED_MODEL_EXECUTION_READY=false` (same-UID + in-band residual).
+
+
+## 7. Final v6.1 digests
+
+- Evaluator manifest: `0aade2fcb7191204146e5983333f76059fbc9beea4fdcd0ad5656fd57b2cdd57`.
+- Output root: `after_dir/medusa-oracle` (`verdict.json`, `child.*`, `wrapper.*`).
+- Plan/script digest authority: Core `OracleSpec.execution.script_digests`; the
+  wrapper additionally verifies evaluator, candidate commit/tree and build
+  manifests. A mismatched evaluator/build manifest yields `ERROR` on every
+  obligation.
