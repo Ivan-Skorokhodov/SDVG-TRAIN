@@ -43,11 +43,11 @@ class PinSeparationTests(unittest.TestCase):
         matrix = json.loads((ROOT / "READINESS_MATRIX.json").read_text())
         infra = matrix["infrastructure"]
         self.assertEqual(infra["harness_tests"], "PASS_34")
-        self.assertEqual(infra["oracle"], "BUILT_AND_EXECUTED_EXACT_SOURCE_CANDIDATE_PATH_V6")
+        self.assertEqual(infra["oracle"], "BUILT_AND_EXECUTED_EXACT_SOURCE_CANDIDATE_PATH_V7")
         self.assertEqual(infra["candidate_build_isolation"],
-                         "PASS_INPLACE_SANDBOX_NO_HOST_COPY_SYMLINK_REJECTED")
-        self.assertEqual(infra["observer_outside_candidate"], "PASS_SQLITE_UNMOUNTED_PLUS_PROTOCOL_V6_PROCESS_SEPARATED_CANDIDATE_PATH")
-        self.assertEqual(infra["jest_report_verifier"], "EXECUTION_COMPLETENESS_GATE_V6")
+                         "PASS_BWRAP_BUILD_SOURCE_AUDIT_CONTROLLER_TSCONFIG")
+        self.assertEqual(infra["observer_outside_candidate"], "PASS_NARROW_APP_MOUNT_NO_SUPERVISOR_WRAPPER")
+        self.assertEqual(infra["jest_report_verifier"], "EXECUTION_COMPLETENESS_GATE_V7")
         self.assertEqual(infra["execution_failure_controls"], "PASS_13_FAIL_CLOSED_GATE")
         self.assertEqual(infra["symlink_escape_controls"], "PASS_8_NO_HOST_DEREFERENCE")
         self.assertFalse(matrix["ready_for_ab"])
@@ -58,6 +58,7 @@ class PinSeparationTests(unittest.TestCase):
         self.assertTrue(matrix["readiness"]["ARBITRARY_CANDIDATE_PATH_IMPLEMENTED"])
         self.assertTrue(matrix["readiness"]["EXACT_SOURCE_TREE_VERIFIED"])
         self.assertTrue(matrix["readiness"]["CORE_0.8.0_CONTRACT_IMPLEMENTED"])
+        self.assertTrue(matrix["readiness"]["BUILD_ESCAPE_REJECTED"])
         self.assertTrue(matrix["readiness"]["TRUSTED_REVISION_CALIBRATION_READY"])
         self.assertFalse(matrix["readiness"]["UNTRUSTED_MODEL_EXECUTION_READY"])
 

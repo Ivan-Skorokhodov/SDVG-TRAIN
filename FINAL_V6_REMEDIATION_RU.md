@@ -1,3 +1,5 @@
+> **Исторический документ v6.** Актуальная remediation — `FINAL_V7_REMEDIATION_RU.md`; readiness — `FINAL_READINESS_MATRIX.json` / `READINESS_MATRIX_RU.md`.
+
 # Финальная remediation v6 — Medusa PR #3 / Oracle #17865
 
 **Дата:** 02.12.2026

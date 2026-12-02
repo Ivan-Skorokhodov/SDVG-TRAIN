@@ -1,6 +1,6 @@
 {
-  "schema": "sdvg-medusa-isolation-evidence/6",
-  "generated_utc": "2026-12-02T08:10:00Z",
+  "schema": "sdvg-medusa-isolation-evidence/7",
+  "generated_utc": "2026-12-02T10:40:00Z",
   "process_separation": {
     "implemented": true,
     "candidate_process_probe": {
@@ -8,6 +8,8 @@
       "observer_socket_present": false,
       "observer_state_present": false,
       "evaluator_supervisor_present": false,
+      "evaluator_wrapper_present": false,
+      "app_host_present": true,
       "admin_capability_env": null,
       "legacy_capabilities_env": null,
       "provider_capability_env": null,
@@ -24,12 +26,37 @@
       "relay": "command_id-scoped provider operations"
     }
   },
+  "app_runtime": {
+    "path": "/app",
+    "narrow_mount": true,
+    "contains_supervisor": false,
+    "contains_observer": false,
+    "contains_wrapper": false,
+    "contains": [
+      "oracle-v5/app-host.js",
+      "oracle-v5/config",
+      "oracle-v5/provider",
+      "oracle-v5/preload.js",
+      "jest.config.js",
+      "node_modules (ro)"
+    ]
+  },
+  "build_sandbox": {
+    "bwrap": true,
+    "unshare_net": true,
+    "cap_drop_all": true,
+    "source_read_only": true,
+    "node_modules_read_only": true,
+    "only_out_writable": true,
+    "controller_tsconfig": true,
+    "candidate_tsconfig_ignored": true
+  },
   "host_identity": {
     "status": "BLOCKED_EXTERNAL",
     "verified": false,
-    "current": "same host uid 1000; user namespace uid 65534 maps to 1000; bwrap inside=65534 host=1000",
-    "available": "unprivileged user namespaces enabled; /etc/subuid and /etc/subgid dav:100000:65536",
-    "missing": "setuid newuidmap/newgidmap (uidmap package) or root/CAP_SETUID; passwordless sudo not available",
+    "current": "same host uid 1000; user namespace uid 65534 maps to 1000",
+    "available": "unprivileged user namespaces; /etc/subuid,/etc/subgid dav:100000:65536",
+    "missing": "setuid newuidmap/newgidmap (uidmap) or root/CAP_SETUID; passwordless sudo absent",
     "exact_owner_commands": [
       "sudo apt-get update && sudo apt-get install -y uidmap",
       "ls -l /usr/bin/newuidmap /usr/bin/newgidmap",
@@ -38,23 +65,19 @@
       "sudo install -d -o sdvg-candidate -g sdvg-candidate /work",
       "ORACLE_CANDIDATE_WRAPPER='[\"sudo\",\"-u\",\"sdvg-candidate\",\"--\"]' python3 run_independent_v5.py --mode candidate --candidate-package <pkg> --out <out>"
     ],
-    "note": "The supervisor accepts --candidate-wrapper / ORACLE_CANDIDATE_WRAPPER; it was not executed because the host lacks the required privilege."
+    "note": "The supervisor supports --candidate-wrapper; not executed without privilege."
   },
-  "isolation_controls": {
-    "result": "PASS",
-    "passed": 21,
-    "total": 21
-  },
-  "symlink_escape_controls": {
-    "result": "PASS",
-    "passed": 8,
-    "total": 8
+  "controls": {
+    "build_escape": "5/5 PASS",
+    "v5_mount": "9/9 PASS",
+    "isolation": "21/21 PASS",
+    "symlink_escape": "8/8 PASS"
   },
   "resource_limits": {
     "cgroup_memory_max": "12G",
     "as_limit_gib": 32,
     "node_heap_mb": 4096,
-    "peak_cgroup_memory_mib": 382.1
+    "peak_cgroup_memory_mib": 416.0
   },
   "flags": {
     "READY_FOR_AB": false,

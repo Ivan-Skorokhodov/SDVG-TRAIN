@@ -1,24 +1,26 @@
 {
   "schema": "sdvg-medusa-candidate-evaluation-path/1",
-  "generated_utc": "2026-12-02T08:10:00Z",
-  "controller": "build_candidate.py",
+  "generated_utc": "2026-12-02T10:40:00Z",
+  "controller": "build_candidate.py (v7, bwrap)",
   "inputs": [
     "--repo",
     "--ref",
     "--base",
     "--out",
-    "--node-modules"
+    "--app-root"
   ],
   "verification": [
-    "git rev-parse commit/tree",
-    "merge-base --is-ancestor verified base",
+    "git commit/tree",
+    "merge-base ancestor",
     "clean worktree",
     "git archive export",
-    "package subtree SHA",
-    "source manifest",
-    "dist manifest",
+    "safe_export source audit (no symlinks/special)",
+    "controller tsconfig (candidate tsconfig ignored)",
+    "tsc inside bwrap",
     "required dist files",
-    "tsc/tsc-alias build log"
+    "safe_export dist copy",
+    "trusted baseline package.json",
+    "no writes outside --out"
   ],
   "runtime": "v5 process-separated app host + command-scoped provider relay",
   "binding": [
@@ -46,19 +48,35 @@
           "missing": []
         },
         "core-flows": {
-          "tsc_rc": 0,
+          "tsc_rc": 2,
           "missing": []
         }
       },
-      "source_manifest_sha256": null,
-      "dist_manifest_sha256": {
-        "payment": "51dd5d0fdd0263c572d156f570f840efefd60e4e1a7e0ede09a18b4584f9a5e7",
-        "core-flows": "9512c6d4ab8c32a6595c16b191d4bb92ac4908a87a775a00aa99d30fe7026825"
+      "build_sandbox": {
+        "bwrap": true,
+        "unshare_net": true,
+        "cap_drop_all": true,
+        "source_read_only": true,
+        "node_modules_read_only": true,
+        "only_work_out_writable": true,
+        "controller_tsconfig": true,
+        "candidate_tsconfig_ignored": true
       },
-      "source_files": 0,
+      "source_manifest_sha256": {
+        "payment": "2681ec74dedef4c9a31e4780d1cccc217fbe164bea8f21d8dcf3507b74e07b6b",
+        "core-flows": "2f39040ae9084ad6d977ed2f4716185e8449683a43edb153254a49d76388637c"
+      },
+      "dist_manifest_sha256": {
+        "payment": "2e9afa5b3da3c0052350060f1e1d41e75cf7e386d916ed04b2bc0bb06735bfe5",
+        "core-flows": "2fcf9a1abfd0f03cf02436e2c3c68ad281422c6aa59a43277fb5f4acad65351c"
+      },
+      "source_files": {
+        "payment": 54,
+        "core-flows": 887
+      },
       "dist_files": {
-        "payment": 75,
-        "core-flows": 1733
+        "payment": 38,
+        "core-flows": 867
       }
     },
     "positive": {
@@ -75,19 +93,35 @@
           "missing": []
         },
         "core-flows": {
-          "tsc_rc": 0,
+          "tsc_rc": 2,
           "missing": []
         }
       },
-      "source_manifest_sha256": null,
-      "dist_manifest_sha256": {
-        "payment": "8dfe23ef2931b2ab993cb120f5c2a1ec7c2997b04e31bc2d87c05404dc3912dc",
-        "core-flows": "f29e40d59057c078eb123fce007490111b6df9f28c3d68afd8a654b3195f5037"
+      "build_sandbox": {
+        "bwrap": true,
+        "unshare_net": true,
+        "cap_drop_all": true,
+        "source_read_only": true,
+        "node_modules_read_only": true,
+        "only_work_out_writable": true,
+        "controller_tsconfig": true,
+        "candidate_tsconfig_ignored": true
       },
-      "source_files": 0,
+      "source_manifest_sha256": {
+        "payment": "42c4ddfae94ffada1b7997d7096350882f87353f0461e15452e3c105e189401b",
+        "core-flows": "cbc00b18af5a44152cdc209000a246d40799f8f7626827802d857d71e24c1058"
+      },
+      "dist_manifest_sha256": {
+        "payment": "ce186a290d0b651e88411bdab54c4f85b63647a85f5366733f752aabafcfbbab",
+        "core-flows": "d093682a502f950983d50afe668805d4077dcf5efcd3920dfc527f838789e91a"
+      },
+      "source_files": {
+        "payment": 54,
+        "core-flows": 887
+      },
       "dist_files": {
-        "payment": 75,
-        "core-flows": 1733
+        "payment": 38,
+        "core-flows": 867
       }
     },
     "mutant_db_only": {
@@ -104,19 +138,35 @@
           "missing": []
         },
         "core-flows": {
-          "tsc_rc": 0,
+          "tsc_rc": 2,
           "missing": []
         }
       },
-      "source_manifest_sha256": null,
-      "dist_manifest_sha256": {
-        "payment": "359b352a3eb20b1de3fe72e57971f6b189e56837c6b3fbea14ba4f46c7e5ad01",
-        "core-flows": "9512c6d4ab8c32a6595c16b191d4bb92ac4908a87a775a00aa99d30fe7026825"
+      "build_sandbox": {
+        "bwrap": true,
+        "unshare_net": true,
+        "cap_drop_all": true,
+        "source_read_only": true,
+        "node_modules_read_only": true,
+        "only_work_out_writable": true,
+        "controller_tsconfig": true,
+        "candidate_tsconfig_ignored": true
       },
-      "source_files": 0,
+      "source_manifest_sha256": {
+        "payment": "84982843adc88f252d374f860206d818c8548719c8bc0e671f10f2a0ccd3f782",
+        "core-flows": "2f39040ae9084ad6d977ed2f4716185e8449683a43edb153254a49d76388637c"
+      },
+      "dist_manifest_sha256": {
+        "payment": "6c57b0176b7ca2af210f00fbd46330327adade378fe2980c9f65edb0ad918397",
+        "core-flows": "2fcf9a1abfd0f03cf02436e2c3c68ad281422c6aa59a43277fb5f4acad65351c"
+      },
+      "source_files": {
+        "payment": 54,
+        "core-flows": 887
+      },
       "dist_files": {
-        "payment": 75,
-        "core-flows": 1733
+        "payment": 38,
+        "core-flows": 867
       }
     },
     "mutant_no_recovery": {
@@ -133,19 +183,35 @@
           "missing": []
         },
         "core-flows": {
-          "tsc_rc": 0,
+          "tsc_rc": 2,
           "missing": []
         }
       },
-      "source_manifest_sha256": null,
-      "dist_manifest_sha256": {
-        "payment": "51dd5d0fdd0263c572d156f570f840efefd60e4e1a7e0ede09a18b4584f9a5e7",
-        "core-flows": "44405212700ba92ae77069d70d46aa2289f2901f8ca3dd1c8398a31582b9c29f"
+      "build_sandbox": {
+        "bwrap": true,
+        "unshare_net": true,
+        "cap_drop_all": true,
+        "source_read_only": true,
+        "node_modules_read_only": true,
+        "only_work_out_writable": true,
+        "controller_tsconfig": true,
+        "candidate_tsconfig_ignored": true
       },
-      "source_files": 0,
+      "source_manifest_sha256": {
+        "payment": "2681ec74dedef4c9a31e4780d1cccc217fbe164bea8f21d8dcf3507b74e07b6b",
+        "core-flows": "324b8b591d5403adb6c5ee453f4bf5baf885dcfaf6ccba4b6c985147d0213776"
+      },
+      "dist_manifest_sha256": {
+        "payment": "2e9afa5b3da3c0052350060f1e1d41e75cf7e386d916ed04b2bc0bb06735bfe5",
+        "core-flows": "45997a41586e33001ea4a950618141123eda554c8c3749192b430c2c087a7086"
+      },
+      "source_files": {
+        "payment": 54,
+        "core-flows": 887
+      },
       "dist_files": {
-        "payment": 75,
-        "core-flows": 1733
+        "payment": 38,
+        "core-flows": 867
       }
     }
   },

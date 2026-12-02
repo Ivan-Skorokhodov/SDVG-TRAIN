@@ -1,6 +1,6 @@
 {
-  "schema": "sdvg-medusa-final-readiness-matrix/6",
-  "generated_utc": "2026-12-02T08:10:00Z",
+  "schema": "sdvg-medusa-final-readiness-matrix/7",
+  "generated_utc": "2026-12-02T10:40:00Z",
   "core_baseline": {
     "main": "b12ba8e1d13fe6ddd332215a585ceae9c5a7d7b2",
     "tag": "sdvg-core-v0.8.0"
@@ -13,6 +13,7 @@
     "EXACT_SOURCE_TREE_VERIFIED": true,
     "CORE_0.8.0_CONTRACT_IMPLEMENTED": true,
     "EVALUATOR_TAMPER_REJECTED": true,
+    "BUILD_ESCAPE_REJECTED": true,
     "REAL_BASELINE_VERIFIED": true,
     "REAL_POSITIVE_VERIFIED": true,
     "REAL_MUTANTS_REJECTED": true,
@@ -23,15 +24,17 @@
     "PRODUCTION_TRUST": false
   },
   "blockers": {
-    "HOST_IDENTITY_ISOLATION_VERIFIED": "BLOCKED_EXTERNAL: uidmap/newuidmap or dedicated user required; no passwordless sudo.",
+    "HOST_IDENTITY_ISOLATION_VERIFIED": "BLOCKED_EXTERNAL: uidmap/newuidmap or dedicated user required.",
     "UNTRUSTED_MODEL_EXECUTION_READY": "same host uid + in-band emulation residual.",
-    "EXACT_FULL_MONOREPO_TREE": "only the two exercised package subtrees were checked out; full tree rebuild NOT_RUN."
+    "EXACT_FULL_MONOREPO_TREE": "only the two exercised package subtrees; full tree rebuild NOT_RUN."
   },
   "controls": {
     "protocol": "20/20",
     "isolation": "21/21",
     "execution_gate": "13/13",
     "symlink_escape": "8/8",
+    "build_escape": "5/5",
+    "v5_mount": "9/9",
     "combined_forgery": "FABRICATION_REJECTED",
     "harness": "34/34",
     "public_confidentiality": "3/3"

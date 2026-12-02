@@ -1,62 +1,69 @@
 {
-  "schema": "sdvg-medusa-blocking-findings-closure/6",
-  "generated_utc": "2026-12-02T08:10:00Z",
-  "reviewed_head_v5": "1307b953617f0ccb0f07a9f7f68eefca25796dda",
+  "schema": "sdvg-medusa-blocking-findings-closure/7",
+  "generated_utc": "2026-12-02T10:40:00Z",
+  "reviewed_head_v6_1": "6d076f7c3c968b074577550e382a831b9482768d",
   "findings": {
     "BLK-ORACLE-FAILOPEN": {
       "status": "CLOSED_EXACT_SOURCE_REAL_EXECUTION",
       "closure": true,
       "evidence": [
-        "exact-source baseline/positive/mutants: child_rc=0, COMPLETED",
+        "exact-source baseline/positive/mutants child_rc=0, COMPLETED",
         "execution gate 13/13",
-        "AS 16GiB reproduces OOM; 32GiB clean"
+        "AS 16GiB OOM; 32GiB clean"
       ]
     },
     "BLK-ISO-COPYTREE-SYMLINK": {
-      "status": "CLOSED_CODE_AND_CONTROLS",
+      "status": "CLOSED_RUNTIME_AND_BUILD_PATH",
       "closure": true,
       "evidence": [
         "symlink escape 8/8",
-        "isolation 21/21"
+        "build escape 5/5",
+        "source audit rejects dist symlink; no host file in packages",
+        "candidate absolute outDir ignored; no writes outside --out",
+        "trusted baseline package.json"
       ]
     },
     "BLK-OBSERVER-CANDIDATE-TRUST": {
       "status": "PROCESS_SEPARATION_IMPLEMENTED_HOST_IDENTITY_BLOCKED",
       "closure": "PARTIAL",
-      "changes": [
-        "candidate app separate bwrap process",
-        "no observer socket/admin/provider capability/evaluator creds",
-        "command-scoped relay",
-        "least-privilege DB roles",
-        "Core per-obligation wrapper"
-      ],
       "evidence": [
-        "candidate_process_probe: no observer socket/state/capabilities",
+        "candidate probe: no observer socket/state/capabilities",
+        "narrow /app mount: no supervisor/observer/wrapper; real-mount control 9/9",
         "combined forgery FABRICATION_REJECTED (out-of-band/DB-only)",
-        "evaluator/build manifest tamper -> ERROR"
+        "evaluator/build tamper -> ERROR"
       ],
       "remaining": [
-        "HOST_IDENTITY_ISOLATION_VERIFIED=false (uidmap/dedicated user required)",
+        "HOST_IDENTITY_ISOLATION_VERIFIED=false (BLOCKED_EXTERNAL)",
         "in-band emulation residual"
+      ]
+    },
+    "REVIEWER_F1_BUILD_HOST_READ_WRITE": {
+      "status": "CLOSED",
+      "closure": true,
+      "evidence": [
+        "build inside bwrap",
+        "source audit",
+        "controller tsconfig",
+        "safe_export dist copy",
+        "build escape 5/5"
+      ]
+    },
+    "REVIEWER_F2_EVALUATOR_SOURCE_IN_MOUNT": {
+      "status": "CLOSED",
+      "closure": true,
+      "evidence": [
+        "narrow /app runtime",
+        "real v5 mount control 9/9",
+        "probe checks actual paths"
       ]
     },
     "ARBITRARY_CANDIDATE_PATH": {
       "status": "IMPLEMENTED_AND_VERIFIED",
-      "closure": true,
-      "evidence": [
-        "build_candidate.py from Git refs",
-        "exact baseline package subtree hashes match upstream",
-        "baseline/positive/mutants built and executed through the same path"
-      ]
+      "closure": true
     },
     "CORE_0.8.0_CONTRACT": {
       "status": "IMPLEMENTED",
-      "closure": true,
-      "evidence": [
-        "medusa_external_wrapper.py emits one JSON line per obligation",
-        "controller-owned plan/evaluator/build digests",
-        "no second lifecycle"
-      ]
+      "closure": true
     }
   }
 }

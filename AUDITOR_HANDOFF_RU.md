@@ -1,62 +1,46 @@
-# Auditor handoff — Medusa lab v6 (02.12.2026)
+# Auditor handoff — Medusa lab v7 (02.12.2026)
 
 **PR:** https://github.com/Ivan-Skorokhodov/SDVG-TRAIN/pull/3
-**Предыдущая v5-ревизия:** `1307b953617f0ccb0f07a9f7f68eefca25796dda`
-**Новая ревизия:** tag `pr3-final-v6-20261202` (точный commit — цель аннотированного тега; см. `PROVENANCE.json` и GitHub).
-**База:** `main` `8a7861d6a68bb225adbfd208b15c7f93ddc9b48f`.
+**Предыдущая reviewed-ревизия:** `6d076f7c3c968b074577550e382a831b9482768d` (v6.1)
+**Новая ревизия:** tag `pr3-final-v7-20261202` (точный commit — цель тега; см. `PROVENANCE.json`).
 **Core baseline:** `Davidmasle/sdvg` `b12ba8e1…` / `sdvg-core-v0.8.0`.
-**Флаги:** `READY_FOR_AB=false`, `MAIN_AB_AUTHORIZED=false`, `production_trust=false`.
+**Флаги:** `READY_FOR_AB=false`, `MAIN_AB_AUTHORIZED=false`.
 
-## Что проверять независимо
+## Ответ на findings v6.1
 
-1. `sha256sum -c SHA256SUMS` в PUBLIC, PRIVATE и вложенных evidence.
-2. Exact source: package subtree SHAs:
-   - payment `2db3618a553bea5cdcae068edce11604c04e56f5`;
-   - core-flows `10ebed8ff5018ba343784d6a4858f25a9b6b0fe0`;
-   - upstream tree `ab48769a…`.
-3. Arbitrary candidate path:
-   - `build_candidate.py --repo <candidate-repo> --ref <ref> --base <verified-base> --out <build>`;
-   - проверить `candidate.json`: commit/tree/package_subtrees/source+dist manifest;
-   - `run_independent_v5.py --candidate-package <build>/packages --mode <mode> --out <out>`.
-4. Core wrapper:
-   - `medusa_external_wrapper.py <plan> <out>` → 5 JSON-строк, по одной на obligation;
-   - positive 5/5 PASS; baseline concurrent FAIL; мутанты отклонены.
-5. Tamper:
-   - изменённый evaluator manifest → `ERROR`;
-   - изменённый build manifest → `ERROR`.
-6. Combined forgery:
-   - `run_combined_forgery_v5.py` → `FABRICATION_REJECTED` (out-of-band/DB-only).
-7. Isolation:
-   - `candidate_process_probe`: observer socket/state/capabilities absent;
-   - protocol 20/20, isolation 21/21, execution gate 13/13, symlink 8/8;
-   - harness 34/34, confidentiality 3/3.
-8. Host identity:
-   - `HOST_IDENTITY_ISOLATION_VERIFIED=false`, `BLOCKED_EXTERNAL`;
-   - отсутствуют `newuidmap`/`newgidmap`; `sudo` требует пароль;
-   - точные команды — в `ISOLATION_EVIDENCE.json`.
+- **F1 build host read/write:** build перенесён в bwrap; source audit до компиляции;
+  controller tsconfig; safe_export dist; trusted package.json. `build-escape` 5/5.
+- **F2 evaluator source in mount:** `/app` содержит только app host/config/provider/
+  jest/preload/node_modules; supervisor/observer/wrapper не монтируются.
+  Real-mount control 9/9; probe проверяет `/app/...`.
 
-## Локальные пути v6 (для повторного прогона)
+## Что проверить независимо
 
-- runtime: `/tmp/opencode/medusa-npm`
-- scoped source repo: `/tmp/opencode/medusa-candidate`
-- builds: `/tmp/opencode/candidate-build/{base,positive,mutant-db-only,mutant-no-recovery}`
-- evaluator: `/tmp/opencode/medusa-npm/oracle-v5`
-- exact source: `/tmp/opencode/medusa-exact`
-- wrapper plans: `/tmp/opencode/wrapper-run/*.plan.json`
+1. `sha256sum -c SHA256SUMS` в пакетах и `evidence/v7`.
+2. Exact source: `941/941` blob SHA; subtrees `2db3618a…` / `10ebed8f…`; upstream
+   tree `ab48769a…`.
+3. Пересобрать baseline/positive/мутантов через `build_candidate.py` (bwrap) и
+   запустить `run_independent_v5.py --candidate-package`.
+4. `run_build_escape_controls.py` → 5/5; `run_v5_mount_control.py` → 9/9.
+5. Core wrapper: positive 5/5 PASS; baseline concurrent FAIL; tamper → ERROR.
+6. Combined forgery → `FABRICATION_REJECTED`; protocol 20/20; isolation 21/21;
+   execution 13/13; symlink 8/8; harness 34/34.
+7. Host identity: `newuidmap`/`newgidmap` absent, sudo with password;
+   `HOST_IDENTITY_ISOLATION_VERIFIED=false / BLOCKED_EXTERNAL`.
 
-## Критерии приёмки
+## Локальные пути
 
-- exact-source baseline/positive/mutants — `child_rc=0`, `COMPLETED`;
-- positive 5/5, baseline concurrent FAIL, мутанты поведенчески rejected;
-- wrapper per-obligation PASS/FAIL соответствует поведению;
-- tamper/fabrication rejected;
-- нет новых blocking findings, кроме документированных:
-  `HOST_IDENTITY_ISOLATION_VERIFIED=false` (BLOCKED_EXTERNAL) и in-band
-  emulation residual.
+- runtime `/tmp/opencode/medusa-npm`
+- evaluator `/tmp/opencode/medusa-npm/oracle-v5`
+- scoped source `/tmp/opencode/medusa-candidate`
+- v7 builds `/tmp/opencode/v7-build/{base,positive,mutant-db-only,mutant-no-recovery}`
+- v7 runs `/tmp/opencode/v7-runs/*`
+- wrapper plans `/tmp/opencode/wrapper-run/v7-*.plan.json`
+- controls `/tmp/opencode/v7/evidence/*`
 
 ## Ограничения
 
-- exact full monorepo tree `ab48769a` не пересобирался; exact — два package subtrees;
+- full monorepo tree `ab48769a` не пересобирался; exact — два package subtrees;
 - published `@medusajs/*@2.23.0` dependency closure;
 - host identity BLOCKED_EXTERNAL;
 - in-band emulation residual; `UNTRUSTED_MODEL_EXECUTION_READY=false`;

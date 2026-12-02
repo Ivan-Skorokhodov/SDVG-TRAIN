@@ -102,3 +102,15 @@ Wrapper обязан эмитить отдельное наблюдение на
   wrapper additionally verifies evaluator, candidate commit/tree and build
   manifests. A mismatched evaluator/build manifest yields `ERROR` on every
   obligation.
+
+
+## 8. v7 digests and hardening
+
+- Evaluator manifest: `6eb94a1a2f3dd62b09b59dec0c343027d3f3769bd2398a8758dfe150a99cfa49`.
+- Output root: `after_dir/medusa-oracle`.
+- Candidate build: `build_candidate.py` v7 runs inside bwrap; source audit rejects
+  symlinks; controller tsconfig ignores candidate outDir; dist copied via safe_export;
+  runtime package.json is the trusted baseline.
+- Candidate mount: `/app` contains only app host/config/provider/jest/preload and
+  read-only node_modules; supervisor/observer/wrapper are not mounted.
+- Tamper evaluator/build manifest -> ERROR on all obligations.
